@@ -1,0 +1,194 @@
+{
+ "source": "dhs-ndhs-2023-24",
+ "survey": "NDHS 2023-24",
+ "label": "sourced",
+ "unit": "percent of children under 5",
+ "note": "Height-for-age (stunting), weight-for-height (wasting) and weight-for-age (underweight), below -2 SD.",
+ "states": {
+  "NG-FC": {
+   "stunting": 16.3,
+   "wasting": 7,
+   "underweight": 13.7
+  },
+  "NG-BE": {
+   "stunting": 25.3,
+   "wasting": 6.7,
+   "underweight": 13.4
+  },
+  "NG-KO": {
+   "stunting": 34.6,
+   "wasting": 5.9,
+   "underweight": 21.1
+  },
+  "NG-KW": {
+   "stunting": 40.8,
+   "wasting": 6.1,
+   "underweight": 24.5
+  },
+  "NG-NA": {
+   "stunting": 35,
+   "wasting": 9.6,
+   "underweight": 22.9
+  },
+  "NG-NI": {
+   "stunting": 43.9,
+   "wasting": 5.8,
+   "underweight": 23.7
+  },
+  "NG-PL": {
+   "stunting": 46.4,
+   "wasting": 4.8,
+   "underweight": 22.8
+  },
+  "NG-AD": {
+   "stunting": 48.6,
+   "wasting": 7,
+   "underweight": 32.5
+  },
+  "NG-BA": {
+   "stunting": 61.7,
+   "wasting": 5.2,
+   "underweight": 33.4
+  },
+  "NG-BO": {
+   "stunting": 40.9,
+   "wasting": 10.3,
+   "underweight": 28.1
+  },
+  "NG-GO": {
+   "stunting": 50.6,
+   "wasting": 8.8,
+   "underweight": 38.6
+  },
+  "NG-TA": {
+   "stunting": 45.6,
+   "wasting": 9.5,
+   "underweight": 31.4
+  },
+  "NG-YO": {
+   "stunting": 54.5,
+   "wasting": 10.1,
+   "underweight": 38.8
+  },
+  "NG-JI": {
+   "stunting": 55.7,
+   "wasting": 13.2,
+   "underweight": 41.9
+  },
+  "NG-KD": {
+   "stunting": 40.7,
+   "wasting": 5.9,
+   "underweight": 24.7
+  },
+  "NG-KN": {
+   "stunting": 51.9,
+   "wasting": 10.4,
+   "underweight": 38.4
+  },
+  "NG-KT": {
+   "stunting": 64.6,
+   "wasting": 6.7,
+   "underweight": 26.8
+  },
+  "NG-KE": {
+   "stunting": 60,
+   "wasting": 9.6,
+   "underweight": 40.6
+  },
+  "NG-SO": {
+   "stunting": 42.8,
+   "wasting": 6,
+   "underweight": 24.9
+  },
+  "NG-ZA": {
+   "stunting": 64.2,
+   "wasting": 5.3,
+   "underweight": 44.3
+  },
+  "NG-AB": {
+   "stunting": 20.2,
+   "wasting": 8.2,
+   "underweight": 16.3
+  },
+  "NG-AN": {
+   "stunting": 12.9,
+   "wasting": 9.8,
+   "underweight": 13
+  },
+  "NG-EB": {
+   "stunting": 31.6,
+   "wasting": 6.5,
+   "underweight": 22.4
+  },
+  "NG-EN": {
+   "stunting": 15.2,
+   "wasting": 3.9,
+   "underweight": 8.2
+  },
+  "NG-IM": {
+   "stunting": 17.3,
+   "wasting": 7.1,
+   "underweight": 15.8
+  },
+  "NG-EK": {
+   "stunting": 17.1,
+   "wasting": 5,
+   "underweight": 16.9
+  },
+  "NG-LA": {
+   "stunting": 17.3,
+   "wasting": 6,
+   "underweight": 14.3
+  },
+  "NG-OG": {
+   "stunting": 17.7,
+   "wasting": 13.4,
+   "underweight": 23.8
+  },
+  "NG-ON": {
+   "stunting": 23.2,
+   "wasting": 10.2,
+   "underweight": 17.8
+  },
+  "NG-OS": {
+   "stunting": 30.5,
+   "wasting": 11.8,
+   "underweight": 27.9
+  },
+  "NG-OY": {
+   "stunting": 23.1,
+   "wasting": 14.4,
+   "underweight": 26.1
+  },
+  "NG-AK": {
+   "stunting": 24.1,
+   "wasting": 11.8,
+   "underweight": 22.6
+  },
+  "NG-BY": {
+   "stunting": 27.6,
+   "wasting": 8.9,
+   "underweight": 23
+  },
+  "NG-CR": {
+   "stunting": 21,
+   "wasting": 5.6,
+   "underweight": 16
+  },
+  "NG-DE": {
+   "stunting": 20,
+   "wasting": 15.1,
+   "underweight": 19.6
+  },
+  "NG-ED": {
+   "stunting": 13.6,
+   "wasting": 8,
+   "underweight": 13
+  },
+  "NG-RI": {
+   "stunting": 12.3,
+   "wasting": 12.7,
+   "underweight": 13
+  }
+ }
+}

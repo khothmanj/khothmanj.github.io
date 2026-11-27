@@ -1,0 +1,2037 @@
+{
+ "source": "naerls-aps-2024",
+ "year": 2024,
+ "unit": "tonnes, hectares, tonnes per hectare",
+ "label": "sourced",
+ "note": "Wet season 2024 estimates by state from NAERLS and FMAFS. States in notListed are not in that crop's table, meaning the crop is not a significant crop there; Granary treats them as negligible production, not missing data. Wheat is not in the survey tables.",
+ "crops": {
+  "rice": {
+   "page": 160,
+   "national": {
+    "area_ha_2023": 4509840.95,
+    "area_ha": 4572945.27,
+    "production_t_2023": 8902225.99,
+    "production_t": 9129907.68,
+    "yield_t_ha": 2.0
+   },
+   "states": {
+    "NG-BE": {
+     "area_ha_2023": 271295.27,
+     "area_ha": 275229.05,
+     "production_t_2023": 541754.6,
+     "production_t": 559090.75,
+     "yield_t_ha": 2.03
+    },
+    "NG-FC": {
+     "area_ha_2023": 207645.87,
+     "area_ha": 210656.74,
+     "production_t_2023": 435248.13,
+     "production_t": 451352.31,
+     "yield_t_ha": 2.14
+    },
+    "NG-KO": {
+     "area_ha_2023": 288287.43,
+     "area_ha": 292467.59,
+     "production_t_2023": 547749.05,
+     "production_t": 566920.27,
+     "yield_t_ha": 1.94
+    },
+    "NG-KW": {
+     "area_ha_2023": 218227.93,
+     "area_ha": 221392.23,
+     "production_t_2023": 465343.33,
+     "production_t": 482561.03,
+     "yield_t_ha": 2.18
+    },
+    "NG-NA": {
+     "area_ha_2023": 194266.15,
+     "area_ha": 197083.0,
+     "production_t_2023": 453641.35,
+     "production_t": 464075.1,
+     "yield_t_ha": 2.35
+    },
+    "NG-NI": {
+     "area_ha_2023": 278284.54,
+     "area_ha": 281902.23,
+     "production_t_2023": 691175.17,
+     "production_t": 707072.2,
+     "yield_t_ha": 2.51
+    },
+    "NG-PL": {
+     "area_ha_2023": 137929.94,
+     "area_ha": 139929.93,
+     "production_t_2023": 268561.5,
+     "production_t": 274738.41,
+     "yield_t_ha": 1.96
+    },
+    "NG-AD": {
+     "area_ha_2023": 183566.29,
+     "area_ha": 186228.0,
+     "production_t_2023": 303206.33,
+     "production_t": 311392.9,
+     "yield_t_ha": 1.67
+    },
+    "NG-BO": {
+     "area_ha_2023": 164718.84,
+     "area_ha": 167107.27,
+     "production_t_2023": 276871.75,
+     "production_t": 236448.47,
+     "yield_t_ha": 1.41
+    },
+    "NG-BA": {
+     "area_ha_2023": 125060.67,
+     "area_ha": 126874.05,
+     "production_t_2023": 207090.23,
+     "production_t": 214752.57,
+     "yield_t_ha": 1.69
+    },
+    "NG-GO": {
+     "area_ha_2023": 179934.23,
+     "area_ha": 182543.28,
+     "production_t_2023": 241827.29,
+     "production_t": 250774.9,
+     "yield_t_ha": 1.37
+    },
+    "NG-TA": {
+     "area_ha_2023": 211857.1,
+     "area_ha": 214929.02,
+     "production_t_2023": 433331.95,
+     "production_t": 449365.24,
+     "yield_t_ha": 2.09
+    },
+    "NG-YO": {
+     "area_ha_2023": 92568.46,
+     "area_ha": 93910.7,
+     "production_t_2023": 176964.29,
+     "production_t": 183511.97,
+     "yield_t_ha": 1.95
+    },
+    "NG-JI": {
+     "area_ha_2023": 131941.95,
+     "area_ha": 133855.11,
+     "production_t_2023": 210522.95,
+     "production_t": 218312.3,
+     "yield_t_ha": 1.63
+    },
+    "NG-KD": {
+     "area_ha_2023": 164915.17,
+     "area_ha": 167306.44,
+     "production_t_2023": 389997.73,
+     "production_t": 397797.69,
+     "yield_t_ha": 2.38
+    },
+    "NG-KN": {
+     "area_ha_2023": 134759.25,
+     "area_ha": 136106.85,
+     "production_t_2023": 469421.6,
+     "production_t": 486790.2,
+     "yield_t_ha": 3.58
+    },
+    "NG-KT": {
+     "area_ha_2023": 134307.7,
+     "area_ha": 135650.78,
+     "production_t_2023": 221353.94,
+     "production_t": 226445.08,
+     "yield_t_ha": 1.67
+    },
+    "NG-KE": {
+     "area_ha_2023": 234169.73,
+     "area_ha": 237565.19,
+     "production_t_2023": 389157.49,
+     "production_t": 403556.31,
+     "yield_t_ha": 1.7
+    },
+    "NG-SO": {
+     "area_ha_2023": 84303.06,
+     "area_ha": 85230.4,
+     "production_t_2023": 176472.44,
+     "production_t": 178237.16,
+     "yield_t_ha": 2.09
+    },
+    "NG-ZA": {
+     "area_ha_2023": 104308.85,
+     "area_ha": 105456.24,
+     "production_t_2023": 207746.03,
+     "production_t": 209823.49,
+     "yield_t_ha": 1.99
+    },
+    "NG-AB": {
+     "area_ha_2023": 61322.92,
+     "area_ha": 62212.1,
+     "production_t_2023": 61891.39,
+     "production_t": 64181.37,
+     "yield_t_ha": 1.03
+    },
+    "NG-AN": {
+     "area_ha_2023": 46706.33,
+     "area_ha": 47383.57,
+     "production_t_2023": 104139.44,
+     "production_t": 107263.62,
+     "yield_t_ha": 2.26
+    },
+    "NG-EB": {
+     "area_ha_2023": 64964.8,
+     "area_ha": 65906.79,
+     "production_t_2023": 152668.84,
+     "production_t": 157248.91,
+     "yield_t_ha": 2.39
+    },
+    "NG-EN": {
+     "area_ha_2023": 58034.43,
+     "area_ha": 58875.93,
+     "production_t_2023": 97355.98,
+     "production_t": 100276.66,
+     "yield_t_ha": 1.7
+    },
+    "NG-IM": {
+     "area_ha_2023": 50142.07,
+     "area_ha": 50869.13,
+     "production_t_2023": 89004.74,
+     "production_t": 92297.91,
+     "yield_t_ha": 1.81
+    },
+    "NG-AK": {
+     "area_ha_2023": 12751.48,
+     "area_ha": 12936.37,
+     "production_t_2023": 25566.06,
+     "production_t": 26512.01,
+     "yield_t_ha": 2.05
+    },
+    "NG-BY": {
+     "area_ha_2023": 48816.85,
+     "area_ha": 49524.7,
+     "production_t_2023": 97991.29,
+     "production_t": 101616.96,
+     "yield_t_ha": 2.05
+    },
+    "NG-DE": {
+     "area_ha_2023": 79237.81,
+     "area_ha": 80386.76,
+     "production_t_2023": 170990.34,
+     "production_t": 177316.98,
+     "yield_t_ha": 2.21
+    },
+    "NG-ED": {
+     "area_ha_2023": 33022.3,
+     "area_ha": 33501.12,
+     "production_t_2023": 54698.05,
+     "production_t": 56721.88,
+     "yield_t_ha": 1.69
+    },
+    "NG-CR": {
+     "area_ha_2023": 61460.35,
+     "area_ha": 62351.53,
+     "production_t_2023": 145649.71,
+     "production_t": 151038.74,
+     "yield_t_ha": 2.42
+    },
+    "NG-RI": {
+     "area_ha_2023": 43771.24,
+     "area_ha": 44405.92,
+     "production_t_2023": 83194.73,
+     "production_t": 86272.94,
+     "yield_t_ha": 1.94
+    },
+    "NG-EK": {
+     "area_ha_2023": 86845.51,
+     "area_ha": 88104.77,
+     "production_t_2023": 152802.05,
+     "production_t": 158455.73,
+     "yield_t_ha": 1.8
+    },
+    "NG-OG": {
+     "area_ha_2023": 66535.42,
+     "area_ha": 67500.18,
+     "production_t_2023": 102100.3,
+     "production_t": 105878.01,
+     "yield_t_ha": 1.57
+    },
+    "NG-ON": {
+     "area_ha_2023": 53567.98,
+     "area_ha": 54344.72,
+     "production_t_2023": 120821.42,
+     "production_t": 125291.81,
+     "yield_t_ha": 2.31
+    },
+    "NG-OS": {
+     "area_ha_2023": 74967.69,
+     "area_ha": 76054.72,
+     "production_t_2023": 129029.2,
+     "production_t": 133803.28,
+     "yield_t_ha": 1.76
+    },
+    "NG-OY": {
+     "area_ha_2023": 68636.12,
+     "area_ha": 69631.35,
+     "production_t_2023": 114222.41,
+     "production_t": 116621.08,
+     "yield_t_ha": 1.67
+    },
+    "NG-LA": {
+     "area_ha_2023": 56709.22,
+     "area_ha": 57531.51,
+     "production_t_2023": 92662.89,
+     "production_t": 96091.41,
+     "yield_t_ha": 1.67
+    }
+   },
+   "notListed": []
+  },
+  "maize": {
+   "page": 161,
+   "national": {
+    "area_ha_2023": 5100160.8,
+    "area_ha": 5063032.44,
+    "production_t_2023": 11052893.28,
+    "production_t": 11216837.37,
+    "yield_t_ha": 2.22
+   },
+   "states": {
+    "NG-BE": {
+     "area_ha_2023": 131147.78,
+     "area_ha": 133115.0,
+     "production_t_2023": 331630.05,
+     "production_t": 345226.88,
+     "yield_t_ha": 2.59
+    },
+    "NG-FC": {
+     "area_ha_2023": 155906.26,
+     "area_ha": 158244.86,
+     "production_t_2023": 394791.07,
+     "production_t": 410977.5,
+     "yield_t_ha": 2.6
+    },
+    "NG-KO": {
+     "area_ha_2023": 137454.04,
+     "area_ha": 139515.85,
+     "production_t_2023": 374797.98,
+     "production_t": 389040.3,
+     "yield_t_ha": 2.79
+    },
+    "NG-KW": {
+     "area_ha_2023": 136167.99,
+     "area_ha": 138210.51,
+     "production_t_2023": 290667.06,
+     "production_t": 301712.4,
+     "yield_t_ha": 2.18
+    },
+    "NG-NA": {
+     "area_ha_2023": 96473.75,
+     "area_ha": 97920.85,
+     "production_t_2023": 272900.49,
+     "production_t": 283270.7,
+     "yield_t_ha": 2.89
+    },
+    "NG-NI": {
+     "area_ha_2023": 175163.07,
+     "area_ha": 177790.51,
+     "production_t_2023": 614228.28,
+     "production_t": 637568.95,
+     "yield_t_ha": 3.59
+    },
+    "NG-PL": {
+     "area_ha_2023": 246017.46,
+     "area_ha": 249707.72,
+     "production_t_2023": 563074.11,
+     "production_t": 584470.93,
+     "yield_t_ha": 2.34
+    },
+    "NG-AD": {
+     "area_ha_2023": 166130.45,
+     "area_ha": 168622.4,
+     "production_t_2023": 384187.99,
+     "production_t": 401476.45,
+     "yield_t_ha": 2.38
+    },
+    "NG-BO": {
+     "area_ha_2023": 259860.79,
+     "area_ha": 260120.65,
+     "production_t_2023": 496870.2,
+     "production_t": 424327.15,
+     "yield_t_ha": 1.63
+    },
+    "NG-BA": {
+     "area_ha_2023": 348910.05,
+     "area_ha": 354143.7,
+     "production_t_2023": 544380.9,
+     "production_t": 565067.37,
+     "yield_t_ha": 1.6
+    },
+    "NG-GO": {
+     "area_ha_2023": 311766.82,
+     "area_ha": 316443.32,
+     "production_t_2023": 561630.44,
+     "production_t": 586903.81,
+     "yield_t_ha": 1.85
+    },
+    "NG-TA": {
+     "area_ha_2023": 118935.53,
+     "area_ha": 120719.56,
+     "production_t_2023": 260206.77,
+     "production_t": 270875.25,
+     "yield_t_ha": 2.24
+    },
+    "NG-YO": {
+     "area_ha_2023": 312494.25,
+     "area_ha": 313119.24,
+     "production_t_2023": 530771.72,
+     "production_t": 506886.99,
+     "yield_t_ha": 1.62
+    },
+    "NG-JI": {
+     "area_ha_2023": 147264.19,
+     "area_ha": 149473.15,
+     "production_t_2023": 290674.69,
+     "production_t": 303755.05,
+     "yield_t_ha": 2.03
+    },
+    "NG-KD": {
+     "area_ha_2023": 308100.6,
+     "area_ha": 275750.04,
+     "production_t_2023": 857280.86,
+     "production_t": 867568.23,
+     "yield_t_ha": 3.15
+    },
+    "NG-KN": {
+     "area_ha_2023": 105891.85,
+     "area_ha": 107480.23,
+     "production_t_2023": 316299.97,
+     "production_t": 330533.47,
+     "yield_t_ha": 3.08
+    },
+    "NG-KT": {
+     "area_ha_2023": 134747.88,
+     "area_ha": 113727.21,
+     "production_t_2023": 304468.03,
+     "production_t": 277674.84,
+     "yield_t_ha": 2.44
+    },
+    "NG-KE": {
+     "area_ha_2023": 137360.44,
+     "area_ha": 137909.88,
+     "production_t_2023": 295817.1,
+     "production_t": 297000.37,
+     "yield_t_ha": 2.15
+    },
+    "NG-SO": {
+     "area_ha_2023": 95526.31,
+     "area_ha": 79955.52,
+     "production_t_2023": 224832.8,
+     "production_t": 192007.21,
+     "yield_t_ha": 2.4
+    },
+    "NG-ZA": {
+     "area_ha_2023": 141245.79,
+     "area_ha": 115962.8,
+     "production_t_2023": 216832.27,
+     "production_t": 185174.76,
+     "yield_t_ha": 1.6
+    },
+    "NG-AB": {
+     "area_ha_2023": 61980.16,
+     "area_ha": 62909.86,
+     "production_t_2023": 85412.35,
+     "production_t": 89170.49,
+     "yield_t_ha": 1.42
+    },
+    "NG-AN": {
+     "area_ha_2023": 44069.7,
+     "area_ha": 44730.74,
+     "production_t_2023": 95493.57,
+     "production_t": 99695.29,
+     "yield_t_ha": 2.23
+    },
+    "NG-EB": {
+     "area_ha_2023": 79302.38,
+     "area_ha": 80491.92,
+     "production_t_2023": 140856.51,
+     "production_t": 147054.2,
+     "yield_t_ha": 1.83
+    },
+    "NG-EN": {
+     "area_ha_2023": 77415.6,
+     "area_ha": 78576.83,
+     "production_t_2023": 164423.32,
+     "production_t": 171657.94,
+     "yield_t_ha": 2.18
+    },
+    "NG-IM": {
+     "area_ha_2023": 47631.35,
+     "area_ha": 48345.82,
+     "production_t_2023": 114716.57,
+     "production_t": 119764.1,
+     "yield_t_ha": 2.48
+    },
+    "NG-AK": {
+     "area_ha_2023": 65215.28,
+     "area_ha": 66193.51,
+     "production_t_2023": 80804.57,
+     "production_t": 84359.97,
+     "yield_t_ha": 1.27
+    },
+    "NG-BY": {
+     "area_ha_2023": 47177.89,
+     "area_ha": 47885.56,
+     "production_t_2023": 76416.71,
+     "production_t": 79779.04,
+     "yield_t_ha": 1.67
+    },
+    "NG-DE": {
+     "area_ha_2023": 47971.15,
+     "area_ha": 48690.72,
+     "production_t_2023": 97272.92,
+     "production_t": 101552.93,
+     "yield_t_ha": 2.09
+    },
+    "NG-ED": {
+     "area_ha_2023": 62352.28,
+     "area_ha": 63287.56,
+     "production_t_2023": 143574.5,
+     "production_t": 149891.78,
+     "yield_t_ha": 2.37
+    },
+    "NG-CR": {
+     "area_ha_2023": 86178.32,
+     "area_ha": 87471.0,
+     "production_t_2023": 141933.23,
+     "production_t": 148178.29,
+     "yield_t_ha": 1.69
+    },
+    "NG-RI": {
+     "area_ha_2023": 49845.09,
+     "area_ha": 50592.77,
+     "production_t_2023": 114834.42,
+     "production_t": 119887.14,
+     "yield_t_ha": 2.37
+    },
+    "NG-EK": {
+     "area_ha_2023": 128798.29,
+     "area_ha": 130730.27,
+     "production_t_2023": 257635.79,
+     "production_t": 268971.77,
+     "yield_t_ha": 2.06
+    },
+    "NG-OG": {
+     "area_ha_2023": 106574.53,
+     "area_ha": 108173.15,
+     "production_t_2023": 246052.57,
+     "production_t": 256878.88,
+     "yield_t_ha": 2.37
+    },
+    "NG-ON": {
+     "area_ha_2023": 125574.76,
+     "area_ha": 127458.38,
+     "production_t_2023": 339882.66,
+     "production_t": 354837.5,
+     "yield_t_ha": 2.78
+    },
+    "NG-OS": {
+     "area_ha_2023": 139912.98,
+     "area_ha": 142011.68,
+     "production_t_2023": 334532.59,
+     "production_t": 349252.03,
+     "yield_t_ha": 2.46
+    },
+    "NG-OY": {
+     "area_ha_2023": 134783.33,
+     "area_ha": 136805.08,
+     "production_t_2023": 278769.78,
+     "production_t": 291035.65,
+     "yield_t_ha": 2.13
+    },
+    "NG-LA": {
+     "area_ha_2023": 128812.4,
+     "area_ha": 130744.59,
+     "production_t_2023": 213938.47,
+     "production_t": 223351.77,
+     "yield_t_ha": 1.71
+    }
+   },
+   "notListed": []
+  },
+  "sorghum": {
+   "page": 162,
+   "national": {
+    "area_ha_2023": 5235088.8,
+    "area_ha": 5246411.95,
+    "production_t_2023": 6401598.75,
+    "production_t": 6416975.27,
+    "yield_t_ha": 1.22
+   },
+   "states": {
+    "NG-BE": {
+     "area_ha_2023": 172626.34,
+     "area_ha": 178668.26,
+     "production_t_2023": 198485.62,
+     "production_t": 206822.02,
+     "yield_t_ha": 1.16
+    },
+    "NG-FC": {
+     "area_ha_2023": 97707.63,
+     "area_ha": 101127.4,
+     "production_t_2023": 129647.84,
+     "production_t": 135093.05,
+     "yield_t_ha": 1.34
+    },
+    "NG-KO": {
+     "area_ha_2023": 90276.31,
+     "area_ha": 93435.98,
+     "production_t_2023": 125470.77,
+     "production_t": 130740.54,
+     "yield_t_ha": 1.4
+    },
+    "NG-KW": {
+     "area_ha_2023": 98895.4,
+     "area_ha": 102356.74,
+     "production_t_2023": 151441.75,
+     "production_t": 157802.31,
+     "yield_t_ha": 1.54
+    },
+    "NG-NA": {
+     "area_ha_2023": 391577.03,
+     "area_ha": 408806.42,
+     "production_t_2023": 500240.28,
+     "production_t": 521250.37,
+     "yield_t_ha": 1.28
+    },
+    "NG-NI": {
+     "area_ha_2023": 80335.47,
+     "area_ha": 83870.23,
+     "production_t_2023": 159944.47,
+     "production_t": 166662.14,
+     "yield_t_ha": 1.99
+    },
+    "NG-PL": {
+     "area_ha_2023": 177207.61,
+     "area_ha": 185004.75,
+     "production_t_2023": 305028.32,
+     "production_t": 317839.51,
+     "yield_t_ha": 1.72
+    },
+    "NG-AD": {
+     "area_ha_2023": 241231.13,
+     "area_ha": 253775.15,
+     "production_t_2023": 279913.66,
+     "production_t": 291670.03,
+     "yield_t_ha": 1.15
+    },
+    "NG-BO": {
+     "area_ha_2023": 314315.53,
+     "area_ha": 314629.85,
+     "production_t_2023": 338708.28,
+     "production_t": 318724.5,
+     "yield_t_ha": 1.01
+    },
+    "NG-BA": {
+     "area_ha_2023": 382448.58,
+     "area_ha": 402335.91,
+     "production_t_2023": 438735.68,
+     "production_t": 457162.57,
+     "yield_t_ha": 1.14
+    },
+    "NG-GO": {
+     "area_ha_2023": 289234.95,
+     "area_ha": 304275.17,
+     "production_t_2023": 325619.26,
+     "production_t": 339295.27,
+     "yield_t_ha": 1.12
+    },
+    "NG-TA": {
+     "area_ha_2023": 289552.26,
+     "area_ha": 304608.98,
+     "production_t_2023": 327219.4,
+     "production_t": 340962.62,
+     "yield_t_ha": 1.12
+    },
+    "NG-YO": {
+     "area_ha_2023": 217891.92,
+     "area_ha": 218109.82,
+     "production_t_2023": 260906.34,
+     "production_t": 261428.15,
+     "yield_t_ha": 1.2
+    },
+    "NG-JI": {
+     "area_ha_2023": 270187.82,
+     "area_ha": 284237.59,
+     "production_t_2023": 332122.66,
+     "production_t": 346071.81,
+     "yield_t_ha": 1.22
+    },
+    "NG-KD": {
+     "area_ha_2023": 379321.53,
+     "area_ha": 344044.63,
+     "production_t_2023": 439549.69,
+     "production_t": 405704.36,
+     "yield_t_ha": 1.18
+    },
+    "NG-KN": {
+     "area_ha_2023": 524678.79,
+     "area_ha": 551962.09,
+     "production_t_2023": 594407.71,
+     "production_t": 619372.84,
+     "yield_t_ha": 1.12
+    },
+    "NG-KT": {
+     "area_ha_2023": 267868.06,
+     "area_ha": 243492.07,
+     "production_t_2023": 293485.36,
+     "production_t": 266778.19,
+     "yield_t_ha": 1.1
+    },
+    "NG-KE": {
+     "area_ha_2023": 308847.96,
+     "area_ha": 280742.79,
+     "production_t_2023": 391005.5,
+     "production_t": 393351.53,
+     "yield_t_ha": 1.4
+    },
+    "NG-SO": {
+     "area_ha_2023": 239755.92,
+     "area_ha": 217938.13,
+     "production_t_2023": 365144.62,
+     "production_t": 328958.78,
+     "yield_t_ha": 1.51
+    },
+    "NG-ZA": {
+     "area_ha_2023": 339171.79,
+     "area_ha": 308307.16,
+     "production_t_2023": 364152.17,
+     "production_t": 327700.54,
+     "yield_t_ha": 1.06
+    },
+    "NG-EN": {
+     "area_ha_2023": 13354.76,
+     "area_ha": 13942.37,
+     "production_t_2023": 13806.75,
+     "production_t": 14359.02,
+     "yield_t_ha": 1.03
+    },
+    "NG-OY": {
+     "area_ha_2023": 48601.98,
+     "area_ha": 50740.47,
+     "production_t_2023": 66562.62,
+     "production_t": 69225.12,
+     "yield_t_ha": 1.36
+    }
+   },
+   "notListed": [
+    "NG-AB",
+    "NG-AK",
+    "NG-AN",
+    "NG-BY",
+    "NG-CR",
+    "NG-DE",
+    "NG-EB",
+    "NG-ED",
+    "NG-EK",
+    "NG-IM",
+    "NG-LA",
+    "NG-OG",
+    "NG-ON",
+    "NG-OS",
+    "NG-RI"
+   ]
+  },
+  "millet": {
+   "page": 163,
+   "national": {
+    "area_ha_2023": 1542875.22,
+    "area_ha": 1547775.81,
+    "production_t_2023": 1549044.93,
+    "production_t": 1546293.37,
+    "yield_t_ha": 1.0
+   },
+   "states": {
+    "NG-BE": {
+     "area_ha_2023": 112131.14,
+     "area_ha": 115831.46,
+     "production_t_2023": 73277.91,
+     "production_t": 75256.41,
+     "yield_t_ha": 0.65
+    },
+    "NG-FC": {
+     "area_ha_2023": 38099.87,
+     "area_ha": 39357.17,
+     "production_t_2023": 42265.33,
+     "production_t": 43406.49,
+     "yield_t_ha": 1.1
+    },
+    "NG-KO": {
+     "area_ha_2023": 33969.17,
+     "area_ha": 35090.16,
+     "production_t_2023": 27550.67,
+     "production_t": 28294.54,
+     "yield_t_ha": 0.81
+    },
+    "NG-KW": {
+     "area_ha_2023": 30424.45,
+     "area_ha": 31428.46,
+     "production_t_2023": 25249.05,
+     "production_t": 25930.78,
+     "yield_t_ha": 0.83
+    },
+    "NG-NA": {
+     "area_ha_2023": 22078.66,
+     "area_ha": 22807.26,
+     "production_t_2023": 25835.52,
+     "production_t": 26533.08,
+     "yield_t_ha": 1.16
+    },
+    "NG-NI": {
+     "area_ha_2023": 83467.24,
+     "area_ha": 86221.65,
+     "production_t_2023": 92017.25,
+     "production_t": 94501.72,
+     "yield_t_ha": 1.1
+    },
+    "NG-PL": {
+     "area_ha_2023": 71611.8,
+     "area_ha": 73974.99,
+     "production_t_2023": 59903.35,
+     "production_t": 61520.75,
+     "yield_t_ha": 0.83
+    },
+    "NG-AD": {
+     "area_ha_2023": 117971.97,
+     "area_ha": 121865.05,
+     "production_t_2023": 136181.35,
+     "production_t": 139858.25,
+     "yield_t_ha": 1.15
+    },
+    "NG-BO": {
+     "area_ha_2023": 85953.54,
+     "area_ha": 86383.31,
+     "production_t_2023": 64575.2,
+     "production_t": 58053.11,
+     "yield_t_ha": 0.67
+    },
+    "NG-BA": {
+     "area_ha_2023": 80534.26,
+     "area_ha": 83191.89,
+     "production_t_2023": 62265.74,
+     "production_t": 63946.91,
+     "yield_t_ha": 0.77
+    },
+    "NG-GO": {
+     "area_ha_2023": 109128.71,
+     "area_ha": 112729.96,
+     "production_t_2023": 99608.26,
+     "production_t": 102297.68,
+     "yield_t_ha": 0.91
+    },
+    "NG-TA": {
+     "area_ha_2023": 100384.63,
+     "area_ha": 103697.32,
+     "production_t_2023": 72775.08,
+     "production_t": 74740.0,
+     "yield_t_ha": 0.72
+    },
+    "NG-YO": {
+     "area_ha_2023": 180220.04,
+     "area_ha": 181481.58,
+     "production_t_2023": 199848.54,
+     "production_t": 203845.51,
+     "yield_t_ha": 1.12
+    },
+    "NG-JI": {
+     "area_ha_2023": 82032.64,
+     "area_ha": 84739.72,
+     "production_t_2023": 53711.16,
+     "production_t": 54785.38,
+     "yield_t_ha": 0.65
+    },
+    "NG-KD": {
+     "area_ha_2023": 59094.48,
+     "area_ha": 55548.81,
+     "production_t_2023": 38401.02,
+     "production_t": 38823.43,
+     "yield_t_ha": 0.7
+    },
+    "NG-KN": {
+     "area_ha_2023": 46167.9,
+     "area_ha": 47691.44,
+     "production_t_2023": 72678.54,
+     "production_t": 74640.86,
+     "yield_t_ha": 1.57
+    },
+    "NG-KT": {
+     "area_ha_2023": 105400.54,
+     "area_ha": 100130.51,
+     "production_t_2023": 115614.2,
+     "production_t": 118042.1,
+     "yield_t_ha": 1.18
+    },
+    "NG-KE": {
+     "area_ha_2023": 78240.41,
+     "area_ha": 78396.9,
+     "production_t_2023": 60727.13,
+     "production_t": 61395.12,
+     "yield_t_ha": 0.78
+    },
+    "NG-SO": {
+     "area_ha_2023": 68443.98,
+     "area_ha": 56329.39,
+     "production_t_2023": 155780.14,
+     "production_t": 140046.34,
+     "yield_t_ha": 2.49
+    },
+    "NG-ZA": {
+     "area_ha_2023": 37519.78,
+     "area_ha": 30878.78,
+     "production_t_2023": 70779.49,
+     "production_t": 60374.91,
+     "yield_t_ha": 1.96
+    }
+   },
+   "notListed": [
+    "NG-AB",
+    "NG-AK",
+    "NG-AN",
+    "NG-BY",
+    "NG-CR",
+    "NG-DE",
+    "NG-EB",
+    "NG-ED",
+    "NG-EK",
+    "NG-EN",
+    "NG-IM",
+    "NG-LA",
+    "NG-OG",
+    "NG-ON",
+    "NG-OS",
+    "NG-OY",
+    "NG-RI"
+   ]
+  },
+  "cowpea": {
+   "page": 165,
+   "national": {
+    "area_ha_2023": 4817578.94,
+    "area_ha": 4834377.23,
+    "production_t_2023": 3924974.44,
+    "production_t": 4093945.27,
+    "yield_t_ha": 0.85
+   },
+   "states": {
+    "NG-BE": {
+     "area_ha_2023": 108799.49,
+     "area_ha": 109887.49,
+     "production_t_2023": 126854.19,
+     "production_t": 134972.85,
+     "yield_t_ha": 1.23
+    },
+    "NG-FC": {
+     "area_ha_2023": 135944.87,
+     "area_ha": 137304.32,
+     "production_t_2023": 110816.59,
+     "production_t": 117908.85,
+     "yield_t_ha": 0.86
+    },
+    "NG-KO": {
+     "area_ha_2023": 353010.92,
+     "area_ha": 356541.03,
+     "production_t_2023": 156627.41,
+     "production_t": 166651.57,
+     "yield_t_ha": 0.47
+    },
+    "NG-KW": {
+     "area_ha_2023": 227905.29,
+     "area_ha": 230184.34,
+     "production_t_2023": 190574.1,
+     "production_t": 202770.84,
+     "yield_t_ha": 0.88
+    },
+    "NG-NA": {
+     "area_ha_2023": 69731.0,
+     "area_ha": 70428.31,
+     "production_t_2023": 82637.54,
+     "production_t": 87926.34,
+     "yield_t_ha": 1.25
+    },
+    "NG-NI": {
+     "area_ha_2023": 80847.73,
+     "area_ha": 81656.21,
+     "production_t_2023": 119241.26,
+     "production_t": 126872.7,
+     "yield_t_ha": 1.55
+    },
+    "NG-PL": {
+     "area_ha_2023": 165933.95,
+     "area_ha": 167593.29,
+     "production_t_2023": 98050.93,
+     "production_t": 104326.19,
+     "yield_t_ha": 0.62
+    },
+    "NG-AD": {
+     "area_ha_2023": 189021.18,
+     "area_ha": 190911.39,
+     "production_t_2023": 203000.74,
+     "production_t": 215992.78,
+     "yield_t_ha": 1.13
+    },
+    "NG-BO": {
+     "area_ha_2023": 197042.85,
+     "area_ha": 186796.63,
+     "production_t_2023": 161388.05,
+     "production_t": 150897.82,
+     "yield_t_ha": 0.81
+    },
+    "NG-BA": {
+     "area_ha_2023": 212476.6,
+     "area_ha": 214601.37,
+     "production_t_2023": 174970.08,
+     "production_t": 186168.17,
+     "yield_t_ha": 0.87
+    },
+    "NG-GO": {
+     "area_ha_2023": 322807.92,
+     "area_ha": 326036.0,
+     "production_t_2023": 290665.72,
+     "production_t": 309268.32,
+     "yield_t_ha": 0.95
+    },
+    "NG-TA": {
+     "area_ha_2023": 253464.62,
+     "area_ha": 255999.26,
+     "production_t_2023": 240007.22,
+     "production_t": 255367.69,
+     "yield_t_ha": 1.0
+    },
+    "NG-YO": {
+     "area_ha_2023": 108964.09,
+     "area_ha": 107656.52,
+     "production_t_2023": 223309.77,
+     "production_t": 223533.08,
+     "yield_t_ha": 2.08
+    },
+    "NG-JI": {
+     "area_ha_2023": 109748.29,
+     "area_ha": 110845.77,
+     "production_t_2023": 177639.28,
+     "production_t": 189008.2,
+     "yield_t_ha": 1.71
+    },
+    "NG-KD": {
+     "area_ha_2023": 167942.13,
+     "area_ha": 166094.77,
+     "production_t_2023": 140353.36,
+     "production_t": 140914.77,
+     "yield_t_ha": 0.85
+    },
+    "NG-KN": {
+     "area_ha_2023": 185794.76,
+     "area_ha": 187281.12,
+     "production_t_2023": 155998.75,
+     "production_t": 165982.67,
+     "yield_t_ha": 0.89
+    },
+    "NG-KT": {
+     "area_ha_2023": 107923.33,
+     "area_ha": 102311.32,
+     "production_t_2023": 98733.22,
+     "production_t": 97548.42,
+     "yield_t_ha": 0.95
+    },
+    "NG-KE": {
+     "area_ha_2023": 99580.88,
+     "area_ha": 94402.67,
+     "production_t_2023": 80744.12,
+     "production_t": 81147.84,
+     "yield_t_ha": 0.86
+    },
+    "NG-SO": {
+     "area_ha_2023": 129074.19,
+     "area_ha": 130364.93,
+     "production_t_2023": 98934.91,
+     "production_t": 92998.82,
+     "yield_t_ha": 0.71
+    },
+    "NG-ZA": {
+     "area_ha_2023": 110825.46,
+     "area_ha": 111933.71,
+     "production_t_2023": 63744.78,
+     "production_t": 59537.62,
+     "yield_t_ha": 0.53
+    },
+    "NG-AB": {
+     "area_ha_2023": 40120.0,
+     "area_ha": 40521.2,
+     "production_t_2023": 44278.5,
+     "production_t": 47112.32,
+     "yield_t_ha": 1.16
+    },
+    "NG-AN": {
+     "area_ha_2023": 129662.92,
+     "area_ha": 130959.55,
+     "production_t_2023": 53313.96,
+     "production_t": 56726.05,
+     "yield_t_ha": 0.43
+    },
+    "NG-EB": {
+     "area_ha_2023": 64028.93,
+     "area_ha": 64669.22,
+     "production_t_2023": 36997.47,
+     "production_t": 39365.31,
+     "yield_t_ha": 0.61
+    },
+    "NG-EN": {
+     "area_ha_2023": 112809.03,
+     "area_ha": 113937.12,
+     "production_t_2023": 78903.99,
+     "production_t": 83953.85,
+     "yield_t_ha": 0.74
+    },
+    "NG-IM": {
+     "area_ha_2023": 97003.67,
+     "area_ha": 97973.71,
+     "production_t_2023": 59126.67,
+     "production_t": 62910.78,
+     "yield_t_ha": 0.64
+    },
+    "NG-AK": {
+     "area_ha_2023": 28237.07,
+     "area_ha": 28519.44,
+     "production_t_2023": 39199.71,
+     "production_t": 41708.5,
+     "yield_t_ha": 1.46
+    },
+    "NG-BY": {
+     "area_ha_2023": 29834.81,
+     "area_ha": 30133.15,
+     "production_t_2023": 26022.16,
+     "production_t": 27687.58,
+     "yield_t_ha": 0.92
+    },
+    "NG-DE": {
+     "area_ha_2023": 23016.26,
+     "area_ha": 23246.43,
+     "production_t_2023": 21110.34,
+     "production_t": 22461.4,
+     "yield_t_ha": 0.97
+    },
+    "NG-ED": {
+     "area_ha_2023": 51647.54,
+     "area_ha": 52164.01,
+     "production_t_2023": 40001.71,
+     "production_t": 42561.82,
+     "yield_t_ha": 0.82
+    },
+    "NG-CR": {
+     "area_ha_2023": 5286.83,
+     "area_ha": 5339.7,
+     "production_t_2023": 5185.19,
+     "production_t": 5517.05,
+     "yield_t_ha": 1.03
+    },
+    "NG-RI": {
+     "area_ha_2023": 90362.48,
+     "area_ha": 91266.1,
+     "production_t_2023": 42141.33,
+     "production_t": 44838.37,
+     "yield_t_ha": 0.49
+    },
+    "NG-EK": {
+     "area_ha_2023": 164042.47,
+     "area_ha": 165682.89,
+     "production_t_2023": 91602.06,
+     "production_t": 97464.59,
+     "yield_t_ha": 0.59
+    },
+    "NG-OG": {
+     "area_ha_2023": 82612.93,
+     "area_ha": 83439.06,
+     "production_t_2023": 49394.64,
+     "production_t": 52555.9,
+     "yield_t_ha": 0.63
+    },
+    "NG-ON": {
+     "area_ha_2023": 135687.5,
+     "area_ha": 137044.37,
+     "production_t_2023": 106216.96,
+     "production_t": 113014.84,
+     "yield_t_ha": 0.82
+    },
+    "NG-OS": {
+     "area_ha_2023": 196054.86,
+     "area_ha": 198015.41,
+     "production_t_2023": 81779.15,
+     "production_t": 87013.02,
+     "yield_t_ha": 0.44
+    },
+    "NG-OY": {
+     "area_ha_2023": 117557.17,
+     "area_ha": 118732.74,
+     "production_t_2023": 98328.64,
+     "production_t": 98525.3,
+     "yield_t_ha": 0.83
+    },
+    "NG-LA": {
+     "area_ha_2023": 112774.92,
+     "area_ha": 113902.67,
+     "production_t_2023": 57079.91,
+     "production_t": 60733.03,
+     "yield_t_ha": 0.53
+    }
+   },
+   "notListed": []
+  },
+  "groundnut": {
+   "page": 166,
+   "national": {
+    "area_ha_2023": 4426839.97,
+    "area_ha": 4400927.3,
+    "production_t_2023": 4965239.84,
+    "production_t": 5084548.59,
+    "yield_t_ha": 1.16
+   },
+   "states": {
+    "NG-AD": {
+     "area_ha_2023": 72187.05,
+     "area_ha": 73053.29,
+     "production_t_2023": 152152.89,
+     "production_t": 160064.84,
+     "yield_t_ha": 2.19
+    },
+    "NG-BA": {
+     "area_ha_2023": 502602.63,
+     "area_ha": 508633.86,
+     "production_t_2023": 620491.27,
+     "production_t": 652756.82,
+     "yield_t_ha": 1.28
+    },
+    "NG-BY": {
+     "area_ha_2023": 30921.77,
+     "area_ha": 31292.83,
+     "production_t_2023": 29171.91,
+     "production_t": 30688.85,
+     "yield_t_ha": 0.98
+    },
+    "NG-BE": {
+     "area_ha_2023": 330533.07,
+     "area_ha": 334499.46,
+     "production_t_2023": 313925.45,
+     "production_t": 330249.57,
+     "yield_t_ha": 0.99
+    },
+    "NG-BO": {
+     "area_ha_2023": 195137.04,
+     "area_ha": 195332.17,
+     "production_t_2023": 221147.88,
+     "production_t": 191735.21,
+     "yield_t_ha": 0.98
+    },
+    "NG-CR": {
+     "area_ha_2023": 16651.11,
+     "area_ha": 16850.93,
+     "production_t_2023": 21140.07,
+     "production_t": 22239.36,
+     "yield_t_ha": 1.32
+    },
+    "NG-EB": {
+     "area_ha_2023": 6380.11,
+     "area_ha": 6456.67,
+     "production_t_2023": 6189.03,
+     "production_t": 6510.86,
+     "yield_t_ha": 1.01
+    },
+    "NG-ED": {
+     "area_ha_2023": 12023.12,
+     "area_ha": 12167.4,
+     "production_t_2023": 7533.47,
+     "production_t": 7925.21,
+     "yield_t_ha": 0.65
+    },
+    "NG-EN": {
+     "area_ha_2023": 6041.77,
+     "area_ha": 6114.27,
+     "production_t_2023": 7718.91,
+     "production_t": 8120.29,
+     "yield_t_ha": 1.33
+    },
+    "NG-FC": {
+     "area_ha_2023": 218784.52,
+     "area_ha": 221409.93,
+     "production_t_2023": 159037.32,
+     "production_t": 167307.27,
+     "yield_t_ha": 0.76
+    },
+    "NG-GO": {
+     "area_ha_2023": 145606.62,
+     "area_ha": 147353.9,
+     "production_t_2023": 156812.05,
+     "production_t": 164966.28,
+     "yield_t_ha": 1.12
+    },
+    "NG-IM": {
+     "area_ha_2023": 10863.1,
+     "area_ha": 10993.46,
+     "production_t_2023": 9074.93,
+     "production_t": 9546.83,
+     "yield_t_ha": 0.87
+    },
+    "NG-JI": {
+     "area_ha_2023": 184298.1,
+     "area_ha": 186509.68,
+     "production_t_2023": 278645.63,
+     "production_t": 293135.2,
+     "yield_t_ha": 1.57
+    },
+    "NG-KD": {
+     "area_ha_2023": 250080.88,
+     "area_ha": 247079.91,
+     "production_t_2023": 326465.77,
+     "production_t": 332995.09,
+     "yield_t_ha": 1.35
+    },
+    "NG-KN": {
+     "area_ha_2023": 263505.69,
+     "area_ha": 266667.76,
+     "production_t_2023": 172910.5,
+     "production_t": 181901.84,
+     "yield_t_ha": 0.68
+    },
+    "NG-KT": {
+     "area_ha_2023": 167695.32,
+     "area_ha": 154279.7,
+     "production_t_2023": 151851.55,
+     "production_t": 152762.66,
+     "yield_t_ha": 0.99
+    },
+    "NG-KE": {
+     "area_ha_2023": 179452.61,
+     "area_ha": 180529.32,
+     "production_t_2023": 216430.77,
+     "production_t": 225737.29,
+     "yield_t_ha": 1.25
+    },
+    "NG-KO": {
+     "area_ha_2023": 163309.0,
+     "area_ha": 165268.71,
+     "production_t_2023": 197330.53,
+     "production_t": 207591.71,
+     "yield_t_ha": 1.26
+    },
+    "NG-KW": {
+     "area_ha_2023": 234601.87,
+     "area_ha": 237417.09,
+     "production_t_2023": 292576.75,
+     "production_t": 307790.75,
+     "yield_t_ha": 1.3
+    },
+    "NG-NA": {
+     "area_ha_2023": 113947.75,
+     "area_ha": 115315.13,
+     "production_t_2023": 243226.74,
+     "production_t": 255874.53,
+     "yield_t_ha": 2.22
+    },
+    "NG-NI": {
+     "area_ha_2023": 260484.8,
+     "area_ha": 263610.62,
+     "production_t_2023": 317309.71,
+     "production_t": 330954.03,
+     "yield_t_ha": 1.26
+    },
+    "NG-OG": {
+     "area_ha_2023": 22970.8,
+     "area_ha": 23246.45,
+     "production_t_2023": 45015.37,
+     "production_t": 47356.17,
+     "yield_t_ha": 2.04
+    },
+    "NG-OS": {
+     "area_ha_2023": 48454.98,
+     "area_ha": 49036.44,
+     "production_t_2023": 61994.65,
+     "production_t": 65218.38,
+     "yield_t_ha": 1.33
+    },
+    "NG-OY": {
+     "area_ha_2023": 59064.33,
+     "area_ha": 59773.1,
+     "production_t_2023": 68253.23,
+     "production_t": 71802.4,
+     "yield_t_ha": 1.2
+    },
+    "NG-PL": {
+     "area_ha_2023": 177881.75,
+     "area_ha": 180016.33,
+     "production_t_2023": 241071.01,
+     "production_t": 253606.7,
+     "yield_t_ha": 1.41
+    },
+    "NG-SO": {
+     "area_ha_2023": 237695.25,
+     "area_ha": 216778.07,
+     "production_t_2023": 116084.96,
+     "production_t": 105637.31,
+     "yield_t_ha": 0.49
+    },
+    "NG-TA": {
+     "area_ha_2023": 266019.06,
+     "area_ha": 269211.29,
+     "production_t_2023": 276374.0,
+     "production_t": 290745.45,
+     "yield_t_ha": 1.08
+    },
+    "NG-YO": {
+     "area_ha_2023": 55898.44,
+     "area_ha": 56569.22,
+     "production_t_2023": 69551.3,
+     "production_t": 70942.33,
+     "yield_t_ha": 1.25
+    },
+    "NG-ZA": {
+     "area_ha_2023": 193747.43,
+     "area_ha": 165460.3,
+     "production_t_2023": 185752.16,
+     "production_t": 138385.36,
+     "yield_t_ha": 0.84
+    }
+   },
+   "notListed": [
+    "NG-AB",
+    "NG-AK",
+    "NG-AN",
+    "NG-DE",
+    "NG-EK",
+    "NG-LA",
+    "NG-ON",
+    "NG-RI"
+   ]
+  },
+  "soybean": {
+   "page": 167,
+   "national": {
+    "area_ha_2023": 983136.89,
+    "area_ha": 992633.58,
+    "production_t_2023": 945870.1,
+    "production_t": 947952.08,
+    "yield_t_ha": 0.95
+   },
+   "states": {
+    "NG-BE": {
+     "area_ha_2023": 82351.47,
+     "area_ha": 83751.45,
+     "production_t_2023": 202665.67,
+     "production_t": 205300.33,
+     "yield_t_ha": 2.45
+    },
+    "NG-FC": {
+     "area_ha_2023": 49589.96,
+     "area_ha": 50432.99,
+     "production_t_2023": 28692.91,
+     "production_t": 29065.91,
+     "yield_t_ha": 0.58
+    },
+    "NG-KO": {
+     "area_ha_2023": 48153.15,
+     "area_ha": 48971.76,
+     "production_t_2023": 40204.54,
+     "production_t": 40727.2,
+     "yield_t_ha": 0.83
+    },
+    "NG-KW": {
+     "area_ha_2023": 61268.7,
+     "area_ha": 62310.27,
+     "production_t_2023": 55005.4,
+     "production_t": 55720.47,
+     "yield_t_ha": 0.89
+    },
+    "NG-NA": {
+     "area_ha_2023": 31008.05,
+     "area_ha": 31535.19,
+     "production_t_2023": 24800.07,
+     "production_t": 25122.47,
+     "yield_t_ha": 0.8
+    },
+    "NG-NI": {
+     "area_ha_2023": 100353.66,
+     "area_ha": 102059.68,
+     "production_t_2023": 53818.71,
+     "production_t": 54087.81,
+     "yield_t_ha": 0.53
+    },
+    "NG-PL": {
+     "area_ha_2023": 37530.2,
+     "area_ha": 38168.21,
+     "production_t_2023": 24849.7,
+     "production_t": 25172.74,
+     "yield_t_ha": 0.66
+    },
+    "NG-AD": {
+     "area_ha_2023": 54682.7,
+     "area_ha": 55612.3,
+     "production_t_2023": 43904.5,
+     "production_t": 44475.26,
+     "yield_t_ha": 0.8
+    },
+    "NG-BA": {
+     "area_ha_2023": 34559.66,
+     "area_ha": 35147.18,
+     "production_t_2023": 22444.17,
+     "production_t": 22735.94,
+     "yield_t_ha": 0.65
+    },
+    "NG-BO": {
+     "area_ha_2023": 23313.24,
+     "area_ha": 23336.55,
+     "production_t_2023": 17058.65,
+     "production_t": 14039.27,
+     "yield_t_ha": 0.6
+    },
+    "NG-GO": {
+     "area_ha_2023": 61851.66,
+     "area_ha": 62903.14,
+     "production_t_2023": 52017.75,
+     "production_t": 52693.98,
+     "yield_t_ha": 0.84
+    },
+    "NG-TA": {
+     "area_ha_2023": 41956.33,
+     "area_ha": 42669.58,
+     "production_t_2023": 59265.99,
+     "production_t": 60036.45,
+     "yield_t_ha": 1.41
+    },
+    "NG-JI": {
+     "area_ha_2023": 37123.77,
+     "area_ha": 37754.87,
+     "production_t_2023": 30551.46,
+     "production_t": 30948.63,
+     "yield_t_ha": 0.82
+    },
+    "NG-KD": {
+     "area_ha_2023": 87412.96,
+     "area_ha": 88287.08,
+     "production_t_2023": 92538.85,
+     "production_t": 93741.86,
+     "yield_t_ha": 1.06
+    },
+    "NG-KN": {
+     "area_ha_2023": 56121.25,
+     "area_ha": 57075.31,
+     "production_t_2023": 66057.21,
+     "production_t": 66915.95,
+     "yield_t_ha": 1.17
+    },
+    "NG-KT": {
+     "area_ha_2023": 45126.14,
+     "area_ha": 45035.89,
+     "production_t_2023": 34031.94,
+     "production_t": 34202.1,
+     "yield_t_ha": 0.76
+    },
+    "NG-KE": {
+     "area_ha_2023": 38541.12,
+     "area_ha": 39042.15,
+     "production_t_2023": 35049.41,
+     "production_t": 35294.76,
+     "yield_t_ha": 0.9
+    },
+    "NG-SO": {
+     "area_ha_2023": 36251.24,
+     "area_ha": 31647.34,
+     "production_t_2023": 31895.21,
+     "production_t": 26249.75,
+     "yield_t_ha": 0.83
+    },
+    "NG-EK": {
+     "area_ha_2023": 22034.77,
+     "area_ha": 22409.36,
+     "production_t_2023": 7213.42,
+     "production_t": 7307.2,
+     "yield_t_ha": 0.33
+    },
+    "NG-OY": {
+     "area_ha_2023": 33906.86,
+     "area_ha": 34483.27,
+     "production_t_2023": 23804.54,
+     "production_t": 24114.0,
+     "yield_t_ha": 0.7
+    }
+   },
+   "notListed": [
+    "NG-AB",
+    "NG-AK",
+    "NG-AN",
+    "NG-BY",
+    "NG-CR",
+    "NG-DE",
+    "NG-EB",
+    "NG-ED",
+    "NG-EN",
+    "NG-IM",
+    "NG-LA",
+    "NG-OG",
+    "NG-ON",
+    "NG-OS",
+    "NG-RI",
+    "NG-YO",
+    "NG-ZA"
+   ]
+  },
+  "yam": {
+   "page": 169,
+   "national": {
+    "area_ha_2023": 6224714.18,
+    "area_ha": 6335594.68,
+    "production_t_2023": 53398019.83,
+    "production_t": 54577973.19,
+    "yield_t_ha": 8.61
+   },
+   "states": {
+    "NG-AB": {
+     "area_ha_2023": 313604.08,
+     "area_ha": 319248.95,
+     "production_t_2023": 2106040.13,
+     "production_t": 2154479.05,
+     "yield_t_ha": 6.75
+    },
+    "NG-AK": {
+     "area_ha_2023": 248969.99,
+     "area_ha": 253451.45,
+     "production_t_2023": 2225874.15,
+     "production_t": 2277069.25,
+     "yield_t_ha": 8.98
+    },
+    "NG-AN": {
+     "area_ha_2023": 135102.52,
+     "area_ha": 137534.37,
+     "production_t_2023": 759768.14,
+     "production_t": 774963.5,
+     "yield_t_ha": 5.63
+    },
+    "NG-BY": {
+     "area_ha_2023": 278736.55,
+     "area_ha": 283753.8,
+     "production_t_2023": 1084634.4,
+     "production_t": 1109580.99,
+     "yield_t_ha": 3.91
+    },
+    "NG-BE": {
+     "area_ha_2023": 175706.61,
+     "area_ha": 178869.33,
+     "production_t_2023": 2773201.5,
+     "production_t": 2828665.53,
+     "yield_t_ha": 15.81
+    },
+    "NG-CR": {
+     "area_ha_2023": 277155.73,
+     "area_ha": 282144.53,
+     "production_t_2023": 2603172.05,
+     "production_t": 2663045.01,
+     "yield_t_ha": 9.44
+    },
+    "NG-DE": {
+     "area_ha_2023": 133546.15,
+     "area_ha": 135949.98,
+     "production_t_2023": 1207430.12,
+     "production_t": 1235201.01,
+     "yield_t_ha": 9.09
+    },
+    "NG-EB": {
+     "area_ha_2023": 288319.21,
+     "area_ha": 293508.95,
+     "production_t_2023": 2729305.03,
+     "production_t": 2783891.14,
+     "yield_t_ha": 9.48
+    },
+    "NG-ED": {
+     "area_ha_2023": 379533.78,
+     "area_ha": 386365.39,
+     "production_t_2023": 2966668.56,
+     "production_t": 3034901.94,
+     "yield_t_ha": 7.86
+    },
+    "NG-EK": {
+     "area_ha_2023": 190618.41,
+     "area_ha": 194049.54,
+     "production_t_2023": 1502150.1,
+     "production_t": 1536699.55,
+     "yield_t_ha": 7.92
+    },
+    "NG-EN": {
+     "area_ha_2023": 226765.26,
+     "area_ha": 230847.04,
+     "production_t_2023": 3030597.11,
+     "production_t": 3100300.84,
+     "yield_t_ha": 13.43
+    },
+    "NG-FC": {
+     "area_ha_2023": 612060.05,
+     "area_ha": 623077.13,
+     "production_t_2023": 2563534.65,
+     "production_t": 2622495.94,
+     "yield_t_ha": 4.21
+    },
+    "NG-IM": {
+     "area_ha_2023": 81860.07,
+     "area_ha": 83333.55,
+     "production_t_2023": 292526.44,
+     "production_t": 299254.55,
+     "yield_t_ha": 3.59
+    },
+    "NG-KD": {
+     "area_ha_2023": 163907.55,
+     "area_ha": 166202.26,
+     "production_t_2023": 2326871.0,
+     "production_t": 2380389.04,
+     "yield_t_ha": 14.32
+    },
+    "NG-KE": {
+     "area_ha_2023": 127182.16,
+     "area_ha": 128962.71,
+     "production_t_2023": 830243.17,
+     "production_t": 849338.76,
+     "yield_t_ha": 6.59
+    },
+    "NG-KO": {
+     "area_ha_2023": 159344.38,
+     "area_ha": 162212.58,
+     "production_t_2023": 1508500.28,
+     "production_t": 1543195.78,
+     "yield_t_ha": 9.51
+    },
+    "NG-KW": {
+     "area_ha_2023": 209734.85,
+     "area_ha": 213510.07,
+     "production_t_2023": 1893496.92,
+     "production_t": 1937047.35,
+     "yield_t_ha": 9.07
+    },
+    "NG-NA": {
+     "area_ha_2023": 193568.18,
+     "area_ha": 197052.4,
+     "production_t_2023": 3813538.28,
+     "production_t": 3889809.04,
+     "yield_t_ha": 19.74
+    },
+    "NG-NI": {
+     "area_ha_2023": 299262.68,
+     "area_ha": 304649.4,
+     "production_t_2023": 5048741.89,
+     "production_t": 5149716.73,
+     "yield_t_ha": 16.9
+    },
+    "NG-OG": {
+     "area_ha_2023": 137930.06,
+     "area_ha": 140412.8,
+     "production_t_2023": 890117.5,
+     "production_t": 910590.2,
+     "yield_t_ha": 6.49
+    },
+    "NG-ON": {
+     "area_ha_2023": 202996.02,
+     "area_ha": 206649.95,
+     "production_t_2023": 1962136.89,
+     "production_t": 2007266.04,
+     "yield_t_ha": 9.71
+    },
+    "NG-OS": {
+     "area_ha_2023": 179919.4,
+     "area_ha": 183157.95,
+     "production_t_2023": 2173425.43,
+     "production_t": 2223414.21,
+     "yield_t_ha": 12.14
+    },
+    "NG-OY": {
+     "area_ha_2023": 306685.98,
+     "area_ha": 312206.33,
+     "production_t_2023": 1413717.04,
+     "production_t": 1443405.09,
+     "yield_t_ha": 4.62
+    },
+    "NG-PL": {
+     "area_ha_2023": 112099.24,
+     "area_ha": 114117.02,
+     "production_t_2023": 1490473.96,
+     "production_t": 1524754.87,
+     "yield_t_ha": 13.36
+    },
+    "NG-RI": {
+     "area_ha_2023": 506300.36,
+     "area_ha": 515413.77,
+     "production_t_2023": 1177625.25,
+     "production_t": 1204710.63,
+     "yield_t_ha": 2.34
+    },
+    "NG-TA": {
+     "area_ha_2023": 283804.93,
+     "area_ha": 288913.42,
+     "production_t_2023": 3024229.86,
+     "production_t": 3093787.15,
+     "yield_t_ha": 10.71
+    }
+   },
+   "notListed": [
+    "NG-AD",
+    "NG-BA",
+    "NG-BO",
+    "NG-GO",
+    "NG-JI",
+    "NG-KN",
+    "NG-KT",
+    "NG-LA",
+    "NG-SO",
+    "NG-YO",
+    "NG-ZA"
+   ]
+  },
+  "cassava": {
+   "page": 171,
+   "national": {
+    "area_ha_2023": 9153846.83,
+    "area_ha": 9281806.83,
+    "production_t_2023": 63068559.09,
+    "production_t": 64361224.58,
+    "yield_t_ha": 6.93
+   },
+   "states": {
+    "NG-BE": {
+     "area_ha_2023": 411615.3,
+     "area_ha": 418612.76,
+     "production_t_2023": 4110238.0,
+     "production_t": 4204773.47,
+     "yield_t_ha": 10.04
+    },
+    "NG-FC": {
+     "area_ha_2023": 350818.48,
+     "area_ha": 356782.4,
+     "production_t_2023": 2002035.43,
+     "production_t": 2048082.25,
+     "yield_t_ha": 5.74
+    },
+    "NG-KO": {
+     "area_ha_2023": 363128.74,
+     "area_ha": 369301.93,
+     "production_t_2023": 3885681.64,
+     "production_t": 3975052.32,
+     "yield_t_ha": 10.76
+    },
+    "NG-KW": {
+     "area_ha_2023": 384502.17,
+     "area_ha": 391038.71,
+     "production_t_2023": 1631749.77,
+     "production_t": 1669280.02,
+     "yield_t_ha": 4.27
+    },
+    "NG-NA": {
+     "area_ha_2023": 289152.59,
+     "area_ha": 294068.18,
+     "production_t_2023": 1968815.54,
+     "production_t": 2014098.3,
+     "yield_t_ha": 6.85
+    },
+    "NG-NI": {
+     "area_ha_2023": 345011.94,
+     "area_ha": 348462.06,
+     "production_t_2023": 1848488.39,
+     "production_t": 1866973.27,
+     "yield_t_ha": 5.36
+    },
+    "NG-PL": {
+     "area_ha_2023": 305817.75,
+     "area_ha": 311016.66,
+     "production_t_2023": 1179565.02,
+     "production_t": 1206695.01,
+     "yield_t_ha": 3.88
+    },
+    "NG-TA": {
+     "area_ha_2023": 190087.96,
+     "area_ha": 193319.45,
+     "production_t_2023": 1594598.99,
+     "production_t": 1631274.76,
+     "yield_t_ha": 8.44
+    },
+    "NG-BA": {
+     "area_ha_2023": 131363.54,
+     "area_ha": 133596.72,
+     "production_t_2023": 545645.3,
+     "production_t": 558195.15,
+     "yield_t_ha": 4.18
+    },
+    "NG-GO": {
+     "area_ha_2023": 119922.35,
+     "area_ha": 121961.03,
+     "production_t_2023": 833690.53,
+     "production_t": 852865.41,
+     "yield_t_ha": 6.99
+    },
+    "NG-YO": {
+     "area_ha_2023": 176622.12,
+     "area_ha": 179624.7,
+     "production_t_2023": 544191.86,
+     "production_t": 549633.78,
+     "yield_t_ha": 3.06
+    },
+    "NG-JI": {
+     "area_ha_2023": 117515.69,
+     "area_ha": 119513.46,
+     "production_t_2023": 1151817.54,
+     "production_t": 1178309.34,
+     "yield_t_ha": 9.86
+    },
+    "NG-KD": {
+     "area_ha_2023": 189849.2,
+     "area_ha": 190228.9,
+     "production_t_2023": 2168586.35,
+     "production_t": 2190272.22,
+     "yield_t_ha": 11.51
+    },
+    "NG-KT": {
+     "area_ha_2023": 155879.0,
+     "area_ha": 152449.66,
+     "production_t_2023": 426595.42,
+     "production_t": 421476.27,
+     "yield_t_ha": 2.76
+    },
+    "NG-KE": {
+     "area_ha_2023": 129214.73,
+     "area_ha": 129473.16,
+     "production_t_2023": 686838.11,
+     "production_t": 693706.49,
+     "yield_t_ha": 5.36
+    },
+    "NG-SO": {
+     "area_ha_2023": 82638.22,
+     "area_ha": 78093.12,
+     "production_t_2023": 355751.27,
+     "production_t": 341521.22,
+     "yield_t_ha": 4.37
+    },
+    "NG-ZA": {
+     "area_ha_2023": 109417.09,
+     "area_ha": 102852.06,
+     "production_t_2023": 245675.27,
+     "production_t": 234128.53,
+     "yield_t_ha": 2.28
+    },
+    "NG-AB": {
+     "area_ha_2023": 253979.06,
+     "area_ha": 258296.7,
+     "production_t_2023": 2055262.14,
+     "production_t": 2102533.17,
+     "yield_t_ha": 8.14
+    },
+    "NG-AN": {
+     "area_ha_2023": 254819.48,
+     "area_ha": 259151.41,
+     "production_t_2023": 2419436.75,
+     "production_t": 2475083.79,
+     "yield_t_ha": 9.55
+    },
+    "NG-EB": {
+     "area_ha_2023": 811111.35,
+     "area_ha": 824900.25,
+     "production_t_2023": 29322.03,
+     "production_t": 29908.48,
+     "yield_t_ha": 0.04
+    },
+    "NG-EN": {
+     "area_ha_2023": 233474.69,
+     "area_ha": 237443.76,
+     "production_t_2023": 2406311.75,
+     "production_t": 2454437.99,
+     "yield_t_ha": 10.34
+    },
+    "NG-IM": {
+     "area_ha_2023": 315014.64,
+     "area_ha": 320369.88,
+     "production_t_2023": 3771928.0,
+     "production_t": 3858682.34,
+     "yield_t_ha": 12.04
+    },
+    "NG-AK": {
+     "area_ha_2023": 290919.38,
+     "area_ha": 295865.01,
+     "production_t_2023": 2194693.21,
+     "production_t": 2245171.15,
+     "yield_t_ha": 7.59
+    },
+    "NG-BY": {
+     "area_ha_2023": 360378.27,
+     "area_ha": 366504.7,
+     "production_t_2023": 1610377.61,
+     "production_t": 1647416.3,
+     "yield_t_ha": 4.49
+    },
+    "NG-CR": {
+     "area_ha_2023": 414298.92,
+     "area_ha": 421342.0,
+     "production_t_2023": 2802351.92,
+     "production_t": 2866806.01,
+     "yield_t_ha": 6.8
+    },
+    "NG-DE": {
+     "area_ha_2023": 231669.7,
+     "area_ha": 235608.08,
+     "production_t_2023": 2014543.82,
+     "production_t": 2060878.33,
+     "yield_t_ha": 8.75
+    },
+    "NG-ED": {
+     "area_ha_2023": 296515.82,
+     "area_ha": 301556.59,
+     "production_t_2023": 1640767.7,
+     "production_t": 1673583.06,
+     "yield_t_ha": 5.55
+    },
+    "NG-RI": {
+     "area_ha_2023": 608951.89,
+     "area_ha": 619304.07,
+     "production_t_2023": 3588299.17,
+     "production_t": 3670830.05,
+     "yield_t_ha": 5.93
+    },
+    "NG-EK": {
+     "area_ha_2023": 235776.3,
+     "area_ha": 239784.5,
+     "production_t_2023": 2030388.51,
+     "production_t": 2077087.45,
+     "yield_t_ha": 8.66
+    },
+    "NG-LA": {
+     "area_ha_2023": 246778.18,
+     "area_ha": 250973.41,
+     "production_t_2023": 1581991.5,
+     "production_t": 1618377.31,
+     "yield_t_ha": 6.45
+    },
+    "NG-OG": {
+     "area_ha_2023": 162841.13,
+     "area_ha": 165609.43,
+     "production_t_2023": 1926005.15,
+     "production_t": 1962599.25,
+     "yield_t_ha": 11.85
+    },
+    "NG-ON": {
+     "area_ha_2023": 215988.21,
+     "area_ha": 219660.01,
+     "production_t_2023": 3736428.85,
+     "production_t": 3811157.42,
+     "yield_t_ha": 17.35
+    },
+    "NG-OS": {
+     "area_ha_2023": 182075.31,
+     "area_ha": 185170.59,
+     "production_t_2023": 2078957.6,
+     "production_t": 2126773.63,
+     "yield_t_ha": 11.49
+    },
+    "NG-OY": {
+     "area_ha_2023": 186697.62,
+     "area_ha": 189871.48,
+     "production_t_2023": 2001528.93,
+     "production_t": 2043561.04,
+     "yield_t_ha": 10.76
+    }
+   },
+   "notListed": [
+    "NG-AD",
+    "NG-BO",
+    "NG-KN"
+   ]
+  }
+ }
+}

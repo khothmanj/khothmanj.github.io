@@ -1,0 +1,156 @@
+{
+ "label": "sample",
+ "seed": 20260615,
+ "unit": "risk class",
+ "note": "Illustrative flood risk, higher along the Niger and Benue rivers and the coast. The real outlook is NIHSA's Annual Flood Outlook.",
+ "states": {
+  "NG-AB": {
+   "risk": "moderate",
+   "lgasHighRisk": 1
+  },
+  "NG-AD": {
+   "risk": "high",
+   "lgasHighRisk": 6
+  },
+  "NG-AK": {
+   "risk": "moderate",
+   "lgasHighRisk": 2
+  },
+  "NG-AN": {
+   "risk": "high",
+   "lgasHighRisk": 7
+  },
+  "NG-BA": {
+   "risk": "moderate",
+   "lgasHighRisk": 2
+  },
+  "NG-BE": {
+   "risk": "high",
+   "lgasHighRisk": 11
+  },
+  "NG-BO": {
+   "risk": "low",
+   "lgasHighRisk": 2
+  },
+  "NG-BY": {
+   "risk": "high",
+   "lgasHighRisk": 10
+  },
+  "NG-CR": {
+   "risk": "low",
+   "lgasHighRisk": 1
+  },
+  "NG-DE": {
+   "risk": "high",
+   "lgasHighRisk": 9
+  },
+  "NG-EB": {
+   "risk": "low",
+   "lgasHighRisk": 1
+  },
+  "NG-ED": {
+   "risk": "high",
+   "lgasHighRisk": 12
+  },
+  "NG-EK": {
+   "risk": "moderate",
+   "lgasHighRisk": 3
+  },
+  "NG-EN": {
+   "risk": "low",
+   "lgasHighRisk": 2
+  },
+  "NG-FC": {
+   "risk": "moderate",
+   "lgasHighRisk": 2
+  },
+  "NG-GO": {
+   "risk": "low",
+   "lgasHighRisk": 1
+  },
+  "NG-IM": {
+   "risk": "moderate",
+   "lgasHighRisk": 1
+  },
+  "NG-JI": {
+   "risk": "moderate",
+   "lgasHighRisk": 12
+  },
+  "NG-KD": {
+   "risk": "low",
+   "lgasHighRisk": 1
+  },
+  "NG-KE": {
+   "risk": "high",
+   "lgasHighRisk": 6
+  },
+  "NG-KN": {
+   "risk": "moderate",
+   "lgasHighRisk": 2
+  },
+  "NG-KO": {
+   "risk": "moderate",
+   "lgasHighRisk": 4
+  },
+  "NG-KT": {
+   "risk": "low",
+   "lgasHighRisk": 3
+  },
+  "NG-KW": {
+   "risk": "high",
+   "lgasHighRisk": 7
+  },
+  "NG-LA": {
+   "risk": "high",
+   "lgasHighRisk": 9
+  },
+  "NG-NA": {
+   "risk": "low",
+   "lgasHighRisk": 3
+  },
+  "NG-NI": {
+   "risk": "moderate",
+   "lgasHighRisk": 10
+  },
+  "NG-OG": {
+   "risk": "low",
+   "lgasHighRisk": 1
+  },
+  "NG-ON": {
+   "risk": "low",
+   "lgasHighRisk": 0
+  },
+  "NG-OS": {
+   "risk": "low",
+   "lgasHighRisk": 2
+  },
+  "NG-OY": {
+   "risk": "low",
+   "lgasHighRisk": 3
+  },
+  "NG-PL": {
+   "risk": "moderate",
+   "lgasHighRisk": 2
+  },
+  "NG-RI": {
+   "risk": "moderate",
+   "lgasHighRisk": 10
+  },
+  "NG-SO": {
+   "risk": "moderate",
+   "lgasHighRisk": 2
+  },
+  "NG-TA": {
+   "risk": "high",
+   "lgasHighRisk": 7
+  },
+  "NG-YO": {
+   "risk": "high",
+   "lgasHighRisk": 9
+  },
+  "NG-ZA": {
+   "risk": "low",
+   "lgasHighRisk": 1
+  }
+ }
+}

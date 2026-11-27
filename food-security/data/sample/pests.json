@@ -1,0 +1,151 @@
+{
+ "label": "sample",
+ "seed": 20260615,
+ "note": "Illustrative outbreaks. Pest types follow those reported in the NAERLS 2024 wet season survey.",
+ "outbreaks": [
+  {
+   "id": "P1",
+   "state": "NG-AB",
+   "pest": "Quelea birds",
+   "crop": "millet",
+   "hectares": 2500,
+   "yieldLoss": 9,
+   "severity": "moderate"
+  },
+  {
+   "id": "P2",
+   "state": "NG-AK",
+   "pest": "Rice blast",
+   "crop": "rice",
+   "hectares": 16200,
+   "yieldLoss": 33,
+   "severity": "light"
+  },
+  {
+   "id": "P3",
+   "state": "NG-BE",
+   "pest": "Quelea birds",
+   "crop": "millet",
+   "hectares": 200,
+   "yieldLoss": 25,
+   "severity": "light"
+  },
+  {
+   "id": "P4",
+   "state": "NG-BO",
+   "pest": "Cassava mosaic disease",
+   "crop": "cassava",
+   "hectares": 16450,
+   "yieldLoss": 18,
+   "severity": "light"
+  },
+  {
+   "id": "P5",
+   "state": "NG-CR",
+   "pest": "Striga",
+   "crop": "sorghum",
+   "hectares": 3950,
+   "yieldLoss": 21,
+   "severity": "moderate"
+  },
+  {
+   "id": "P6",
+   "state": "NG-EB",
+   "pest": "Quelea birds",
+   "crop": "millet",
+   "hectares": 14300,
+   "yieldLoss": 12,
+   "severity": "severe"
+  },
+  {
+   "id": "P7",
+   "state": "NG-EK",
+   "pest": "Fall armyworm",
+   "crop": "sorghum",
+   "hectares": 13150,
+   "yieldLoss": 27,
+   "severity": "severe"
+  },
+  {
+   "id": "P8",
+   "state": "NG-EN",
+   "pest": "Rice blast",
+   "crop": "rice",
+   "hectares": 2550,
+   "yieldLoss": 11,
+   "severity": "severe"
+  },
+  {
+   "id": "P9",
+   "state": "NG-GO",
+   "pest": "Striga",
+   "crop": "sorghum",
+   "hectares": 10600,
+   "yieldLoss": 21,
+   "severity": "moderate"
+  },
+  {
+   "id": "P10",
+   "state": "NG-KE",
+   "pest": "Quelea birds",
+   "crop": "rice",
+   "hectares": 15550,
+   "yieldLoss": 22,
+   "severity": "moderate"
+  },
+  {
+   "id": "P11",
+   "state": "NG-KN",
+   "pest": "Stem borers",
+   "crop": "maize",
+   "hectares": 15200,
+   "yieldLoss": 16,
+   "severity": "light"
+  },
+  {
+   "id": "P12",
+   "state": "NG-KO",
+   "pest": "Striga",
+   "crop": "sorghum",
+   "hectares": 14900,
+   "yieldLoss": 24,
+   "severity": "severe"
+  },
+  {
+   "id": "P13",
+   "state": "NG-OG",
+   "pest": "Quelea birds",
+   "crop": "rice",
+   "hectares": 1300,
+   "yieldLoss": 15,
+   "severity": "moderate"
+  },
+  {
+   "id": "P14",
+   "state": "NG-TA",
+   "pest": "Fall armyworm",
+   "crop": "maize",
+   "hectares": 11650,
+   "yieldLoss": 25,
+   "severity": "moderate"
+  },
+  {
+   "id": "P15",
+   "state": "NG-YO",
+   "pest": "Quelea birds",
+   "crop": "rice",
+   "hectares": 12600,
+   "yieldLoss": 20,
+   "severity": "moderate"
+  },
+  {
+   "id": "P16",
+   "state": "NG-ZA",
+   "pest": "Striga",
+   "crop": "sorghum",
+   "hectares": 12500,
+   "yieldLoss": 14,
+   "severity": "moderate"
+  }
+ ]
+}

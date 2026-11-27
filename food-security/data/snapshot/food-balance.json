@@ -1,0 +1,132 @@
+{
+ "source": "faostat-fbs",
+ "year": 2024,
+ "label": "sourced",
+ "unit": "tonnes, kg per person per year",
+ "population": 232679480.0,
+ "note": "National food balance for 2024. Cowpea uses FAO \"Pulses, Other and products\", which is mostly cowpea in Nigeria.",
+ "crops": {
+  "wheat": {
+   "production": 44000.0,
+   "imports": 5130000.0,
+   "exports": 5000.0,
+   "domesticSupply": 5199000.0,
+   "feed": 0.0,
+   "seed": 4000.0,
+   "losses": 100000.0,
+   "food": 5073000.0,
+   "foodKgPerPerson": 21.8,
+   "domesticSupplyKgPerPerson": 0.02
+  },
+  "rice": {
+   "production": 9130000.0,
+   "imports": 222000.0,
+   "exports": 1000.0,
+   "domesticSupply": 9330000.0,
+   "feed": 0.0,
+   "seed": 228000.0,
+   "losses": 1132000.0,
+   "food": 7970000.0,
+   "foodKgPerPerson": 34.25,
+   "domesticSupplyKgPerPerson": 0.04
+  },
+  "maize": {
+   "production": 11164000.0,
+   "imports": 278000.0,
+   "exports": 12000.0,
+   "domesticSupply": 11663000.0,
+   "feed": 3004000.0,
+   "seed": 105000.0,
+   "losses": 502000.0,
+   "processing": 472000.0,
+   "food": 7108000.0,
+   "foodKgPerPerson": 30.55,
+   "domesticSupplyKgPerPerson": 0.05
+  },
+  "millet": {
+   "production": 1550000.0,
+   "imports": 0.0,
+   "exports": 0.0,
+   "domesticSupply": 1550000.0,
+   "feed": 8000.0,
+   "seed": 47000.0,
+   "losses": 175000.0,
+   "food": 1320000.0,
+   "foodKgPerPerson": 5.67,
+   "domesticSupplyKgPerPerson": 0.01
+  },
+  "sorghum": {
+   "production": 6500000.0,
+   "imports": 3000.0,
+   "exports": 14000.0,
+   "domesticSupply": 6507000.0,
+   "feed": 352000.0,
+   "seed": 59000.0,
+   "losses": 296000.0,
+   "processing": 232000.0,
+   "food": 5568000.0,
+   "foodKgPerPerson": 23.93,
+   "domesticSupplyKgPerPerson": 0.03
+  },
+  "cassava": {
+   "production": 62625000.0,
+   "imports": 29000.0,
+   "exports": 34000.0,
+   "domesticSupply": 62621000.0,
+   "feed": 19471000.0,
+   "losses": 4749000.0,
+   "food": 36303000.0,
+   "foodKgPerPerson": 156.02,
+   "domesticSupplyKgPerPerson": 0.27
+  },
+  "yam": {
+   "production": 65322000.0,
+   "imports": 0.0,
+   "exports": 2000.0,
+   "domesticSupply": 65320000.0,
+   "feed": 6539000.0,
+   "seed": 20194000.0,
+   "losses": 6531000.0,
+   "food": 24143000.0,
+   "foodKgPerPerson": 103.76,
+   "domesticSupplyKgPerPerson": 0.28
+  },
+  "cowpea": {
+   "production": 4356000.0,
+   "imports": 2000.0,
+   "exports": 14000.0,
+   "domesticSupply": 4344000.0,
+   "feed": 978000.0,
+   "seed": 220000.0,
+   "losses": 450000.0,
+   "food": 2708000.0,
+   "foodKgPerPerson": 11.64,
+   "domesticSupplyKgPerPerson": 0.02
+  },
+  "soybean": {
+   "production": 1150000.0,
+   "imports": 64000.0,
+   "exports": 283000.0,
+   "domesticSupply": 951000.0,
+   "feed": 32000.0,
+   "seed": 34000.0,
+   "losses": 72000.0,
+   "processing": 666000.0,
+   "food": 147000.0,
+   "foodKgPerPerson": 0.63,
+   "domesticSupplyKgPerPerson": 0.0
+  },
+  "groundnut": {
+   "production": 4300000.0,
+   "imports": 8000.0,
+   "exports": 4000.0,
+   "domesticSupply": 4325000.0,
+   "seed": 171000.0,
+   "losses": 309000.0,
+   "processing": 2141000.0,
+   "food": 1704000.0,
+   "foodKgPerPerson": 7.32,
+   "domesticSupplyKgPerPerson": 0.02
+  }
+ }
+}

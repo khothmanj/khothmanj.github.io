@@ -1,0 +1,484 @@
+{
+ "label": "sample",
+ "seed": 20260615,
+ "note": "Role names, not real agencies, because the data health views show simulated submissions.",
+ "institutions": [
+  {
+   "id": "stats",
+   "name": "Statistics office",
+   "owes": [
+    "price",
+    "food_inflation"
+   ],
+   "every": "weekly"
+  },
+  {
+   "id": "met",
+   "name": "Meteorological agency",
+   "owes": [
+    "rain_vs_normal",
+    "dry_spells"
+   ],
+   "every": "dekadal"
+  },
+  {
+   "id": "hydro",
+   "name": "Hydrological services",
+   "owes": [
+    "flood_risk"
+   ],
+   "every": "weekly"
+  },
+  {
+   "id": "agric",
+   "name": "Agriculture ministry",
+   "owes": [
+    "intervention",
+    "pests"
+   ],
+   "every": "weekly"
+  },
+  {
+   "id": "reserve",
+   "name": "Strategic reserve agency",
+   "owes": [
+    "reserve_stock"
+   ],
+   "every": "weekly"
+  },
+  {
+   "id": "humanitarian",
+   "name": "Humanitarian affairs",
+   "owes": [
+    "displaced",
+    "conflict"
+   ],
+   "every": "weekly"
+  },
+  {
+   "id": "trade",
+   "name": "Trade ministry",
+   "owes": [
+    "trade"
+   ],
+   "every": "monthly"
+  },
+  {
+   "id": "health",
+   "name": "Health and nutrition",
+   "owes": [
+    "stunting"
+   ],
+   "every": "quarterly"
+  }
+ ],
+ "stateOffices": [
+  {
+   "state": "NG-AB",
+   "name": "Abia State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-AD",
+   "name": "Adamawa State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-AK",
+   "name": "Akwa Ibom State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-AN",
+   "name": "Anambra State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-BA",
+   "name": "Bauchi State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-BE",
+   "name": "Benue State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-BO",
+   "name": "Borno State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-BY",
+   "name": "Bayelsa State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-CR",
+   "name": "Cross River State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-DE",
+   "name": "Delta State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-EB",
+   "name": "Ebonyi State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-ED",
+   "name": "Edo State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-EK",
+   "name": "Ekiti State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-EN",
+   "name": "Enugu State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-FC",
+   "name": "Federal Capital Territory State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-GO",
+   "name": "Gombe State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-IM",
+   "name": "Imo State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-JI",
+   "name": "Jigawa State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-KD",
+   "name": "Kaduna State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-KE",
+   "name": "Kebbi State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-KN",
+   "name": "Kano State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-KO",
+   "name": "Kogi State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-KT",
+   "name": "Katsina State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-KW",
+   "name": "Kwara State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-LA",
+   "name": "Lagos State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-NA",
+   "name": "Nasarawa State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-NI",
+   "name": "Niger State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-OG",
+   "name": "Ogun State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-ON",
+   "name": "Ondo State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-OS",
+   "name": "Osun State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-OY",
+   "name": "Oyo State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-PL",
+   "name": "Plateau State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-RI",
+   "name": "Rivers State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-SO",
+   "name": "Sokoto State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-TA",
+   "name": "Taraba State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-YO",
+   "name": "Yobe State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  },
+  {
+   "state": "NG-ZA",
+   "name": "Zamfara State Ministry of Agriculture",
+   "owes": [
+    "planting_progress",
+    "rain_vs_normal",
+    "pests",
+    "price"
+   ],
+   "every": "weekly"
+  }
+ ]
+}

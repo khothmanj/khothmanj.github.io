@@ -1,0 +1,526 @@
+{
+ "label": "sample",
+ "seed": 20260615,
+ "unit": "day of year (2026)",
+ "note": "Illustrative onset, end and season length by climate belt with seeded variation. Not NiMet figures; the real forecast is the NiMet 2026 Seasonal Climate Prediction.",
+ "states": {
+  "NG-AB": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 65,
+   "onsetRange": [
+    54,
+    79
+   ],
+   "cessation": 321,
+   "length": 256,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-AD": {
+   "normalOnset": 130,
+   "normalCessation": 285,
+   "onset": 144,
+   "onsetRange": [
+    134,
+    155
+   ],
+   "cessation": 284,
+   "length": 140,
+   "normalLength": 155,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  },
+  "NG-AK": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 65,
+   "onsetRange": [
+    57,
+    74
+   ],
+   "cessation": 324,
+   "length": 259,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-AN": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 70,
+   "onsetRange": [
+    60,
+    81
+   ],
+   "cessation": 315,
+   "length": 245,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-BA": {
+   "normalOnset": 150,
+   "normalCessation": 278,
+   "onset": 159,
+   "onsetRange": [
+    150,
+    170
+   ],
+   "cessation": 276,
+   "length": 117,
+   "normalLength": 128,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  },
+  "NG-BE": {
+   "normalOnset": 110,
+   "normalCessation": 295,
+   "onset": 111,
+   "onsetRange": [
+    102,
+    124
+   ],
+   "cessation": 300,
+   "length": 189,
+   "normalLength": 185,
+   "falseStartRisk": "low",
+   "dryspellRisk": "moderate"
+  },
+  "NG-BO": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 169,
+   "onsetRange": [
+    162,
+    179
+   ],
+   "cessation": 265,
+   "length": 96,
+   "normalLength": 105,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  },
+  "NG-BY": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 65,
+   "onsetRange": [
+    53,
+    75
+   ],
+   "cessation": 319,
+   "length": 254,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-CR": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 73,
+   "onsetRange": [
+    64,
+    80
+   ],
+   "cessation": 324,
+   "length": 251,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-DE": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 81,
+   "onsetRange": [
+    73,
+    93
+   ],
+   "cessation": 311,
+   "length": 230,
+   "normalLength": 245,
+   "falseStartRisk": "low",
+   "dryspellRisk": "low"
+  },
+  "NG-EB": {
+   "normalOnset": 95,
+   "normalCessation": 305,
+   "onset": 98,
+   "onsetRange": [
+    90,
+    110
+   ],
+   "cessation": 297,
+   "length": 199,
+   "normalLength": 210,
+   "falseStartRisk": "low",
+   "dryspellRisk": "low"
+  },
+  "NG-ED": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 66,
+   "onsetRange": [
+    55,
+    80
+   ],
+   "cessation": 317,
+   "length": 251,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-EK": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 66,
+   "onsetRange": [
+    58,
+    74
+   ],
+   "cessation": 311,
+   "length": 245,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-EN": {
+   "normalOnset": 95,
+   "normalCessation": 305,
+   "onset": 108,
+   "onsetRange": [
+    102,
+    117
+   ],
+   "cessation": 300,
+   "length": 192,
+   "normalLength": 210,
+   "falseStartRisk": "low",
+   "dryspellRisk": "low"
+  },
+  "NG-FC": {
+   "normalOnset": 110,
+   "normalCessation": 295,
+   "onset": 119,
+   "onsetRange": [
+    111,
+    132
+   ],
+   "cessation": 305,
+   "length": 186,
+   "normalLength": 185,
+   "falseStartRisk": "low",
+   "dryspellRisk": "moderate"
+  },
+  "NG-GO": {
+   "normalOnset": 150,
+   "normalCessation": 278,
+   "onset": 148,
+   "onsetRange": [
+    142,
+    158
+   ],
+   "cessation": 276,
+   "length": 128,
+   "normalLength": 128,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "high"
+  },
+  "NG-IM": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 64,
+   "onsetRange": [
+    55,
+    73
+   ],
+   "cessation": 314,
+   "length": 250,
+   "normalLength": 245,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-JI": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 161,
+   "onsetRange": [
+    150,
+    175
+   ],
+   "cessation": 279,
+   "length": 118,
+   "normalLength": 105,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "high"
+  },
+  "NG-KD": {
+   "normalOnset": 130,
+   "normalCessation": 285,
+   "onset": 119,
+   "onsetRange": [
+    112,
+    126
+   ],
+   "cessation": 291,
+   "length": 172,
+   "normalLength": 155,
+   "falseStartRisk": "high",
+   "dryspellRisk": "moderate"
+  },
+  "NG-KE": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 171,
+   "onsetRange": [
+    163,
+    181
+   ],
+   "cessation": 271,
+   "length": 100,
+   "normalLength": 105,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  },
+  "NG-KN": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 158,
+   "onsetRange": [
+    150,
+    167
+   ],
+   "cessation": 275,
+   "length": 117,
+   "normalLength": 105,
+   "falseStartRisk": "high",
+   "dryspellRisk": "high"
+  },
+  "NG-KO": {
+   "normalOnset": 95,
+   "normalCessation": 305,
+   "onset": 101,
+   "onsetRange": [
+    93,
+    111
+   ],
+   "cessation": 303,
+   "length": 202,
+   "normalLength": 210,
+   "falseStartRisk": "low",
+   "dryspellRisk": "moderate"
+  },
+  "NG-KT": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 156,
+   "onsetRange": [
+    146,
+    164
+   ],
+   "cessation": 267,
+   "length": 111,
+   "normalLength": 105,
+   "falseStartRisk": "high",
+   "dryspellRisk": "high"
+  },
+  "NG-KW": {
+   "normalOnset": 110,
+   "normalCessation": 295,
+   "onset": 102,
+   "onsetRange": [
+    94,
+    110
+   ],
+   "cessation": 302,
+   "length": 200,
+   "normalLength": 185,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "moderate"
+  },
+  "NG-LA": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 78,
+   "onsetRange": [
+    67,
+    90
+   ],
+   "cessation": 314,
+   "length": 236,
+   "normalLength": 245,
+   "falseStartRisk": "low",
+   "dryspellRisk": "low"
+  },
+  "NG-NA": {
+   "normalOnset": 110,
+   "normalCessation": 295,
+   "onset": 119,
+   "onsetRange": [
+    108,
+    128
+   ],
+   "cessation": 306,
+   "length": 187,
+   "normalLength": 185,
+   "falseStartRisk": "low",
+   "dryspellRisk": "moderate"
+  },
+  "NG-NI": {
+   "normalOnset": 110,
+   "normalCessation": 295,
+   "onset": 116,
+   "onsetRange": [
+    106,
+    122
+   ],
+   "cessation": 298,
+   "length": 182,
+   "normalLength": 185,
+   "falseStartRisk": "low",
+   "dryspellRisk": "moderate"
+  },
+  "NG-OG": {
+   "normalOnset": 95,
+   "normalCessation": 305,
+   "onset": 99,
+   "onsetRange": [
+    92,
+    108
+   ],
+   "cessation": 305,
+   "length": 206,
+   "normalLength": 210,
+   "falseStartRisk": "low",
+   "dryspellRisk": "low"
+  },
+  "NG-ON": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 75,
+   "onsetRange": [
+    64,
+    82
+   ],
+   "cessation": 325,
+   "length": 250,
+   "normalLength": 245,
+   "falseStartRisk": "low",
+   "dryspellRisk": "low"
+  },
+  "NG-OS": {
+   "normalOnset": 95,
+   "normalCessation": 305,
+   "onset": 90,
+   "onsetRange": [
+    80,
+    102
+   ],
+   "cessation": 298,
+   "length": 208,
+   "normalLength": 210,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-OY": {
+   "normalOnset": 95,
+   "normalCessation": 305,
+   "onset": 87,
+   "onsetRange": [
+    77,
+    100
+   ],
+   "cessation": 308,
+   "length": 221,
+   "normalLength": 210,
+   "falseStartRisk": "moderate",
+   "dryspellRisk": "low"
+  },
+  "NG-PL": {
+   "normalOnset": 110,
+   "normalCessation": 295,
+   "onset": 111,
+   "onsetRange": [
+    102,
+    120
+   ],
+   "cessation": 290,
+   "length": 179,
+   "normalLength": 185,
+   "falseStartRisk": "low",
+   "dryspellRisk": "moderate"
+  },
+  "NG-RI": {
+   "normalOnset": 75,
+   "normalCessation": 320,
+   "onset": 81,
+   "onsetRange": [
+    71,
+    91
+   ],
+   "cessation": 319,
+   "length": 238,
+   "normalLength": 245,
+   "falseStartRisk": "low",
+   "dryspellRisk": "low"
+  },
+  "NG-SO": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 166,
+   "onsetRange": [
+    159,
+    178
+   ],
+   "cessation": 277,
+   "length": 111,
+   "normalLength": 105,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  },
+  "NG-TA": {
+   "normalOnset": 110,
+   "normalCessation": 295,
+   "onset": 117,
+   "onsetRange": [
+    107,
+    123
+   ],
+   "cessation": 294,
+   "length": 177,
+   "normalLength": 185,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  },
+  "NG-YO": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 189,
+   "onsetRange": [
+    178,
+    199
+   ],
+   "cessation": 275,
+   "length": 86,
+   "normalLength": 105,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  },
+  "NG-ZA": {
+   "normalOnset": 165,
+   "normalCessation": 270,
+   "onset": 175,
+   "onsetRange": [
+    165,
+    186
+   ],
+   "cessation": 274,
+   "length": 99,
+   "normalLength": 105,
+   "falseStartRisk": "low",
+   "dryspellRisk": "high"
+  }
+ }
+}

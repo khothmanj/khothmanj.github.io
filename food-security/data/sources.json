@@ -1,0 +1,156 @@
+{
+  "checked": "2026-11-26",
+  "note": "Every source Granary uses or considered. status: used (real figures in the snapshot), reference (named as the real source, but its data is not stored, for licence or access reasons), not-used (considered and dropped). Only sources marked used supply figures.",
+  "sources": [
+    {
+      "id": "geoboundaries-nga",
+      "publisher": "geoBoundaries (William & Mary), data from GRID3",
+      "title": "Nigeria administrative boundaries, ADM1 (37 units) and ADM2 (774 units), gbOpen",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/NGA/ADM1/",
+      "licence": "CC BY 4.0",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "State and LGA map shapes, simplified with mapshaper. Credit: geoBoundaries / GRID3, CC BY 4.0."
+    },
+    {
+      "id": "ch-hdx",
+      "publisher": "Cadre Harmonisé (Government of Nigeria with CILSS and partners), published by the Food Security and Nutrition Working Group, West and Central Africa",
+      "title": "West and Central Africa Food Security Data: Cadre Harmonisé and IPC (file cadre_harmonise_caf_ipc_mars26.xlsx, updated 7 August 2026)",
+      "url": "https://data.humdata.org/dataset/cadre-harmonise",
+      "licence": "CC BY",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "People in phases 1 to 5 by LGA and state for the October 2025 and March 2026 analyses, covering 27 states and the FCT."
+    },
+    {
+      "id": "unfpa-codps-2022",
+      "publisher": "UNFPA, via OCHA common operational datasets",
+      "title": "Nigeria: Subnational Population Statistics (nga_admpop_adm1_2022.csv)",
+      "url": "https://data.humdata.org/dataset/cod-ps-nga",
+      "licence": "CC BY-IGO",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "Population, children under 5 and women aged 15 to 49 by state (2022 estimates)."
+    },
+    {
+      "id": "dhs-ndhs-2023-24",
+      "publisher": "National Population Commission and ICF, The DHS Program",
+      "title": "Nigeria Demographic and Health Survey 2023-24, state indicators via the DHS Program API (survey NG2024DHS, released 20 October 2025)",
+      "url": "https://api.dhsprogram.com/rest/dhs/data?countryIds=NG&indicatorIds=CN_NUTS_C_HA2,CN_NUTS_C_WH2,CN_NUTS_C_WA2&surveyIds=NG2024DHS&breakdown=subnational",
+      "licence": "Published aggregate indicators, free to use with citation of the survey",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "Stunting, wasting and underweight in children under 5, by state."
+    },
+    {
+      "id": "naerls-aps-2024",
+      "publisher": "NAERLS (Ahmadu Bello University) and the Federal Ministry of Agriculture and Food Security",
+      "title": "Agricultural Performance Survey of 2024 Wet Season in Nigeria, section 12, Tables 12.1 to 12.10",
+      "url": "https://naerls.gov.ng/wp-content/uploads/2025/04/Agricultural-Performance-Survey-of-2024-Wet-Season-in-Nigeria.pdf",
+      "licence": "Public government report, no open licence stated. Figures used with citation.",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "Area, production and yield by state for rice, maize, sorghum, millet, cowpea, groundnut, soybean, yam and cassava (2023 and 2024). Also notes on pests and post-harvest losses."
+    },
+    {
+      "id": "faostat-fbs",
+      "publisher": "FAO",
+      "title": "FAOSTAT Food Balances (2010 onwards), Nigeria, 2024",
+      "url": "https://www.fao.org/faostat/en/#data/FBS",
+      "licence": "CC BY 4.0 (FAO statistical database terms, from 1 July 2024)",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "Food and total domestic use per person, imports, exports and losses for each staple, nationally."
+    },
+    {
+      "id": "wfp-prices-hdx",
+      "publisher": "World Food Programme",
+      "title": "Nigeria: Food Prices (wfp_food_prices_nga.csv)",
+      "url": "https://data.humdata.org/dataset/wfp-food-prices-for-nigeria",
+      "licence": "CC BY-IGO",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "Monthly retail prices for staples in monitored markets. From 2024 these cover only Adamawa, Borno and Yobe."
+    },
+    {
+      "id": "min-wage-2024",
+      "publisher": "National Assembly of Nigeria (text published by PLAC)",
+      "title": "National Minimum Wage (Amendment) Bill 2024, section 3(1): not less than N70,000.00 per month. Signed into law on 29 July 2024.",
+      "url": "https://placng.org/i/wp-content/uploads/2024/07/National-Minimum-Wage-Amendment-Bill-2024.pdf",
+      "licence": "Public legislation",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "The monthly minimum wage used in the food basket affordability ratio."
+    },
+    {
+      "id": "nimet-scp-2026",
+      "publisher": "Nigerian Meteorological Agency (NiMet)",
+      "title": "2026 Seasonal Climate Prediction (released 10 February 2026)",
+      "url": "https://nimet.gov.ng/publication_detail?id=71",
+      "licence": "NiMet Data Policy: no redistribution of meteorological data to third parties without written approval of the Director-General",
+      "checked": "2026-11-26",
+      "status": "reference",
+      "use": "Named as the real source for onset, cessation and season length. Its state table is not copied into Granary pending a decision (see the Phase 1 notes)."
+    },
+    {
+      "id": "nimet-data-policy",
+      "publisher": "Nigerian Meteorological Agency (NiMet)",
+      "title": "NiMet Data Policy",
+      "url": "https://nimet.gov.ng/admin/uploads/NIMET%20DATA%20POLICY-2SUUFhcs-6.pdf",
+      "licence": "Policy document",
+      "checked": "2026-11-26",
+      "status": "reference",
+      "use": "Sets the redistribution limit above."
+    },
+    {
+      "id": "iom-dtm",
+      "publisher": "International Organization for Migration (IOM), Displacement Tracking Matrix",
+      "title": "Nigeria IOM DTM data for admin levels 0 to 2",
+      "url": "https://data.humdata.org/dataset/nga-iom-dtm-from-api",
+      "licence": "Non-commercial viewing only, no redistribution or derivative works",
+      "checked": "2026-11-26",
+      "status": "reference",
+      "use": "Named as the real source for displacement. Granary shows labelled sample figures instead."
+    },
+    {
+      "id": "nihsa-afo-2026",
+      "publisher": "Nigeria Hydrological Services Agency (NIHSA)",
+      "title": "2026 Annual Flood Outlook",
+      "url": "https://nihsa.gov.ng/",
+      "licence": "Not checked",
+      "checked": "2026-11-26",
+      "status": "reference",
+      "use": "Named as the real source for flood risk. The state list could not be opened from the primary document, so flood risk is sample data."
+    },
+    {
+      "id": "nbs-cpi",
+      "publisher": "National Bureau of Statistics",
+      "title": "Consumer Price Index and Selected Food Price Watch",
+      "url": "https://nigerianstat.gov.ng/elibrary",
+      "licence": "Not checked",
+      "checked": "2026-11-26",
+      "status": "reference",
+      "use": "Named as the real source for state food prices and food inflation. The May 2026 reports could not be opened from NBS (the microdata catalogue needs an account), so these are sample data."
+    },
+    {
+      "id": "acled",
+      "publisher": "ACLED",
+      "title": "Armed Conflict Location and Event Data",
+      "url": "https://acleddata.com/",
+      "licence": "Terms restrict republishing event data",
+      "checked": "2026-11-26",
+      "status": "not-used",
+      "use": "Not used. Conflict affecting farming and markets is sample data."
+    },
+    {
+      "id": "granary-method",
+      "publisher": "Granary (this prototype)",
+      "title": "Granary method: derived measures, sample data and the simulated live feed",
+      "url": "#method",
+      "licence": "Prototype",
+      "checked": "2026-11-26",
+      "status": "used",
+      "use": "Covers everything Granary calculates or simulates: supply balance, risk index, export ratings, planting windows, sample layers and the live feed."
+    }
+  ]
+}

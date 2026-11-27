@@ -1,0 +1,592 @@
+{
+  "note": "All 36 states and the FCT. code is the ISO 3166-2:NG code used to match map shapes to data. aez is the dominant agro-ecological zone, a simplification. Neighbours come from shared borders in the map file.",
+  "zones": [
+    "North Central",
+    "North East",
+    "North West",
+    "South East",
+    "South South",
+    "South West"
+  ],
+  "states": [
+    {
+      "code": "NG-AB",
+      "short": "AB",
+      "name": "Abia",
+      "capital": "Umuahia",
+      "zone": "South East",
+      "aez": "Humid forest",
+      "lgas": 17,
+      "neighbours": [
+        "NG-AK",
+        "NG-AN",
+        "NG-CR",
+        "NG-EB",
+        "NG-EN",
+        "NG-IM",
+        "NG-RI"
+      ]
+    },
+    {
+      "code": "NG-AD",
+      "short": "AD",
+      "name": "Adamawa",
+      "capital": "Yola",
+      "zone": "North East",
+      "aez": "Northern Guinea savanna",
+      "lgas": 21,
+      "neighbours": [
+        "NG-BO",
+        "NG-GO",
+        "NG-TA"
+      ]
+    },
+    {
+      "code": "NG-AK",
+      "short": "AK",
+      "name": "Akwa Ibom",
+      "capital": "Uyo",
+      "zone": "South South",
+      "aez": "Humid forest",
+      "lgas": 31,
+      "neighbours": [
+        "NG-AB",
+        "NG-CR",
+        "NG-RI"
+      ]
+    },
+    {
+      "code": "NG-AN",
+      "short": "AN",
+      "name": "Anambra",
+      "capital": "Awka",
+      "zone": "South East",
+      "aez": "Humid forest",
+      "lgas": 21,
+      "neighbours": [
+        "NG-AB",
+        "NG-DE",
+        "NG-ED",
+        "NG-EN",
+        "NG-IM",
+        "NG-KO",
+        "NG-RI"
+      ]
+    },
+    {
+      "code": "NG-BA",
+      "short": "BA",
+      "name": "Bauchi",
+      "capital": "Bauchi",
+      "zone": "North East",
+      "aez": "Sudan savanna",
+      "lgas": 20,
+      "neighbours": [
+        "NG-GO",
+        "NG-JI",
+        "NG-KD",
+        "NG-KN",
+        "NG-PL",
+        "NG-TA",
+        "NG-YO"
+      ]
+    },
+    {
+      "code": "NG-BE",
+      "short": "BE",
+      "name": "Benue",
+      "capital": "Makurdi",
+      "zone": "North Central",
+      "aez": "Southern Guinea savanna",
+      "lgas": 23,
+      "neighbours": [
+        "NG-CR",
+        "NG-EB",
+        "NG-EN",
+        "NG-KO",
+        "NG-NA",
+        "NG-TA"
+      ]
+    },
+    {
+      "code": "NG-BO",
+      "short": "BO",
+      "name": "Borno",
+      "capital": "Maiduguri",
+      "zone": "North East",
+      "aez": "Sahel and Sudan savanna",
+      "lgas": 27,
+      "neighbours": [
+        "NG-AD",
+        "NG-GO",
+        "NG-YO"
+      ]
+    },
+    {
+      "code": "NG-BY",
+      "short": "BY",
+      "name": "Bayelsa",
+      "capital": "Yenagoa",
+      "zone": "South South",
+      "aez": "Mangrove and swamp forest",
+      "lgas": 8,
+      "neighbours": [
+        "NG-DE",
+        "NG-RI"
+      ]
+    },
+    {
+      "code": "NG-CR",
+      "short": "CR",
+      "name": "Cross River",
+      "capital": "Calabar",
+      "zone": "South South",
+      "aez": "Humid forest",
+      "lgas": 18,
+      "neighbours": [
+        "NG-AB",
+        "NG-AK",
+        "NG-BE",
+        "NG-EB"
+      ]
+    },
+    {
+      "code": "NG-DE",
+      "short": "DE",
+      "name": "Delta",
+      "capital": "Asaba",
+      "zone": "South South",
+      "aez": "Mangrove and swamp forest",
+      "lgas": 25,
+      "neighbours": [
+        "NG-AN",
+        "NG-BY",
+        "NG-ED",
+        "NG-ON",
+        "NG-RI"
+      ]
+    },
+    {
+      "code": "NG-EB",
+      "short": "EB",
+      "name": "Ebonyi",
+      "capital": "Abakaliki",
+      "zone": "South East",
+      "aez": "Derived savanna",
+      "lgas": 13,
+      "neighbours": [
+        "NG-AB",
+        "NG-BE",
+        "NG-CR",
+        "NG-EN"
+      ]
+    },
+    {
+      "code": "NG-ED",
+      "short": "ED",
+      "name": "Edo",
+      "capital": "Benin City",
+      "zone": "South South",
+      "aez": "Humid forest",
+      "lgas": 18,
+      "neighbours": [
+        "NG-AN",
+        "NG-DE",
+        "NG-KO",
+        "NG-ON"
+      ]
+    },
+    {
+      "code": "NG-EK",
+      "short": "EK",
+      "name": "Ekiti",
+      "capital": "Ado-Ekiti",
+      "zone": "South West",
+      "aez": "Humid forest",
+      "lgas": 16,
+      "neighbours": [
+        "NG-KO",
+        "NG-KW",
+        "NG-ON",
+        "NG-OS"
+      ]
+    },
+    {
+      "code": "NG-EN",
+      "short": "EN",
+      "name": "Enugu",
+      "capital": "Enugu",
+      "zone": "South East",
+      "aez": "Derived savanna",
+      "lgas": 17,
+      "neighbours": [
+        "NG-AB",
+        "NG-AN",
+        "NG-BE",
+        "NG-EB",
+        "NG-KO"
+      ]
+    },
+    {
+      "code": "NG-FC",
+      "short": "FC",
+      "name": "Federal Capital Territory",
+      "capital": "Abuja",
+      "zone": "North Central",
+      "aez": "Southern Guinea savanna",
+      "lgas": 6,
+      "neighbours": [
+        "NG-KD",
+        "NG-KO",
+        "NG-NA",
+        "NG-NI"
+      ]
+    },
+    {
+      "code": "NG-GO",
+      "short": "GO",
+      "name": "Gombe",
+      "capital": "Gombe",
+      "zone": "North East",
+      "aez": "Sudan savanna",
+      "lgas": 11,
+      "neighbours": [
+        "NG-AD",
+        "NG-BA",
+        "NG-BO",
+        "NG-TA",
+        "NG-YO"
+      ]
+    },
+    {
+      "code": "NG-IM",
+      "short": "IM",
+      "name": "Imo",
+      "capital": "Owerri",
+      "zone": "South East",
+      "aez": "Humid forest",
+      "lgas": 27,
+      "neighbours": [
+        "NG-AB",
+        "NG-AN",
+        "NG-RI"
+      ]
+    },
+    {
+      "code": "NG-JI",
+      "short": "JI",
+      "name": "Jigawa",
+      "capital": "Dutse",
+      "zone": "North West",
+      "aez": "Sudan savanna",
+      "lgas": 27,
+      "neighbours": [
+        "NG-BA",
+        "NG-KN",
+        "NG-KT",
+        "NG-YO"
+      ]
+    },
+    {
+      "code": "NG-KD",
+      "short": "KD",
+      "name": "Kaduna",
+      "capital": "Kaduna",
+      "zone": "North West",
+      "aez": "Northern Guinea savanna",
+      "lgas": 23,
+      "neighbours": [
+        "NG-BA",
+        "NG-FC",
+        "NG-KN",
+        "NG-KT",
+        "NG-NA",
+        "NG-NI",
+        "NG-PL",
+        "NG-ZA"
+      ]
+    },
+    {
+      "code": "NG-KE",
+      "short": "KE",
+      "name": "Kebbi",
+      "capital": "Birnin Kebbi",
+      "zone": "North West",
+      "aez": "Sudan savanna",
+      "lgas": 21,
+      "neighbours": [
+        "NG-NI",
+        "NG-SO",
+        "NG-ZA"
+      ]
+    },
+    {
+      "code": "NG-KN",
+      "short": "KN",
+      "name": "Kano",
+      "capital": "Kano",
+      "zone": "North West",
+      "aez": "Sudan savanna",
+      "lgas": 44,
+      "neighbours": [
+        "NG-BA",
+        "NG-JI",
+        "NG-KD",
+        "NG-KT"
+      ]
+    },
+    {
+      "code": "NG-KO",
+      "short": "KO",
+      "name": "Kogi",
+      "capital": "Lokoja",
+      "zone": "North Central",
+      "aez": "Derived savanna",
+      "lgas": 21,
+      "neighbours": [
+        "NG-AN",
+        "NG-BE",
+        "NG-ED",
+        "NG-EK",
+        "NG-EN",
+        "NG-FC",
+        "NG-KW",
+        "NG-NA",
+        "NG-NI",
+        "NG-ON"
+      ]
+    },
+    {
+      "code": "NG-KT",
+      "short": "KT",
+      "name": "Katsina",
+      "capital": "Katsina",
+      "zone": "North West",
+      "aez": "Sudan savanna",
+      "lgas": 34,
+      "neighbours": [
+        "NG-JI",
+        "NG-KD",
+        "NG-KN",
+        "NG-ZA"
+      ]
+    },
+    {
+      "code": "NG-KW",
+      "short": "KW",
+      "name": "Kwara",
+      "capital": "Ilorin",
+      "zone": "North Central",
+      "aez": "Southern Guinea savanna",
+      "lgas": 16,
+      "neighbours": [
+        "NG-EK",
+        "NG-KO",
+        "NG-NI",
+        "NG-OS",
+        "NG-OY"
+      ]
+    },
+    {
+      "code": "NG-LA",
+      "short": "LA",
+      "name": "Lagos",
+      "capital": "Ikeja",
+      "zone": "South West",
+      "aez": "Mangrove and swamp forest",
+      "lgas": 20,
+      "neighbours": [
+        "NG-OG"
+      ]
+    },
+    {
+      "code": "NG-NA",
+      "short": "NA",
+      "name": "Nasarawa",
+      "capital": "Lafia",
+      "zone": "North Central",
+      "aez": "Southern Guinea savanna",
+      "lgas": 13,
+      "neighbours": [
+        "NG-BE",
+        "NG-FC",
+        "NG-KD",
+        "NG-KO",
+        "NG-PL",
+        "NG-TA"
+      ]
+    },
+    {
+      "code": "NG-NI",
+      "short": "NI",
+      "name": "Niger",
+      "capital": "Minna",
+      "zone": "North Central",
+      "aez": "Southern Guinea savanna",
+      "lgas": 25,
+      "neighbours": [
+        "NG-FC",
+        "NG-KD",
+        "NG-KE",
+        "NG-KO",
+        "NG-KW",
+        "NG-ZA"
+      ]
+    },
+    {
+      "code": "NG-OG",
+      "short": "OG",
+      "name": "Ogun",
+      "capital": "Abeokuta",
+      "zone": "South West",
+      "aez": "Derived savanna",
+      "lgas": 20,
+      "neighbours": [
+        "NG-LA",
+        "NG-ON",
+        "NG-OS",
+        "NG-OY"
+      ]
+    },
+    {
+      "code": "NG-ON",
+      "short": "ON",
+      "name": "Ondo",
+      "capital": "Akure",
+      "zone": "South West",
+      "aez": "Humid forest",
+      "lgas": 18,
+      "neighbours": [
+        "NG-DE",
+        "NG-ED",
+        "NG-EK",
+        "NG-KO",
+        "NG-OG",
+        "NG-OS"
+      ]
+    },
+    {
+      "code": "NG-OS",
+      "short": "OS",
+      "name": "Osun",
+      "capital": "Osogbo",
+      "zone": "South West",
+      "aez": "Derived savanna",
+      "lgas": 30,
+      "neighbours": [
+        "NG-EK",
+        "NG-KW",
+        "NG-OG",
+        "NG-ON",
+        "NG-OY"
+      ]
+    },
+    {
+      "code": "NG-OY",
+      "short": "OY",
+      "name": "Oyo",
+      "capital": "Ibadan",
+      "zone": "South West",
+      "aez": "Derived savanna",
+      "lgas": 33,
+      "neighbours": [
+        "NG-KW",
+        "NG-OG",
+        "NG-OS"
+      ]
+    },
+    {
+      "code": "NG-PL",
+      "short": "PL",
+      "name": "Plateau",
+      "capital": "Jos",
+      "zone": "North Central",
+      "aez": "Mid-altitude (Jos Plateau)",
+      "lgas": 17,
+      "neighbours": [
+        "NG-BA",
+        "NG-KD",
+        "NG-NA",
+        "NG-TA"
+      ]
+    },
+    {
+      "code": "NG-RI",
+      "short": "RI",
+      "name": "Rivers",
+      "capital": "Port Harcourt",
+      "zone": "South South",
+      "aez": "Mangrove and swamp forest",
+      "lgas": 23,
+      "neighbours": [
+        "NG-AB",
+        "NG-AK",
+        "NG-AN",
+        "NG-BY",
+        "NG-DE",
+        "NG-IM"
+      ]
+    },
+    {
+      "code": "NG-SO",
+      "short": "SO",
+      "name": "Sokoto",
+      "capital": "Sokoto",
+      "zone": "North West",
+      "aez": "Sudan and Sahel savanna",
+      "lgas": 23,
+      "neighbours": [
+        "NG-KE",
+        "NG-ZA"
+      ]
+    },
+    {
+      "code": "NG-TA",
+      "short": "TA",
+      "name": "Taraba",
+      "capital": "Jalingo",
+      "zone": "North East",
+      "aez": "Southern Guinea savanna",
+      "lgas": 16,
+      "neighbours": [
+        "NG-AD",
+        "NG-BA",
+        "NG-BE",
+        "NG-GO",
+        "NG-NA",
+        "NG-PL"
+      ]
+    },
+    {
+      "code": "NG-YO",
+      "short": "YO",
+      "name": "Yobe",
+      "capital": "Damaturu",
+      "zone": "North East",
+      "aez": "Sahel and Sudan savanna",
+      "lgas": 17,
+      "neighbours": [
+        "NG-BA",
+        "NG-BO",
+        "NG-GO",
+        "NG-JI"
+      ]
+    },
+    {
+      "code": "NG-ZA",
+      "short": "ZA",
+      "name": "Zamfara",
+      "capital": "Gusau",
+      "zone": "North West",
+      "aez": "Sudan savanna",
+      "lgas": 14,
+      "neighbours": [
+        "NG-KD",
+        "NG-KE",
+        "NG-KT",
+        "NG-NI",
+        "NG-SO"
+      ]
+    }
+  ]
+}

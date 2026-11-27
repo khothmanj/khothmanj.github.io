@@ -1,0 +1,85 @@
+{
+ "label": "sample",
+ "seed": 20260615,
+ "unit": "tonnes",
+ "note": "Illustrative strategic grain reserve stocks. Store names are generic.",
+ "stores": [
+  {
+   "id": "S1",
+   "name": "North West store A",
+   "capacity": 25000,
+   "stock": {
+    "maize": 8387,
+    "sorghum": 3393,
+    "millet": 569,
+    "rice": 2561
+   }
+  },
+  {
+   "id": "S2",
+   "name": "North West store B",
+   "capacity": 25000,
+   "stock": {
+    "maize": 5197,
+    "sorghum": 5955,
+    "millet": 808,
+    "rice": 2039
+   }
+  },
+  {
+   "id": "S3",
+   "name": "North East store",
+   "capacity": 25000,
+   "stock": {
+    "maize": 6294,
+    "sorghum": 5690,
+    "millet": 1746,
+    "rice": 3340
+   }
+  },
+  {
+   "id": "S4",
+   "name": "North Central store A",
+   "capacity": 25000,
+   "stock": {
+    "maize": 6469,
+    "sorghum": 2542,
+    "millet": 1652,
+    "rice": 1216
+   }
+  },
+  {
+   "id": "S5",
+   "name": "North Central store B",
+   "capacity": 25000,
+   "stock": {
+    "maize": 6370,
+    "sorghum": 1516,
+    "millet": 2264,
+    "rice": 2172
+   }
+  },
+  {
+   "id": "S6",
+   "name": "South West store",
+   "capacity": 25000,
+   "stock": {
+    "maize": 8625,
+    "sorghum": 2466,
+    "millet": 1214,
+    "rice": 1478
+   }
+  },
+  {
+   "id": "S7",
+   "name": "South East store",
+   "capacity": 25000,
+   "stock": {
+    "maize": 8460,
+    "sorghum": 2393,
+    "millet": 1557,
+    "rice": 3978
+   }
+  }
+ ]
+}

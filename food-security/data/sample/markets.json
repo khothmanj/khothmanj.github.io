@@ -1,0 +1,178 @@
+{
+ "label": "sample",
+ "seed": 20260615,
+ "note": "Generic market names for the simulated price feed (real WFP market names are kept for Adamawa, Borno and Yobe).",
+ "states": {
+  "NG-AB": [
+   "Umuahia main market",
+   "Umuahia rural market"
+  ],
+  "NG-AD": [
+   "Gombi",
+   "Jimeta Grain",
+   "Madagali",
+   "Michika"
+  ],
+  "NG-AK": [
+   "Uyo main market",
+   "Uyo rural market"
+  ],
+  "NG-AN": [
+   "Awka main market",
+   "Awka rural market"
+  ],
+  "NG-BA": [
+   "Bauchi main market",
+   "Bauchi rural market",
+   "Bauchi border market"
+  ],
+  "NG-BE": [
+   "Makurdi main market",
+   "Makurdi rural market",
+   "Benue border market"
+  ],
+  "NG-BO": [
+   "Abba Gamaram",
+   "Baga Road",
+   "Bama",
+   "Banki"
+  ],
+  "NG-BY": [
+   "Yenagoa main market",
+   "Yenagoa rural market"
+  ],
+  "NG-CR": [
+   "Calabar main market",
+   "Calabar rural market"
+  ],
+  "NG-DE": [
+   "Asaba main market",
+   "Asaba rural market"
+  ],
+  "NG-EB": [
+   "Abakaliki main market",
+   "Abakaliki rural market"
+  ],
+  "NG-ED": [
+   "Benin City main market",
+   "Benin City rural market"
+  ],
+  "NG-EK": [
+   "Ado-Ekiti main market",
+   "Ado-Ekiti rural market"
+  ],
+  "NG-EN": [
+   "Enugu main market",
+   "Enugu rural market"
+  ],
+  "NG-FC": [
+   "Abuja main market",
+   "Abuja rural market",
+   "Federal Capital Territory border market"
+  ],
+  "NG-GO": [
+   "Gombe main market",
+   "Gombe rural market",
+   "Gombe border market"
+  ],
+  "NG-IM": [
+   "Owerri main market",
+   "Owerri rural market"
+  ],
+  "NG-JI": [
+   "Dutse main market",
+   "Dutse rural market",
+   "Jigawa border market"
+  ],
+  "NG-KD": [
+   "Kaduna main market",
+   "Kaduna rural market",
+   "Kaduna border market"
+  ],
+  "NG-KE": [
+   "Birnin Kebbi main market",
+   "Birnin Kebbi rural market",
+   "Kebbi border market"
+  ],
+  "NG-KN": [
+   "Kano main market",
+   "Kano rural market",
+   "Kano border market"
+  ],
+  "NG-KO": [
+   "Lokoja main market",
+   "Lokoja rural market",
+   "Kogi border market"
+  ],
+  "NG-KT": [
+   "Katsina main market",
+   "Katsina rural market",
+   "Katsina border market"
+  ],
+  "NG-KW": [
+   "Ilorin main market",
+   "Ilorin rural market",
+   "Kwara border market"
+  ],
+  "NG-LA": [
+   "Ikeja main market",
+   "Ikeja rural market"
+  ],
+  "NG-NA": [
+   "Lafia main market",
+   "Lafia rural market",
+   "Nasarawa border market"
+  ],
+  "NG-NI": [
+   "Minna main market",
+   "Minna rural market",
+   "Niger border market"
+  ],
+  "NG-OG": [
+   "Abeokuta main market",
+   "Abeokuta rural market"
+  ],
+  "NG-ON": [
+   "Akure main market",
+   "Akure rural market"
+  ],
+  "NG-OS": [
+   "Osogbo main market",
+   "Osogbo rural market"
+  ],
+  "NG-OY": [
+   "Ibadan main market",
+   "Ibadan rural market"
+  ],
+  "NG-PL": [
+   "Jos main market",
+   "Jos rural market",
+   "Plateau border market"
+  ],
+  "NG-RI": [
+   "Port Harcourt main market",
+   "Port Harcourt rural market"
+  ],
+  "NG-SO": [
+   "Sokoto main market",
+   "Sokoto rural market",
+   "Sokoto border market"
+  ],
+  "NG-TA": [
+   "Jalingo main market",
+   "Jalingo rural market",
+   "Taraba border market"
+  ],
+  "NG-YO": [
+   "Bade (Gashua)",
+   "Bayantasha",
+   "Biriri",
+   "Bursari"
+  ],
+  "NG-ZA": [
+   "Gusau main market",
+   "Gusau rural market",
+   "Zamfara border market"
+  ]
+ }
+}

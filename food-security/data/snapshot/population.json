@@ -1,0 +1,194 @@
+{
+ "source": "unfpa-codps-2022",
+ "year": 2022,
+ "label": "sourced",
+ "unit": "people",
+ "note": "UNFPA 2022 subnational population estimates, the common operational dataset used by humanitarian agencies.",
+ "states": {
+  "NG-AB": {
+   "population": 4143093,
+   "under5": 668304,
+   "women15_49": 981981
+  },
+  "NG-AD": {
+   "population": 4902055,
+   "under5": 832533,
+   "women15_49": 1155963
+  },
+  "NG-AK": {
+   "population": 4979418,
+   "under5": 616583,
+   "women15_49": 1268847
+  },
+  "NG-AN": {
+   "population": 5953517,
+   "under5": 879842,
+   "women15_49": 1429916
+  },
+  "NG-BA": {
+   "population": 8308783,
+   "under5": 1553240,
+   "women15_49": 1796958
+  },
+  "NG-BY": {
+   "population": 2537375,
+   "under5": 332742,
+   "women15_49": 618871
+  },
+  "NG-BE": {
+   "population": 6141284,
+   "under5": 863120,
+   "women15_49": 1574168
+  },
+  "NG-BO": {
+   "population": 6111462,
+   "under5": 877655,
+   "women15_49": 1550375
+  },
+  "NG-CR": {
+   "population": 4406204,
+   "under5": 517090,
+   "women15_49": 1083010
+  },
+  "NG-DE": {
+   "population": 5636145,
+   "under5": 818752,
+   "women15_49": 1394461
+  },
+  "NG-EB": {
+   "population": 3242518,
+   "under5": 546342,
+   "women15_49": 774091
+  },
+  "NG-ED": {
+   "population": 4777042,
+   "under5": 707702,
+   "women15_49": 1148216
+  },
+  "NG-EK": {
+   "population": 3592163,
+   "under5": 533779,
+   "women15_49": 856907
+  },
+  "NG-EN": {
+   "population": 4690053,
+   "under5": 719207,
+   "women15_49": 1137384
+  },
+  "NG-FC": {
+   "population": 3067457,
+   "under5": 452243,
+   "women15_49": 796710
+  },
+  "NG-GO": {
+   "population": 3960122,
+   "under5": 695909,
+   "women15_49": 872503
+  },
+  "NG-IM": {
+   "population": 5459337,
+   "under5": 781855,
+   "women15_49": 1269595
+  },
+  "NG-JI": {
+   "population": 7499059,
+   "under5": 1445524,
+   "women15_49": 1657939
+  },
+  "NG-KD": {
+   "population": 9032181,
+   "under5": 1519610,
+   "women15_49": 2299161
+  },
+  "NG-KN": {
+   "population": 15462177,
+   "under5": 2580996,
+   "women15_49": 3478465
+  },
+  "NG-KT": {
+   "population": 10368483,
+   "under5": 2049534,
+   "women15_49": 2254891
+  },
+  "NG-KE": {
+   "population": 5563907,
+   "under5": 1065385,
+   "women15_49": 1282107
+  },
+  "NG-KO": {
+   "population": 4466801,
+   "under5": 729868,
+   "women15_49": 1168381
+  },
+  "NG-KW": {
+   "population": 3551023,
+   "under5": 600253,
+   "women15_49": 858952
+  },
+  "NG-LA": {
+   "population": 13491804,
+   "under5": 1462243,
+   "women15_49": 3454872
+  },
+  "NG-NA": {
+   "population": 2886022,
+   "under5": 501519,
+   "women15_49": 720024
+  },
+  "NG-NI": {
+   "population": 6783325,
+   "under5": 1097966,
+   "women15_49": 1632390
+  },
+  "NG-OG": {
+   "population": 6379532,
+   "under5": 745501,
+   "women15_49": 1586140
+  },
+  "NG-ON": {
+   "population": 5316603,
+   "under5": 709362,
+   "women15_49": 1290737
+  },
+  "NG-OS": {
+   "population": 4435803,
+   "under5": 577918,
+   "women15_49": 1101130
+  },
+  "NG-OY": {
+   "population": 7976081,
+   "under5": 1123759,
+   "women15_49": 1924760
+  },
+  "NG-PL": {
+   "population": 4717305,
+   "under5": 714531,
+   "women15_49": 1209519
+  },
+  "NG-RI": {
+   "population": 7476805,
+   "under5": 971782,
+   "women15_49": 1903873
+  },
+  "NG-SO": {
+   "population": 6391047,
+   "under5": 1125251,
+   "women15_49": 1424878
+  },
+  "NG-TA": {
+   "population": 3609843,
+   "under5": 584105,
+   "women15_49": 867138
+  },
+  "NG-YO": {
+   "population": 3649607,
+   "under5": 579653,
+   "women15_49": 860193
+  },
+  "NG-ZA": {
+   "population": 5833494,
+   "under5": 1014370,
+   "women15_49": 1303373
+  }
+ }
+}
