@@ -24,9 +24,9 @@
   const bin = (v, edges) => { let i = 0; while (i < edges.length && v >= edges[i]) i++; return i; };
 
   // Each layer: value(code) -> { v, text, status } or null for no data; color(v); legend.
-  function layers() {
+  function layers(cropOverride) {
     const D = A.D, d = A.derived, ch = D.ch.periods.projected_jun_aug_2026.states;
-    const crop = A.parse().query.get('crop') || 'maize';
+    const crop = cropOverride || A.parse().query.get('crop') || 'maize';
     const cropName = (C.cropById[crop] || C.cropById.maize).name;
     const feed = A.feed.sim.state;
     return {
@@ -47,6 +47,12 @@
         value: (c) => (ch[c] ? { v: ch[c].phase35, text: A.fmt(ch[c].phase35) + ' people', status: 'sourced' } : null),
         color: (v) => PAL.people[bin(v, [250000, 600000, 1200000, 2000000])],
         legend: { type: 'ramp', colors: PAL.people, from: 'fewer', to: '2 million or more', nodata: 'Not covered' },
+      },
+      production: {
+        name: cropName + ' production', unit: 'tonnes, 2024 wet season', source: 'NAERLS 2024 Agricultural Performance Survey', updated: '2024 survey', crop: true,
+        value: (c) => { const p = D.production.crops[crop]; const r = p && p.states[c]; return r ? { v: r.production_t, text: A.fmt(r.production_t) + ' t (' + ((r.production_t / p.national.production_t) * 100).toFixed(1) + '% of national)', status: 'sourced' } : null; },
+        color: (v) => PAL.people[bin(v, [50000, 150000, 400000, 1000000])],
+        legend: { type: 'ramp', colors: PAL.people, from: 'under 50,000 t', to: 'over 1 million t', nodata: 'Not grown' },
       },
       supply: {
         name: cropName + ' supply against demand', unit: '% surplus or gap against demand, 2024 harvest', source: 'NAERLS 2024 survey and FAO food balance 2024 (derived)', updated: '2024 survey', crop: true,
@@ -139,7 +145,7 @@
       '<div class="map-stage" tabindex="0" role="group" aria-roledescription="map" aria-label="Map of Nigeria\'s states. Use the arrow keys to move between states, Enter to open a state, Space to add it to the comparison.">' +
         '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><pattern id="g-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface-2)"/><rect width="2" height="6" fill="var(--nodata)"/></pattern></defs>' +
         '<g class="zoom">' + feats.map((f) => '<path class="map-state" data-code="' + f.code + '" d="' + f.d + '"/>').join('') +
-        '<path class="map-overlay" data-overlay="zones" d="' + zoneMesh + '" hidden/><path class="map-overlay" data-overlay="aez" d="' + aezMesh + '" hidden/><g class="labels"></g></g></svg>' +
+        '<path class="map-overlay" data-overlay="zones" d="' + zoneMesh + '" style="display:none"/><path class="map-overlay" data-overlay="aez" d="' + aezMesh + '" style="display:none"/><g class="labels"></g></g></svg>' +
         '<div class="map-zoom"><button type="button" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></button><button type="button" data-z="out" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg></button><button type="button" data-z="reset" aria-label="Reset the map view"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 3v3h3"/></svg></button></div>' +
       '</div><div class="legend" id="map-legend"></div>';
     const stage = container.querySelector('.map-stage');
@@ -147,7 +153,7 @@
     const paths = Object.fromEntries([...svg.querySelectorAll('.map-state')].map((p) => [p.dataset.code, p]));
 
     function paint() {
-      const L = layers()[layerId];
+      const L = layers(opts.crop)[layerId];
       let labels = '';
       feats.forEach((f) => {
         const val = L.value(f.code);
@@ -170,7 +176,7 @@
       });
       labelsG.innerHTML = labels;
       container.querySelector('#map-legend').innerHTML = legendHtml(L);
-      svg.querySelectorAll('.map-overlay').forEach((o) => { o.hidden = o.dataset.overlay !== overlay; });
+      svg.querySelectorAll('.map-overlay').forEach((o) => { o.style.display = o.dataset.overlay === overlay ? '' : 'none'; }); // SVG ignores the hidden attribute
       stage.setAttribute('aria-label', 'Map of Nigeria\'s states showing ' + L.name.toLowerCase() + '. Use the arrow keys to move between states, Enter to open a state, Space to add it to the comparison.');
     }
     const applyZoom = () => { g.setAttribute('transform', 'translate(' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ') scale(' + k.toFixed(3) + ')'); paint(); };
@@ -185,7 +191,7 @@
 
     /* ---------- tooltip ---------- */
     function showTip(code, x, y, pin) {
-      const L = layers()[layerId];
+      const L = layers(opts.crop)[layerId];
       tip.innerHTML = tipHtml(code, L, L.value(code), pin);
       tip.hidden = false; tip.classList.toggle('pinned', !!pin);
       const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -269,7 +275,7 @@
       setLayer(id) { layerId = id; paint(); }, setOverlay(o) { overlay = o; paint(); }, refresh: paint,
       setCompareMode(on) { compareMode = on; }, getCompare: () => compare.slice(), setCompare(list) { compare = list.slice(0, 3); paint(); },
       destroy() { document.removeEventListener('granary:theme', onTheme); hideTip(true); },
-      layer: () => layers()[layerId],
+      layer: () => layers(opts.crop)[layerId],
     };
   }
 
