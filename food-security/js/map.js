@@ -201,6 +201,7 @@
     const tipForState = (code) => { const r = paths[code].getBoundingClientRect(); showTip(code, r.left + r.width / 2, r.top + r.height / 2, false); };
 
     function toggleCompare(code) {
+      if (!code || !byCode[code]) return;
       const i = compare.indexOf(code);
       if (i >= 0) compare.splice(i, 1); else { if (compare.length >= 3) compare.shift(); compare.push(code); }
       paint();
@@ -209,7 +210,7 @@
 
     /* ---------- pointer: hover, click, drag, wheel ---------- */
     let drag = null;
-    stage.addEventListener('pointerdown', (e) => { if (e.target.closest('.map-zoom')) return; drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false, type: e.pointerType }; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointerdown', (e) => { if (e.target.closest('.map-zoom')) return; drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false, type: e.pointerType }; try { stage.setPointerCapture(e.pointerId); } catch (err) { /* pointer already released */ } });
     stage.addEventListener('pointermove', (e) => {
       if (drag) {
         const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -243,6 +244,7 @@
     stage.addEventListener('focus', () => { if (!focus) { focus = opts.startState || 'NG-FC'; paint(); } tipForState(focus); });
     stage.addEventListener('blur', () => { hideTip(true); });
     stage.addEventListener('keydown', (e) => {
+      if (!focus) { focus = opts.startState || 'NG-FC'; paint(); }
       const dirs = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
       if (dirs[e.key]) {
         e.preventDefault();
