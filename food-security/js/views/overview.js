@@ -132,9 +132,9 @@
       '</div>' +
       '<div class="bento ov-secondary">' +
         '<section class="glass panel span-2" aria-labelledby="sup-h"><div class="panel-head"><div><h2 id="sup-h">Staple supply outlook</h2><p>National months of cover in mid-June, self-sufficiency and export rating</p></div>' + A.label('derived') + '</div>' +
-          '<table class="table supply-table"><thead><tr><th scope="col">Staple</th><th scope="col" class="r">Months of cover</th><th scope="col" class="r">Self-sufficiency</th><th scope="col" class="r">States relying on others</th><th scope="col">Export rating</th></tr></thead><tbody>' +
+          '<div class="table-wrap"><table class="table supply-table"><thead><tr><th scope="col">Staple</th><th scope="col" class="r">Months of cover</th><th scope="col" class="r">Self-sufficiency</th><th scope="col" class="r">States relying on others</th><th scope="col">Export rating</th></tr></thead><tbody>' +
           d.ratings.map((r) => '<tr><th scope="row"><a href="#commodity/' + r.commodity + '">' + C.cropById[r.commodity].name + '</a></th><td class="r">' + A.fmt(r.national.monthsOfCover, { dp: 1 }) + '</td><td class="r">' + A.pct(r.national.selfSufficiency) + '</td><td class="r">' + (r.national.stateData ? d.balance[r.commodity].deficitStates.length : '–') + '</td><td>' + A.rating(r.rating) + '</td></tr>').join('') +
-          '</tbody></table><div style="margin-top:8px">' + A.updated('NAERLS 2024 survey, FAO 2024, mid-June stock estimate') + '</div></section>' +
+          '</tbody></table></div><div style="margin-top:8px">' + A.updated('NAERLS 2024 survey, FAO 2024, mid-June stock estimate') + '</div></section>' +
         '<section class="glass panel" aria-labelledby="pr-h" id="price-panel"></section>' +
         '<section class="glass panel" aria-labelledby="se-h" id="season-panel"></section>' +
         '<section class="glass panel" aria-labelledby="dq-h" id="data-panel"></section>' +
