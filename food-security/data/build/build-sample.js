@@ -99,8 +99,13 @@ write('flood.json', { unit: 'risk class', note: 'Illustrative flood risk, higher
 
 /* ---------- Pests ---------- */
 const PESTS = [['Fall armyworm', 'maize'], ['Fall armyworm', 'sorghum'], ['Quelea birds', 'rice'], ['Quelea birds', 'millet'], ['Stem borers', 'maize'], ['Striga', 'sorghum'], ['Cassava mosaic disease', 'cassava'], ['Rice blast', 'rice']];
+const PRODUCTION = read('snapshot/production.json').crops;
 const outbreaks = [];
-STATES.forEach((s) => { if (R() < 0.42) { const [pest, crop] = pick(PESTS); outbreaks.push({ id: 'P' + (outbreaks.length + 1), state: s.code, pest, crop, hectares: Math.round(between(200, 18000) / 50) * 50, yieldLoss: Math.round(between(5, 40)), severity: pick(['light', 'moderate', 'moderate', 'severe']) }); } });
+STATES.forEach((s) => { if (R() < 0.42) {
+  // Only pests of crops the state actually grows (listed in the NAERLS 2024 production tables).
+  const options = PESTS.filter(([, crop]) => PRODUCTION[crop] && PRODUCTION[crop].states[s.code]);
+  if (!options.length) return;
+  const [pest, crop] = pick(options); outbreaks.push({ id: 'P' + (outbreaks.length + 1), state: s.code, pest, crop, hectares: Math.round(between(200, 18000) / 50) * 50, yieldLoss: Math.round(between(5, 40)), severity: pick(['light', 'moderate', 'moderate', 'severe']) }); } });
 write('pests.json', { note: 'Illustrative outbreaks. Pest types follow those reported in the NAERLS 2024 wet season survey.', outbreaks });
 
 /* ---------- Insecurity affecting farming and markets ---------- */

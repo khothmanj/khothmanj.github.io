@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granary engine tests</title>
+<style>
+  :root { --canvas: #F3F2EE; --panel: rgba(255, 255, 255, 0.7); --ink: #15191D; --muted: #5D646B; --good: #1F6B45; --bad: #B3261E; --gold: #8A5D0A; }
+  @media (prefers-color-scheme: dark) { :root { --canvas: #101315; --panel: rgba(30, 35, 40, 0.7); --ink: #ECEDEA; --muted: #A3A9AE; --good: #7FD3A2; --bad: #F59A8F; --gold: #E2B55A; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 60px; }
+  h1 { font-size: 1.5rem; margin: 0 0 6px; }
+  p { color: var(--muted); margin: 0 0 18px; }
+  #summary { font-weight: 600; font-size: 1.05rem; margin: 0 0 18px; }
+  .pass { color: var(--good); } .fail { color: var(--bad); }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  li { background: var(--panel); border-radius: 12px; padding: 10px 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px -12px rgba(0,0,0,.25); display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+  li small { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
+  li .err { color: var(--bad); }
+  svg { width: 16px; height: 16px; margin-top: 3px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Granary engine tests</h1>
+  <p>The same tests as <code>tests/run-node.js</code>, run in the browser against the same data files.</p>
+  <p id="summary" role="status">Running…</p>
+  <ol id="list"></ol>
+</main>
+<script src="../js/engine/core.js"></script>
+<script src="../js/engine/balance.js"></script>
+<script src="../js/engine/risk.js"></script>
+<script src="../js/engine/trade.js"></script>
+<script src="../js/engine/planting.js"></script>
+<script src="../js/engine/scenario.js"></script>
+<script src="../js/engine/sim.js"></script>
+<script src="engine.tests.js"></script>
+<script>
+(async function () {
+  const C = window.GranaryCore;
+  const E = { C, B: window.GranaryBalance, R: window.GranaryRisk, T: window.GranaryTrade, P: window.GranaryPlanting, S: window.GranaryScenario, Sim: window.GranarySim };
+  const summary = document.getElementById('summary'), list = document.getElementById('list');
+  const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let D;
+  try {
+    const entries = await Promise.all(Object.entries(C.FILES).map(async ([k, f]) => { const r = await fetch('../data/' + f); if (!r.ok) throw new Error(f); return [k, await r.json()]; }));
+    D = Object.fromEntries(entries);
+  } catch (e) { summary.textContent = 'Could not load the data file ' + e.message + '. Serve the site from a local server.'; summary.className = 'fail'; return; }
+  let failed = 0;
+  window.GranaryTests.tests.forEach((t) => {
+    const li = document.createElement('li');
+    try { const d = t.fn(D, E); li.innerHTML = '<span class="pass">' + tick + '</span><span>' + esc(t.name) + (d ? '<small>' + esc(d) + '</small>' : '') + '</span>'; li.setAttribute('aria-label', 'Passed: ' + t.name); }
+    catch (e) { failed++; li.innerHTML = '<span class="fail">' + cross + '</span><span>' + esc(t.name) + '<small class="err">' + esc(e.message) + '</small></span>'; li.setAttribute('aria-label', 'Failed: ' + t.name); }
+    list.appendChild(li);
+  });
+  const n = window.GranaryTests.tests.length;
+  summary.textContent = failed ? failed + ' of ' + n + ' tests failed.' : 'All ' + n + ' tests passed.';
+  summary.className = failed ? 'fail' : 'pass';
+})();
+</script>
+</body>
+</html>
