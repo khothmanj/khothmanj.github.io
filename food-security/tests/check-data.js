@@ -97,7 +97,7 @@ const COVER = {
   food_inflation: [0, 37, 0, 'NBS reports could not be opened'], basket_cost: [wfpStates, 37 - wfpStates, 0, 'Follows the price coverage'], affordability: [wfpStates, 37 - wfpStates, 0, 'Follows the price coverage'],
   markets_reporting: [0, 0, 0, 'Simulated'],
   stunting: [n(files.nutrition.states), 0, 37 - n(files.nutrition.states), 'NDHS 2023-24'], wasting: [n(files.nutrition.states), 0, 0, ''], underweight: [n(files.nutrition.states), 0, 0, ''],
-  onset: [0, 37, 0, 'NiMet forecast not copied (data policy); awaiting decision'], cessation: [0, 37, 0, 'As above'], season_length: [0, 37, 0, 'As above'],
+  onset: [0, 37, 0, 'Illustrative. NiMet\'s forecast is not copied, to respect its data policy'], cessation: [0, 37, 0, 'As above'], season_length: [0, 37, 0, 'As above'],
   rain_vs_normal: [0, 0, 0, 'Simulated'], dry_spells: [0, 0, 0, 'Simulated'], ndvi: [0, 37, 0, ''], flood_risk: [0, 37, 0, 'NIHSA outlook not opened from the primary document'],
   pests: [0, 37, 0, 'Pest types follow NAERLS 2024'], conflict: [0, 37, 0, 'ACLED licence'], post_harvest_loss: ['national', '', '', 'FAO 2024 losses'],
   intervention: [0, 37, 0, 'Fictional programmes'], coverage: [0, 37, 0, 'Derived from sample interventions'],

@@ -90,7 +90,7 @@
       "licence": "NiMet Data Policy: no redistribution of meteorological data to third parties without written approval of the Director-General",
       "checked": "2026-11-26",
       "status": "reference",
-      "use": "Named as the real source for onset, cessation and season length. Its state table is not copied into Granary pending a decision (see the Phase 1 notes)."
+      "use": "Named as the real source for onset, cessation and season length. Its state table is not copied into Granary, to respect NiMet's data policy (decided 28 November 2026). Granary's season dates are illustrative sample data."
     },
     {
       "id": "nimet-data-policy",
