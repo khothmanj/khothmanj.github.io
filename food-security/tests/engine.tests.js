@@ -178,6 +178,17 @@
     E.C.codes(D).forEach((c) => { const a = E.P.advise(D, c, { balance: bal }); ok(a.promote.length <= 3, c); ok(/not replace/.test(a.disclaimer)); });
     return '37 states';
   });
+  test('With an as-of date, a crop whose planting window has closed is never promoted', (D, E) => {
+    const bal = E.B.all(D), asOf = E.C.SCENARIO.dayOfYear;
+    let closed = 0;
+    E.C.codes(D).forEach((c) => {
+      const a = E.P.advise(D, c, { balance: bal, asOf });
+      a.promote.forEach((r) => ok(r.window.latest >= asOf, c + ' ' + r.crop));
+      closed += a.crops.filter((r) => r.closed).length;
+    });
+    ok(closed > 0, 'some windows have closed by mid-June');
+    return closed + ' crop windows closed by 15 June';
+  });
 
   /* ---------- scenarios ---------- */
   test('No levers: before and after are identical', (D, E) => {
