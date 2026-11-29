@@ -250,5 +250,5 @@
   }
 
   A.register('overview', { render });
-  A.overview = { decisions, chTotals };
+  A.overview = { decisions, chTotals, soWhat, attention };
 })(window);

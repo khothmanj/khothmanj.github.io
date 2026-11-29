@@ -600,3 +600,27 @@ circle.dh-s1 { fill: var(--gold-bright); } circle.dh-s2 { fill: var(--info); } c
 .dh-table td .num.small { white-space: nowrap; }
 .dh-nums { white-space: nowrap; }
 @media (max-width: 480px) { .tr-kpis.dh-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dh-kpis b { font-size: 1.25rem; } }
+
+/* Briefings: the document is shown as paper in both themes, because it is what gets printed and sent */
+.br-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; margin-bottom: 16px; }
+.br-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+.br-paper { --p-ink: #1E2328; --p-muted: #5E636A; --p-line: #E4E1DA; max-width: 820px; margin: 0 auto; background: #FFFDF9; color: var(--p-ink); border-radius: 6px; padding: 48px 56px; box-shadow: 0 1px 2px rgba(20, 24, 28, 0.08), 0 18px 40px -20px rgba(20, 24, 28, 0.35); font-size: 0.92rem; line-height: 1.55; }
+.br-paper .br-brand { margin: 0 0 18px; font-size: 0.8rem; color: var(--p-muted); }
+.br-paper .br-brand b { color: #8A5D0A; margin-right: 6px; }
+.br-paper h2 { font-family: var(--serif, Georgia, serif); font-size: 1.9rem; font-weight: 500; line-height: 1.15; margin: 0 0 6px; color: var(--p-ink); }
+.br-paper .br-meta { color: var(--p-muted); font-size: 0.82rem; margin: 0 0 6px; }
+.br-paper .br-review { margin: 0 0 18px; font-size: 0.82rem; }
+.br-paper .br-review .status.good { color: #1F6B45; } .br-paper .br-review .status.warn { color: #8A5300; }
+.br-paper h3 { font-size: 1.02rem; font-weight: 700; margin: 22px 0 6px; color: var(--p-ink); }
+.br-paper p { margin: 0 0 8px; }
+.br-paper ul, .br-paper ol { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 4px; }
+.br-paper table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin: 6px 0 8px; }
+.br-paper th, .br-paper td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--p-line); color: var(--p-ink); background: none; }
+.br-paper thead th { background: #F3F2EE; font-weight: 700; }
+.br-paper tbody th { font-weight: 400; }
+.br-paper figure { margin: 8px 0 4px; }
+.br-paper figure svg { width: 100%; max-width: 560px; height: auto; display: block; }
+.br-paper figcaption { font-size: 0.78rem; color: var(--p-muted); font-style: italic; margin-top: 4px; }
+.br-paper a { color: #7A5208; }
+.br-hidden { position: absolute; left: -9999px; top: 0; width: 640px; visibility: hidden; pointer-events: none; }
+@media (max-width: 640px) { .br-paper { padding: 26px 18px; } .br-paper h2 { font-size: 1.5rem; } .br-actions { margin-left: 0; } }
