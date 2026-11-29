@@ -125,7 +125,9 @@
       (pinned ? '<div class="tip-actions"><a class="btn btn-primary" href="#state/' + code.slice(3) + '">Open state profile</a><button class="btn" type="button" data-compare="' + code + '">Compare</button></div>' : '');
   }
 
+  let uid = 0;
   function create(container, opts) {
+    const hid = 'g-hatch-' + (++uid);
     const D = A.D;
     // Views can add their own layers (for example the export scenario's before and after maps).
     const allLayers = () => Object.assign(layers(opts.crop), opts.extraLayers || {});
@@ -145,11 +147,11 @@
 
     container.innerHTML =
       '<div class="map-stage" tabindex="0" role="group" aria-roledescription="map" aria-label="Map of Nigeria\'s states. Use the arrow keys to move between states, Enter to open a state, Space to add it to the comparison.">' +
-        '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><pattern id="g-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface-2)"/><rect width="2" height="6" fill="var(--nodata)"/></pattern></defs>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><pattern id="' + hid + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface-2)"/><rect width="2" height="6" fill="var(--nodata)"/></pattern></defs>' +
         '<g class="zoom">' + feats.map((f) => '<path class="map-state" data-code="' + f.code + '" d="' + f.d + '"/>').join('') +
         '<path class="map-overlay" data-overlay="zones" d="' + zoneMesh + '" style="display:none"/><path class="map-overlay" data-overlay="aez" d="' + aezMesh + '" style="display:none"/><g class="labels"></g></g></svg>' +
         '<div class="map-zoom"><button type="button" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></button><button type="button" data-z="out" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg></button><button type="button" data-z="reset" aria-label="Reset the map view"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 3v3h3"/></svg></button></div>' +
-      '</div><div class="legend" id="map-legend"></div>';
+      '</div><div class="legend" data-legend></div>';
     const stage = container.querySelector('.map-stage');
     const svg = stage.querySelector('svg'), g = svg.querySelector('.zoom'), labelsG = svg.querySelector('.labels');
     const paths = Object.fromEntries([...svg.querySelectorAll('.map-state')].map((p) => [p.dataset.code, p]));
@@ -159,7 +161,7 @@
       let labels = '';
       feats.forEach((f) => {
         const val = L.value(f.code);
-        const fill = val ? L.color(val.v) : 'url(#g-hatch)';
+        const fill = val ? L.color(val.v) : 'url(#' + hid + ')';
         const p = paths[f.code];
         p.setAttribute('fill', fill);
         p.classList.toggle('is-compare', compare.indexOf(f.code) >= 0);
@@ -177,7 +179,7 @@
         }
       });
       labelsG.innerHTML = labels;
-      container.querySelector('#map-legend').innerHTML = legendHtml(L);
+      container.querySelector('[data-legend]').innerHTML = legendHtml(L);
       svg.querySelectorAll('.map-overlay').forEach((o) => { o.style.display = o.dataset.overlay === overlay ? '' : 'none'; }); // SVG ignores the hidden attribute
       stage.setAttribute('aria-label', 'Map of Nigeria\'s states showing ' + L.name.toLowerCase() + '. Use the arrow keys to move between states, Enter to open a state, Space to add it to the comparison.');
     }

@@ -64,6 +64,17 @@
   .go { color: var(--violet); font-weight: 500; }
   .note { color: var(--muted); font-size: 0.9rem; margin-top: 18px; }
   footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 0.9rem; }
+  .project .shot.granary { background: radial-gradient(380px 240px at 92% 0%, rgba(200,150,46,0.22), transparent 70%), radial-gradient(340px 240px at 0% 100%, rgba(120,130,110,0.18), transparent 70%), #F3F2EE; color: #15191D; }
+  .shot.granary .panel { background: rgba(255,255,253,0.55); border: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 10px 28px -14px rgba(30,35,40,0.24); }
+  .shot .brand-g { display: inline-flex; align-items: center; gap: 8px; font: 600 1.15rem/1 Geist, sans-serif; letter-spacing: -0.01em; }
+  .shot .brand-g svg { width: 24px; height: 24px; }
+  .g-q { font: 1.05rem/1.3 "Instrument Serif", Georgia, serif; margin: 0 0 8px; }
+  .g-rules { display: grid; gap: 5px; font-size: 0.74rem; color: #2E3439; }
+  .g-rules div { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; font-variant-numeric: tabular-nums; }
+  .g-rules b { font-weight: 600; }
+  .g-ok { color: #1F6B45; } .g-warn { color: #8A5300; } .g-bad { color: #B3261E; }
+  .g-verdict { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.78rem; color: #2E3439; }
+  .g-verdict b { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: 0.86rem; }
   @media (max-width: 780px) { .project { grid-template-columns: minmax(0, 1fr); } .project .shot { min-height: 220px; } }
 </style>
 </head>
@@ -119,6 +130,22 @@
         <ul class="tags" aria-label="Topics"><li>Cybersecurity</li><li>Fraud prevention</li><li>AI governance</li><li>SME</li></ul>
         <p class="result">Based on a fraud review I carried out for a UK retailer, recommending <strong>tiered access, 2FA and GDPR-aligned data handling</strong>, and on my MSc dissertation.</p>
         <span class="go">Open Kinhold and its case study</span>
+      </div>
+    </a>
+    <a class="project" href="food-security/">
+      <div class="shot granary" aria-hidden="true">
+        <span class="brand-g"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#1E2328"/><path d="M8 22.5c0-5.5 3.6-10 8-12.5 4.4 2.5 8 7 8 12.5z" fill="#C8962E"/><path d="M16 10v12.5M11.5 15.5l4.5 3 4.5-3M12.5 20l3.5 2.5 3.5-2.5" fill="none" stroke="#1E2328" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Granary</span>
+        <div class="panel"><p class="g-q">Can Nigeria export 500,000 tonnes of maize?</p>
+          <div class="g-rules"><div><span>Months of cover</span><b>3.3 to 2.8</b><span class="g-bad">Hold</span></div><div><span>Price change, year on year</span><b>20%</b><span class="g-ok">Passes</span></div><div><span>Reserve stock against target</span><b>100%</b><span class="g-ok">Passes</span></div></div>
+        </div>
+        <div class="panel g-verdict"><span>Today <b class="g-warn">Watch</b></span><span>After the export <b class="g-bad">Hold</b></span></div>
+      </div>
+      <div class="text">
+        <h3>Granary</h3>
+        <p class="problem">Food security data in Nigeria sits with many institutions and arrives late, so decisions get made on last month's picture. Granary brings it into one national view and turns it into decisions: what to plant, whether to export, where to send help and what goes in this week's briefing.</p>
+        <ul class="tags" aria-label="Topics"><li>Public sector</li><li>Data and dashboards</li><li>Decision support</li><li>Agriculture</li></ul>
+        <p class="result">Inspired by my work at the Office of the Vice President, Nigeria, co-leading the design of a national food security tracking dashboard used by <strong>100+ users across 22 states</strong>.</p>
+        <span class="go">Open Granary and its case study</span>
       </div>
     </a>
     <p class="note">More projects are being added. Every project is a working prototype with a fictional brand or public data, and a case study as its last tab.</p>

@@ -40,7 +40,7 @@ This file gives you the context for every task in this repository. Read it fully
 ├── fintech-analytics/      # Project 2: Signal, lending API product analytics (own colour scheme)
 ├── velbourne/              # Project 3
 ├── sme-readiness/          # Project 4: Kinhold, cyber, fraud and AI readiness (own colour scheme)
-├── food-security/          # Project 5
+├── food-security/          # Project 5: Granary, national food security intelligence (own colour scheme)
 ├── tenor/                  # Project 6: Tenor, project finance modeller (own colour scheme)
 ├── private/                # Git-ignored. CV and personal notes. Never publish.
 ├── CLAUDE.md
@@ -184,10 +184,15 @@ Cyber, fraud and AI readiness for UK small businesses. Replaces the earlier "SME
 - **Results (CV only):** reviewed payment and access controls after a fraud incident, recommended tiered access, 2FA and GDPR-aligned data handling, and developed a fraud detection and awareness framework reusable by other UK SMEs. Kinhold itself has not been piloted, so no usage numbers.
 **Based on:** Masumi Headwear fraud review and MSc dissertation (cybersecurity, payment fraud and AI-enabled controls in UK SMEs).
 
-### 8.5 Food security dashboard (`/food-security/`): optional
-State-level agricultural and food indicators for Nigeria using public or clearly sample data, with filters, drill-downs, reporting completeness and a plain-English summary per state.
-Label it "inspired by" her public-sector work. Never imply it's the real government dashboard.
-**Based on:** Office of the Vice President, Nigeria (100+ users, 22 states, 7+ institutions).
+### 8.5 Granary (`/food-security/`): built, refine only
+National food security intelligence for Nigeria: one picture of need, supply, prices and programmes, turned into decisions (what to plant, whether to export, where to send help, what goes in the weekly briefing). Fictional brand, "inspired by" her public-sector work. Full brief: `private/briefs/food-security.md` (not committed).
+- **Never the real dashboard:** Granary must never look like or claim to be the government's dashboard. No government logos, seals, officials' names or internal documents. Every screen shows "Prototype with a fictional brand and sample data."
+- **Own look:** Granary uses its own brand, not the portfolio's violet and gold, including on its case study tab. Warm stone canvas (#F3F2EE, dark #101315), graphite primary buttons, harvest gold (#8A5D0A text, #C8962E bars, dark #E2B55A) for links, focus and highlights. Frosted glass with soft shadows and no border lines. Inter for UI with tabular numbers, Newsreader for headlines and large figures. Duotone sidebar icons. Status is coloured text with a symbol, never a tinted pill with a dot. No accent stripes, no purple. Briefings render as paper. The map is the hero: sequential ramps for amounts, diverging for change, official Cadre Harmonisé phase colours, a hatch for no data.
+- **Structure:** opens on `#overview`. Views: National overview, State profiles (`#state/XX`), Commodities, Risk and early warning (`#alerts`), Planting advisory, Trade and export watch, Prices and markets, Scenarios, Interventions, Reporting and data health (`#data`), Briefings, Method and sources (`#method`, `#sources`), Design system, Case study (`#case-study`, last). A "View as" role switcher (Presidency, agriculture ministry, state government, other ministries and agencies, analysts) changes the decisions shown, never the data; roles are lenses, not permissions. Collapsible sidebar, Back button, filters in the URL hash. Avoid a `?state=` query on other views, because it saves the state preference.
+- **Data:** `food-security/data/`: 42 indicators with owners in `indicators.json`, 8 public sources in `sources.json` (each opened, dated and with a checked date), a real snapshot (Cadre Harmonisé via HDX, WFP prices, UNFPA/OCHA population, FAOSTAT balances, geoBoundaries/GRID3 shapes) in `data/snapshot/`, seeded sample data from `data/build/build-sample.js` in `data/sample/`, and simulated feed rules in `sim-rules.json`. Every figure is labelled sourced, derived, sample or simulated. The 9 states the Cadre Harmonisé did not cover show as not covered, never guessed. WFP prices cover Borno and Yobe, and Adamawa only from September 2024 to November 2025. Never add a figure without opening its source.
+- **Engines and tests:** `js/engine/` (core, balance, risk, trade, planting, scenario, sim, alerts, quality), no AI model, every rule shown on `#method`. Tests: `tests/run-node.js` and `tests/engine.test.html` (46 shared tests in `engine.tests.js`), `tests/check-data.js` (data checks, writes `data/COVERAGE.md`). Word briefings and planting advisories are built in the browser with docx 9.15.0.
+- **Results (CV only):** co-led design of the National Food Security Tracking Dashboard used by 100+ users across 22 states; aligned reporting requirements across 7+ government institutions (KPIs, indicators, data relationships); documented data governance and supported user acceptance testing. Granary itself has not been used by government, so no usage numbers.
+**Based on:** Office of the Vice President, Nigeria (Technical Project Manager, Digital Transformation, October 2024 to May 2025).
 
 ### 8.6 Tenor (`/tenor/`): built, refine only
 AI-assisted project finance modeller. Replaces the earlier "investment readiness model generator" idea. Turns a project's story and numbers into a linked Excel model, a Word report, a PowerPoint deck and CSV data, for any sector and funding route. Full brief: `private/briefs/tenor.md` (not committed).
