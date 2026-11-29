@@ -1,110 +1,112 @@
 {
-  "label": "simulated",
-  "note": "Rules for Granary's simulated live feed. The engine (js/engine/sim.js, Phase 2) reads these. Same seed, same feed, on every visit. Everything it produces is labelled 'Simulated live feed'.",
-  "seed": 20260615,
-  "scenarioWeek": {
-    "label": "Scenario week: 15 June 2026",
-    "start": "2026-06-15T07:00:00+01:00"
+ "label": "simulated",
+ "note": "Rules for Granary's simulated live feed. The engine (js/engine/sim.js, Phase 2) reads these. Same seed, same feed, on every visit. Everything it produces is labelled 'Simulated live feed'.",
+ "seed": 20260615,
+ "scenarioWeek": {
+  "label": "Scenario week: 15 June 2026",
+  "start": "2026-06-15T07:00:00+01:00"
+ },
+ "tick": {
+  "realSeconds": 4,
+  "simulatedMinutes": 12,
+  "pausable": true,
+  "rememberPause": "on this device"
+ },
+ "events": [
+  {
+   "type": "price",
+   "weight": 40,
+   "label": "Market price submitted",
+   "from": "markets.json (one market per event, states weighted by number of markets)",
+   "rule": "New price = last price × (1 + drift + noise). Weekly drift is +0.6% in June (lean season), plus 0.4% where 20% or more of people are in phase 3 or worse; noise is ±2.5%. In 4% of submissions a supply shock adds 6% to 14%.",
+   "updates": [
+    "price",
+    "basket_cost",
+    "affordability"
+   ],
+   "shock": {
+    "chance": 0.04,
+    "min": 6,
+    "max": 14
+   },
+   "drift": {
+    "base": 0.6,
+    "stressed": 0.4,
+    "stressedShare35": 20
+   },
+   "noise": 2.5
   },
-  "tick": {
-    "realSeconds": 4,
-    "simulatedMinutes": 12,
-    "pausable": true,
-    "rememberPause": "on this device"
-  },
-  "events": [
+  {
+   "type": "field_report",
+   "weight": 25,
+   "label": "Field report from a state agricultural officer",
+   "kinds": [
     {
-      "type": "price",
-      "weight": 40,
-      "label": "Market price submitted",
-      "from": "markets.json (one market per event, states weighted by number of markets)",
-      "rule": "New price = last price × (1 + drift + noise). Weekly drift is +0.6% in June (lean season), plus 0.4% where 20% or more of people are in phase 3 or worse; noise is ±2.5%. In 4% of submissions a supply shock adds 6% to 14%.",
-      "updates": [
-        "price",
-        "basket_cost",
-        "affordability"
-      ],
-      "shock": {
-        "chance": 0.04,
-        "min": 6,
-        "max": 14
-      },
-      "drift": {
-        "base": 0.6,
-        "stressed": 0.4,
-        "stressedShare35": 20
-      },
-      "noise": 2.5
+     "kind": "rainfall",
+     "weight": 50,
+     "rule": "Rainfall against normal for the state's latest dekad, drawn around the sample season: below 70% in states with high dry spell risk 30% of the time."
     },
     {
-      "type": "field_report",
-      "weight": 25,
-      "label": "Field report from a state agricultural officer",
-      "kinds": [
-        {
-          "kind": "rainfall",
-          "weight": 50,
-          "rule": "Rainfall against normal for the state's latest dekad, drawn around the sample season: below 70% in states with high dry spell risk 30% of the time."
-        },
-        {
-          "kind": "planting_progress",
-          "weight": 35,
-          "rule": "Planting progress rises towards 100% after onset, faster where rainfall is at or above normal."
-        },
-        {
-          "kind": "pest_sighting",
-          "weight": 15,
-          "rule": "A sighting of a pest from pests.json in that state or a neighbour, with hectares affected."
-        }
-      ],
-      "updates": [
-        "rain_vs_normal",
-        "dry_spells",
-        "pests"
-      ]
+     "kind": "planting_progress",
+     "weight": 35,
+     "rule": "Planting progress rises towards 100% after onset, faster where rainfall is at or above normal."
     },
     {
-      "type": "submission",
-      "weight": 25,
-      "label": "Institution data submission",
-      "from": "institutions.json (national institutions and state offices)",
-      "rule": "An institution submits one item it owes. 85% arrive on time; 10% of submissions carry a data quality flag (outlier, missing value or inconsistent unit).",
-      "updates": [
-        "completeness",
-        "timeliness",
-        "quality_flags"
-      ]
-    },
-    {
-      "type": "alert",
-      "label": "Alert triggered (a result of another event, not drawn on its own)",
-      "rule": "Raised only when an incoming value crosses a threshold below, never at random.",
-      "updates": [
-        "alerts"
-      ]
+     "kind": "pest_sighting",
+     "weight": 15,
+     "rule": "A sighting of a pest from pests.json in that state or a neighbour, with hectares affected."
     }
-  ],
-  "thresholds": {
-    "note": "Defaults. Analysts can edit them; edits are saved on this device only.",
-    "price_spike_week_pct": 8,
-    "price_spike_year_pct": 25,
-    "rain_below_normal_pct": 70,
-    "dry_spell_days": 10,
-    "onset_delay_days": 14,
-    "pest_hectares": 5000,
-    "late_submission_days": 3,
-    "completeness_low_pct": 70
+   ],
+   "updates": [
+    "rain_vs_normal",
+    "dry_spells",
+    "pests"
+   ]
   },
-  "alertSeverity": {
-    "high": "Affects a state with 500,000 or more people in phase 3 to 5, or a national staple",
-    "medium": "Affects a state with fewer people at risk",
-    "low": "Data or reporting issues"
+  {
+   "type": "submission",
+   "weight": 25,
+   "label": "Institution data submission",
+   "from": "institutions.json (national institutions and state offices)",
+   "rule": "An institution submits one item it owes. 85% arrive on time; 10% of submissions carry a data quality flag (outlier, missing value or inconsistent unit).",
+   "updates": [
+    "completeness",
+    "timeliness",
+    "quality_flags"
+   ]
   },
-  "startingState": {
-    "completenessPct": {
-      "min": 62,
-      "max": 96
-    },
-    "note": "Each institution and state office starts the week with a seeded completeness level, then submissions arrive through the day."
+  {
+   "type": "alert",
+   "label": "Alert triggered (a result of another event, not drawn on its own)",
+   "rule": "Raised only when an incoming value crosses a threshold below, never at random.",
+   "updates": [
+    "alerts"
+   ]
   }
+ ],
+ "thresholds": {
+  "note": "Defaults. Analysts can edit them; edits are saved on this device only.",
+  "price_spike_week_pct": 8,
+  "price_spike_year_pct": 25,
+  "rain_below_normal_pct": 70,
+  "dry_spell_days": 10,
+  "onset_delay_days": 14,
+  "pest_hectares": 5000,
+  "late_submission_days": 3,
+  "completeness_low_pct": 70,
+  "flood_lgas_high": 5,
+  "conflict_index": 55
+ },
+ "alertSeverity": {
+  "high": "Affects a state with 500,000 or more people in phase 3 to 5, or a national staple",
+  "medium": "Affects a state with fewer people at risk",
+  "low": "Data or reporting issues"
+ },
+ "startingState": {
+  "completenessPct": {
+   "min": 62,
+   "max": 96
+  },
+  "note": "Each institution and state office starts the week with a seeded completeness level, then submissions arrive through the day."
+ }
 }

@@ -267,6 +267,25 @@
     return 'overall ' + c.overall + '%';
   });
 
+  /* ---------- standing alerts ---------- */
+  test('Standing alerts fire only where the data crosses a threshold', (D, E) => {
+    const a = E.AL.standing(D);
+    a.filter((x) => x.type === 'flood').forEach((x) => { const f = D.flood.states[x.states[0]]; eq(f.risk, 'high'); ok(f.lgasHighRisk >= D.simRules.thresholds.flood_lgas_high); });
+    a.filter((x) => x.type === 'conflict').forEach((x) => ok(D.conflict.states[x.states[0]] >= D.simRules.thresholds.conflict_index));
+    const none = E.AL.standing(D, { flood_lgas_high: 999, conflict_index: 999, price_spike_year_pct: 999 });
+    eq(none.length, 0);
+    return a.length + ' standing alerts at the default thresholds, none when raised out of reach';
+  });
+  test('The alert list ranks open alerts by severity, then people at risk; resolved alerts go last', (D, E) => {
+    const st = E.AL.standing(D);
+    const first = st.find((x) => x.severity === 'high');
+    const list = E.AL.merge(st, [], { [first.id]: { status: 'resolved' } });
+    eq(list[list.length - 1].id, first.id);
+    const open = list.filter((x) => x.status !== 'resolved');
+    for (let i = 1; i < open.length; i++) ok(E.AL.SEV_RANK[open[i - 1].severity] >= E.AL.SEV_RANK[open[i].severity], 'severity order');
+    return open.length + ' open, 1 resolved';
+  });
+
   const api = { tests: T, eq, ok, near };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GranaryTests = api;

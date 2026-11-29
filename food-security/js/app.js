@@ -89,7 +89,8 @@
   /* ---------- simulated live feed ---------- */
   const feed = { sim: null, log: [], subs: new Set(), timer: null, paused: false };
   function startFeed() {
-    feed.sim = root.GranarySim.create(D);
+    let saved; try { saved = JSON.parse(pref('alertThresholds') || 'null') || undefined; } catch (e) { saved = undefined; }
+    feed.sim = root.GranarySim.create(D, { thresholds: saved });
     // The scenario week opens with a morning's worth of activity already in.
     feed.log = feed.sim.run(30).reverse();
     feed.paused = pref('feedPaused') === '1';
@@ -114,6 +115,8 @@
     const t = feed.log[0] ? watTime(feed.log[0].time) : '07:00';
     document.getElementById('live-label').textContent = (feed.paused ? 'Simulated feed paused' : 'Simulated live feed') + ' · ' + t;
   }
+  // Analysts' alert thresholds change what the feed raises, so the scenario morning is replayed with them.
+  function restartFeed() { clearInterval(feed.timer); startFeed(); compute(); }
   const onFeed = (fn) => { feed.subs.add(fn); return () => feed.subs.delete(fn); };
 
   /* ---------- navigation ---------- */
@@ -243,7 +246,7 @@
   }
 
   const app = {
-    start, register, onLeave, onFeed, parse, setQuery, pref, go: (h) => { location.hash = h; },
+    start, register, onLeave, onFeed, restartFeed, parse, setQuery, pref, go: (h) => { location.hash = h; },
     D, get derived() { return derived; }, compute, feed, ROLES, role, roleState, loadLgas,
     esc, fmt, pct, signed, naira, watTime, status, label, updated, band, rating, spark, SYMBOL,
   };

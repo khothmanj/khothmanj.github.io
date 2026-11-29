@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const E = {
   C: require('../js/engine/core.js'), B: require('../js/engine/balance.js'), R: require('../js/engine/risk.js'),
-  T: require('../js/engine/trade.js'), P: require('../js/engine/planting.js'), S: require('../js/engine/scenario.js'), Sim: require('../js/engine/sim.js'),
+  T: require('../js/engine/trade.js'), P: require('../js/engine/planting.js'), S: require('../js/engine/scenario.js'), Sim: require('../js/engine/sim.js'), AL: require('../js/engine/alerts.js'),
 };
 const DATA = path.join(__dirname, '..', 'data');
 const D = Object.fromEntries(Object.entries(E.C.FILES).map(([k, f]) => [k, JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))]));
