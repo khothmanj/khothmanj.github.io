@@ -247,7 +247,7 @@
 
   const app = {
     start, register, onLeave, onFeed, restartFeed, parse, setQuery, pref, go: (h) => { location.hash = h; },
-    D, get derived() { return derived; }, compute, feed, ROLES, role, roleState, loadLgas,
+    D, get derived() { return derived; }, compute, feed, ROLES, role, roleState, loadLgas, NAV,
     esc, fmt, pct, signed, naira, watTime, status, label, updated, band, rating, spark, SYMBOL,
   };
   root.GranaryApp = app;
