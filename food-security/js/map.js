@@ -80,9 +80,9 @@
       },
       coverage: {
         name: 'Food assistance coverage', unit: 'people reached as % of people in phases 3 to 5', source: 'Sample interventions against the Cadre Harmonisé', updated: 'Monthly',
-        value: (c) => { if (!ch[c]) return null; const reached = C.sum(D.interventions.interventions.filter((i) => i.state === c && i.type === 'assistance').map((i) => i.peopleReached)); const v = ch[c].phase35 ? (reached / ch[c].phase35) * 100 : 0; return { v, text: A.fmt(v, { dp: 0 }) + '% of people in need reached', status: 'sample' }; },
-        color: (v) => PAL.cool[bin(v, [5, 10, 25, 50])],
-        legend: { type: 'ramp', colors: PAL.cool, from: 'under 5%', to: 'over 50%', nodata: 'Not covered' },
+        value: (c) => { if (!ch[c]) return null; const reached = C.sum(D.interventions.interventions.filter((i) => i.state === c && i.type === 'assistance').map((i) => i.peopleReached)); const v = ch[c].phase35 ? (reached / ch[c].phase35) * 100 : 0; return { v, text: A.fmt(v, { dp: 1 }) + '% of people in need reached', status: 'sample' }; },
+        color: (v) => PAL.cool[bin(v, [1, 2.5, 5, 10])],
+        legend: { type: 'ramp', colors: PAL.cool, from: 'under 1%', to: 'over 10%', nodata: 'Not covered' },
       },
       completeness: {
         name: 'Reporting completeness', unit: '% of this week\'s submissions received from the state office', source: 'Simulated live feed', updated: 'Live (simulated)',

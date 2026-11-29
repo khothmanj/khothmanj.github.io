@@ -550,3 +550,27 @@ html.present .map-label { font-size: 11px; }
 .chip:hover { background: var(--gold-soft); }
 .chip svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 @media (max-width: 1180px) { .sc-layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* Interventions */
+.in-gaps { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; }
+.in-gaps li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: baseline; font-size: 0.86rem; }
+.in-gaps li a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.in-gaps li a:hover { text-decoration: underline; }
+.in-gapzone { fill: var(--bad); opacity: 0.08; }
+.in-dot { fill: var(--muted); opacity: 0.55; stroke: var(--panel-solid, #fff); stroke-width: 1; }
+.in-dot.gap { fill: var(--bad); opacity: 0.9; }
+.in-dot.sel { fill: var(--gold-bright); opacity: 1; stroke: var(--ink); stroke-width: 1.5; }
+.in-scatter a:focus-visible .in-dot { stroke: var(--ink); stroke-width: 2.5; }
+.in-dot-label { font: 500 10px var(--sans); fill: var(--ink); }
+.in-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.in-type { padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.in-type b { font-size: 1.5rem; font-weight: 600; }
+.in-bar { display: block; height: 6px; border-radius: 3px; background: var(--hair); overflow: hidden; min-width: 60px; }
+.in-bar > span { display: block; height: 100%; background: var(--gold-bright); border-radius: 3px; }
+.in-prog { display: grid; gap: 4px; min-width: 150px; }
+@media (max-width: 640px) { .in-types { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.in-avg { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+@media (max-width: 520px) {
+  .in-gaps li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+  .in-gaps li > .num { grid-row: 2; grid-column: 1 / -1; }
+}

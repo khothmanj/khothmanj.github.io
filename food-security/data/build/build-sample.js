@@ -132,7 +132,14 @@ STATES.forEach((s) => PROGRAMMES.forEach(([type, name, unit]) => {
   if (type === 'assistance' && !['North West', 'North East', 'North Central'].includes(s.zone) && R() < 0.7) return;
   if (type === 'reserve' && R() < 0.6) return;
   const planned = Math.round(({ farmers: between(4000, 60000), hectares: between(500, 12000), tonnes: between(300, 4000), people: between(20000, 400000) })[unit] / 100) * 100;
-  interventions.push({ id: 'I' + (interventions.length + 1), state: s.code, type, programme: name, unit, planned, delivered: Math.round(planned * between(0.15, 1.0) / 100) * 100, peopleReached: Math.round(between(2000, 90000) / 100) * 100, status: pick(['On track', 'Delayed', 'On track', 'At risk']) });
+  // The random draws stay in the same order so the other sample files do not change.
+  const delivered = Math.round(planned * between(0.15, 1.0) / 100) * 100, drawnReach = Math.round(between(2000, 90000) / 100) * 100;
+  pick(['On track', 'Delayed', 'On track', 'At risk']);
+  // Programmes counted in people or farmers reach exactly the people delivered to; the others report reach separately.
+  const peopleReached = unit === 'people' || unit === 'farmers' ? delivered : drawnReach;
+  // Mid-season status follows delivery: under 35% is at risk, under 60% is delayed.
+  const share = delivered / planned, status = share < 0.35 ? 'At risk' : share < 0.6 ? 'Delayed' : 'On track';
+  interventions.push({ id: 'I' + (interventions.length + 1), state: s.code, type, programme: name, unit, planned, delivered, peopleReached, status });
 }));
 write('interventions.json', { note: 'Illustrative programmes with generic, fictional names. Planned and delivered amounts are invented.', interventions });
 
