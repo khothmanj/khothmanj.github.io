@@ -68,10 +68,11 @@
     derived = {
       balance, live,
       risk: root.GranaryRisk.index(D, { balance, live, weights: savedWeights() }),
-      ratings: root.GranaryTrade.rateAll(D, { balance }),
+      ratings: root.GranaryTrade.rateAll(D, { balance, thresholds: savedThresholds() }),
     };
     return derived;
   }
+  const savedThresholds = () => { try { return JSON.parse(pref('thresholds') || 'null') || undefined; } catch (e) { return undefined; } };
   const savedWeights = () => { try { return JSON.parse(pref('weights') || 'null') || undefined; } catch (e) { return undefined; } };
 
   /* ---------- roles ---------- */

@@ -127,6 +127,8 @@
 
   function create(container, opts) {
     const D = A.D;
+    // Views can add their own layers (for example the export scenario's before and after maps).
+    const allLayers = () => Object.assign(layers(opts.crop), opts.extraLayers || {});
     const topo = D.topoStates;
     const obj = topo.objects[Object.keys(topo.objects)[0]];
     const fc = root.topojson.feature(topo, obj);
@@ -153,7 +155,7 @@
     const paths = Object.fromEntries([...svg.querySelectorAll('.map-state')].map((p) => [p.dataset.code, p]));
 
     function paint() {
-      const L = layers(opts.crop)[layerId];
+      const L = allLayers()[layerId];
       let labels = '';
       feats.forEach((f) => {
         const val = L.value(f.code);
@@ -191,7 +193,7 @@
 
     /* ---------- tooltip ---------- */
     function showTip(code, x, y, pin) {
-      const L = layers(opts.crop)[layerId];
+      const L = allLayers()[layerId];
       tip.innerHTML = tipHtml(code, L, L.value(code), pin);
       tip.hidden = false; tip.classList.toggle('pinned', !!pin);
       const w = tip.offsetWidth, h = tip.offsetHeight;
@@ -275,7 +277,7 @@
       setLayer(id) { layerId = id; paint(); }, setOverlay(o) { overlay = o; paint(); }, refresh: paint,
       setCompareMode(on) { compareMode = on; }, getCompare: () => compare.slice(), setCompare(list) { compare = list.slice(0, 3); paint(); },
       destroy() { document.removeEventListener('granary:theme', onTheme); hideTip(true); },
-      layer: () => layers(opts.crop)[layerId],
+      layer: () => allLayers()[layerId],
     };
   }
 
