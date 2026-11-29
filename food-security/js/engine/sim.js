@@ -37,7 +37,7 @@
     const stepMs = rules.tick.simulatedMinutes * 60000;
 
     // ---------- starting state (all seeded) ----------
-    const state = { tick: 0, prices: {}, lastWeek: {}, yearAgo: {}, rain: {}, planting: {}, completeness: {}, alerts: [], quality: 0, events: 0 };
+    const state = { tick: 0, prices: {}, lastWeek: {}, yearAgo: {}, rain: {}, planting: {}, completeness: {}, alerts: [], quality: 0, flags: [], events: 0 };
     states.forEach((s) => {
       state.prices[s.code] = {}; state.lastWeek[s.code] = {}; state.yearAgo[s.code] = {};
       COMMODITIES.forEach((c) => {
@@ -51,14 +51,15 @@
       state.rain[s.code] = started ? Math.round(between(80, 115)) : null;
       state.planting[s.code] = started ? Math.round(C.clamp((C.SCENARIO.dayOfYear - se.onset) * between(0.8, 1.4), 0, 95)) : 0;
     });
-    const reporters = D.institutions.institutions.map((i) => ({ id: i.id, name: i.name, kind: 'institution' }))
-      .concat(D.institutions.stateOffices.map((o) => ({ id: 'office-' + o.state, name: o.name, kind: 'state', state: o.state })));
+    const reporters = D.institutions.institutions.map((i) => ({ id: i.id, name: i.name, kind: 'institution', owes: i.owes, every: i.every }))
+      .concat(D.institutions.stateOffices.map((o) => ({ id: 'office-' + o.state, name: o.name, kind: 'state', state: o.state, owes: o.owes, every: o.every })));
     reporters.forEach((rep) => {
       const pct = Math.round(between(rules.startingState.completenessPct.min, rules.startingState.completenessPct.max));
-      state.completeness[rep.id] = { name: rep.name, kind: rep.kind, state: rep.state || null, due: 20, received: Math.round((pct / 100) * 20), onTime: 0, late: 0, flags: 0 };
+      state.completeness[rep.id] = { name: rep.name, kind: rep.kind, state: rep.state || null, owes: rep.owes, every: rep.every, due: 20, received: Math.round((pct / 100) * 20), onTime: 0, late: 0, flags: 0 };
       state.completeness[rep.id].onTime = Math.round(state.completeness[rep.id].received * between(0.75, 0.95));
     });
 
+    const FLAG_KINDS = ['outlier', 'missing_value', 'unit'];
     let seq = 0;
     const time = () => new Date(start + state.tick * stepMs).toISOString();
     function alert(a) {
@@ -140,7 +141,12 @@
       const flagged = r() < 0.1;
       if (c.received < c.due) c.received += 1;
       if (onTime) c.onTime += 1; else c.late += 1;
-      if (flagged) { c.flags += 1; state.quality += 1; }
+      if (flagged) {
+        // The kind and item follow from the running count, so recording them draws no extra random numbers.
+        const n = state.quality;
+        state.flags.unshift({ id: 'Q' + (n + 1), reporter: rep.id, name: rep.name, state: rep.state || null, kind: FLAG_KINDS[n % FLAG_KINDS.length], item: rep.owes[n % rep.owes.length], time: time() });
+        c.flags += 1; state.quality += 1;
+      }
       const lateDays = onTime ? 0 : Math.round(between(1, 7));
       const pct = Math.round((c.received / c.due) * 100);
       const ev = { type: 'submission', label: 'Data submission', state: rep.state, reporter: rep.id, onTime, lateDays, flagged, completeness: pct,
@@ -166,7 +172,12 @@
 
     // Reporting completeness summary for the data health views.
     function completeness() {
-      const all = Object.entries(state.completeness).map(([id, c]) => ({ id, name: c.name, kind: c.kind, state: c.state, pct: Math.round((c.received / c.due) * 100), timeliness: c.received ? Math.round((c.onTime / c.received) * 100) : 0, flags: c.flags }));
+      // Returns this week split three ways: on time, late and still missing.
+      const all = Object.entries(state.completeness).map(([id, c]) => {
+        const onTime = Math.min(c.onTime, c.received), late = c.received - onTime;
+        return { id, name: c.name, kind: c.kind, state: c.state, owes: c.owes, every: c.every, due: c.due, received: c.received, onTime, late, missing: c.due - c.received,
+          pct: Math.round((c.received / c.due) * 100), timeliness: c.received ? Math.round((onTime / c.received) * 100) : 0, flags: c.flags };
+      });
       return { reporters: all, overall: Math.round(C.sum(all.map((a) => a.pct)) / all.length), low: all.filter((a) => a.pct < T.completeness_low_pct) };
     }
 

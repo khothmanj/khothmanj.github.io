@@ -24,7 +24,7 @@
     production: 'snapshot/production.json', fbs: 'snapshot/food-balance.json', pricesWfp: 'snapshot/prices-wfp.json',
     season: 'sample/season.json', prices: 'sample/prices.json', inflation: 'sample/food-inflation.json', displacement: 'sample/displacement.json',
     flood: 'sample/flood.json', conflict: 'sample/conflict.json', ndvi: 'sample/ndvi.json', pests: 'sample/pests.json',
-    reserves: 'sample/reserves.json', interventions: 'sample/interventions.json', institutions: 'sample/institutions.json', markets: 'sample/markets.json',
+    reserves: 'sample/reserves.json', interventions: 'sample/interventions.json', institutions: 'sample/institutions.json', markets: 'sample/markets.json', reportingHistory: 'sample/reporting-history.json',
   };
 
   // Staples Granary tracks. harvestMonth is the main harvest (1 to 12); null means harvested through the year.

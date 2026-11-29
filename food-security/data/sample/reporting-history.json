@@ -1,0 +1,91 @@
+{
+ "label": "sample",
+ "seed": 20260615,
+ "note": "Illustrative weekly reporting performance before the scenario week. Completeness is the share of returns due that arrived; timeliness is the share of those that arrived on time.",
+ "weeks": [
+  {
+   "week": "2026-03-23",
+   "institutions": 81,
+   "stateOffices": 65,
+   "timeliness": 72,
+   "flags": 39
+  },
+  {
+   "week": "2026-03-30",
+   "institutions": 80,
+   "stateOffices": 69,
+   "timeliness": 72,
+   "flags": 37
+  },
+  {
+   "week": "2026-04-06",
+   "institutions": 83,
+   "stateOffices": 69,
+   "timeliness": 74,
+   "flags": 42
+  },
+  {
+   "week": "2026-04-13",
+   "institutions": 80,
+   "stateOffices": 64,
+   "timeliness": 75,
+   "flags": 41
+  },
+  {
+   "week": "2026-04-20",
+   "institutions": 86,
+   "stateOffices": 69,
+   "timeliness": 74,
+   "flags": 28
+  },
+  {
+   "week": "2026-04-27",
+   "institutions": 84,
+   "stateOffices": 71,
+   "timeliness": 80,
+   "flags": 32
+  },
+  {
+   "week": "2026-05-04",
+   "institutions": 84,
+   "stateOffices": 69,
+   "timeliness": 76,
+   "flags": 19
+  },
+  {
+   "week": "2026-05-11",
+   "institutions": 87,
+   "stateOffices": 68,
+   "timeliness": 83,
+   "flags": 24
+  },
+  {
+   "week": "2026-05-18",
+   "institutions": 89,
+   "stateOffices": 74,
+   "timeliness": 83,
+   "flags": 38
+  },
+  {
+   "week": "2026-05-25",
+   "institutions": 87,
+   "stateOffices": 77,
+   "timeliness": 84,
+   "flags": 37
+  },
+  {
+   "week": "2026-06-01",
+   "institutions": 89,
+   "stateOffices": 78,
+   "timeliness": 83,
+   "flags": 18
+  },
+  {
+   "week": "2026-06-08",
+   "institutions": 89,
+   "stateOffices": 75,
+   "timeliness": 82,
+   "flags": 28
+  }
+ ]
+}

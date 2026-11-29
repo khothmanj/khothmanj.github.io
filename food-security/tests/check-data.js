@@ -53,7 +53,7 @@ const files = {
   wfp: snap('prices-wfp.json'), production: snap('production.json'), fbs: snap('food-balance.json'),
   season: sample('season.json'), prices: sample('prices.json'), inflation: sample('food-inflation.json'), idp: sample('displacement.json'),
   flood: sample('flood.json'), conflict: sample('conflict.json'), ndvi: sample('ndvi.json'), pests: sample('pests.json'),
-  interventions: sample('interventions.json'), reserves: sample('reserves.json'),
+  interventions: sample('interventions.json'), reserves: sample('reserves.json'), history: sample('reporting-history.json'),
 };
 ['population', 'ch', 'nutrition', 'wfp', 'production', 'fbs'].forEach((k) => {
   const f = files[k];

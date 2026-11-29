@@ -36,11 +36,12 @@
 <script src="../js/engine/scenario.js"></script>
 <script src="../js/engine/sim.js"></script>
 <script src="../js/engine/alerts.js"></script>
+<script src="../js/engine/quality.js"></script>
 <script src="engine.tests.js"></script>
 <script>
 (async function () {
   const C = window.GranaryCore;
-  const E = { C, B: window.GranaryBalance, R: window.GranaryRisk, T: window.GranaryTrade, P: window.GranaryPlanting, S: window.GranaryScenario, Sim: window.GranarySim, AL: window.GranaryAlerts };
+  const E = { C, B: window.GranaryBalance, R: window.GranaryRisk, T: window.GranaryTrade, P: window.GranaryPlanting, S: window.GranaryScenario, Sim: window.GranarySim, AL: window.GranaryAlerts, Q: window.GranaryQuality };
   const summary = document.getElementById('summary'), list = document.getElementById('list');
   const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   const cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';

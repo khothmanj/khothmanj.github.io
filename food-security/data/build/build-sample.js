@@ -159,3 +159,16 @@ write('institutions.json', { note: 'Role names, not real agencies, because the d
 
 write('markets.json', { note: 'Generic market names for the simulated price feed (real WFP market names are kept for Adamawa, Borno and Yobe).',
   states: Object.fromEntries(STATES.map((s) => [s.code, WFP.markets[s.code] ? WFP.markets[s.code].slice(0, 4) : [s.capital + ' main market', s.capital + ' rural market', s.name + ' border market'].slice(0, s.zone.startsWith('South') ? 2 : 3)])) });
+
+/* ---------- Reporting history for the data health view ---------- */
+// Twelve weeks before the scenario week. Completeness and timeliness improve slowly as reporting settles in,
+// state offices lag the national institutions, and the live feed supplies the current week.
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const WEEKS = 12, FIRST = Date.UTC(2026, 2, 23); // Monday 23 March 2026
+write('reporting-history.json', { note: 'Illustrative weekly reporting performance before the scenario week. Completeness is the share of returns due that arrived; timeliness is the share of those that arrived on time.',
+  weeks: Array.from({ length: WEEKS }, (_, i) => {
+    const t = i / (WEEKS - 1);
+    const inst = Math.round(clamp(80 + 10 * t + between(-3, 3), 0, 100)), st = Math.round(clamp(64 + 12 * t + between(-4, 4), 0, 100));
+    return { week: new Date(FIRST + i * 7 * 86400000).toISOString().slice(0, 10), institutions: inst, stateOffices: st,
+      timeliness: Math.round(clamp(72 + 12 * t + between(-4, 4), 0, 100)), flags: Math.round(between(18, 42)) };
+  }) });

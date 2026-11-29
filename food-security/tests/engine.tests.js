@@ -295,6 +295,24 @@
     return open.length + ' open, 1 resolved';
   });
 
+  /* ---------- data health ---------- */
+  test('Quality checks find the real gaps and jumps in the WFP price series', (D, E) => {
+    const q = E.Q.checks(D, { jumpPct: 30 });
+    const gaps = q.filter((x) => x.kind === 'missing_value'), jumps = q.filter((x) => x.kind === 'outlier');
+    ok(gaps.some((x) => x.state === 'NG-BO' && x.commodity === 'maize_flour' && x.month === '2024-07'), 'Borno maize flour July 2024 gap');
+    jumps.forEach((x) => ok(Math.abs(x.value) > 30));
+    ok(q.filter((x) => x.kind === 'stale').every((x) => x.state === 'NG-AD' && x.month === '2025-11'), 'only Adamawa stops early');
+    eq(E.Q.checks(D, { jumpPct: 1000 }).filter((x) => x.kind === 'outlier').length, 0);
+    return gaps.length + ' gaps, ' + jumps.length + ' jumps over 30%';
+  });
+  test('Each reporter\'s returns split exactly into on time, late and missing', (D, E) => {
+    const f = E.Sim.create(D); f.run(200);
+    const c = f.completeness();
+    c.reporters.forEach((r) => { eq(r.onTime + r.late + r.missing, r.due); ok(r.late >= 0 && r.missing >= 0); });
+    eq(f.state.flags.length, f.state.quality);
+    return c.reporters.length + ' reporters, ' + f.state.quality + ' flags after 200 events';
+  });
+
   const api = { tests: T, eq, ok, near };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GranaryTests = api;
