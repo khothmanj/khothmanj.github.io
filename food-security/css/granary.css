@@ -484,3 +484,23 @@ html.present .map-label { font-size: 11px; }
 }
 @media (max-width: 480px) { .tr-kpis { grid-template-columns: minmax(0, 1fr); } }
 .tr-arrow { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+
+/* ---------- prices and markets ---------- */
+.pr-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pr-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.pr-week .table { font-size: 0.82rem; }
+.pr-week .table th, .pr-week .table td { padding: 6px 8px; }
+.pr-bk { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 24px; }
+.pr-bk li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 44px; gap: 8px; align-items: center; font-size: 0.8rem; }
+.pr-bk li a { color: var(--ink); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-bk li a:hover { text-decoration: underline; }
+.pr-bk li.me a { font-weight: 700; color: var(--gold); }
+.pr-bk .num { text-align: right; }
+.pr-bar { position: relative; height: 9px; border-radius: 5px; background: var(--hair); }
+.pr-bar > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--muted); opacity: 0.6; }
+.pr-bar > span.over { background: var(--bad); opacity: 0.75; }
+.pr-bk li.me .pr-bar > span { background: var(--gold-bright); opacity: 1; }
+.pr-bar > i { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.pr-total th, .pr-total td { box-shadow: inset 0 1px 0 var(--muted); }
+@media (max-width: 1180px) { .pr-top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .pr-bk { grid-template-columns: minmax(0, 1fr); } }
