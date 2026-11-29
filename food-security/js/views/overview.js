@@ -188,7 +188,7 @@
       const avg = C.sum(changes.map((x) => x.v)) / changes.length;
       const top = changes.sort((a, b) => b.v - a.v).slice(0, 3);
       const spikes = A.feed.sim.state.alerts.filter((a) => a.type === 'price_spike').length;
-      el.querySelector('#price-panel').innerHTML = '<div class="panel-head"><div><h2 id="pr-h">Price movement</h2><p>Staple basket, June 2026 on June 2025</p></div>' + A.label('mixed', 'Real WFP prices in Adamawa, Borno and Yobe; sample elsewhere') + '</div>' +
+      el.querySelector('#price-panel').innerHTML = '<div class="panel-head"><div><h2 id="pr-h">Price movement</h2><p>Staple basket, June 2026 on June 2025</p></div>' + A.label('mixed', 'Real WFP prices in Borno and Yobe (and Adamawa until November 2025); sample elsewhere') + '</div>' +
         '<div class="figure-row"><span class="big-figure" style="font-size:1.8rem">' + A.signed(avg, '%') + '</span><span class="muted small">average across states</span></div>' +
         '<dl class="kv" style="margin-top:10px">' + top.map((x) => '<dt>' + A.esc(x.s.name) + '</dt><dd>' + A.status(A.signed(x.v, '%'), x.v > 20 ? 'bad' : 'warn', 'up') + '</dd>').join('') + '</dl>' +
         '<p class="small muted" style="margin-top:8px">' + spikes + ' weekly price spike ' + (spikes === 1 ? 'alert' : 'alerts') + ' today.</p><div style="margin-top:6px">' + A.updated('Monthly prices, spikes live (simulated)') + '</div>';

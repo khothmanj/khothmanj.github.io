@@ -142,7 +142,7 @@
     { id: 'case-study', label: 'Case study', icon: I('<path class="a" d="M4 5.5c2.7-1.3 5.3-1.3 8 0v14c-2.7-1.3-5.3-1.3-8 0z"/><path class="b" d="M4 5.5c2.7-1.3 5.3-1.3 8 0v14c-2.7-1.3-5.3-1.3-8 0zM12 5.5c2.7-1.3 5.3-1.3 8 0v14c-2.7-1.3-5.3-1.3-8 0z"/>') },
   ];
   const NAV_NAME = Object.fromEntries(NAV.filter((n) => n.id).map((n) => [n.id, n.label]));
-  const ROUTE_NAV = { state: 'state', commodity: 'commodities', compare: 'state' };
+  const ROUTE_NAV = { state: 'state', commodity: 'commodities', compare: 'state', sources: 'method' };
 
   /* ---------- routing ---------- */
   const views = {};

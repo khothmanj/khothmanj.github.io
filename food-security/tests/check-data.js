@@ -93,7 +93,7 @@ const COVER = {
   area_planted: [37, 0, 0, 'Crops not listed for a state count as negligible'], yield: [37, 0, 0, ''], production: [37, 0, 0, 'Wheat national only'],
   demand: [37, 0, 0, 'Derived: population × FAO domestic use per person'], balance: [37, 0, 0, 'Derived'], self_sufficiency: [37, 0, 0, 'Derived'],
   months_cover: [37, 0, 0, 'Derived, moved on by the simulated feed'], reserve_stock: ['national', 'sample', '', 'No public figures'], trade: ['national', '', '', 'FAO 2024'],
-  price: [wfpStates, 37 - wfpStates, 0, 'WFP covers Adamawa, Borno and Yobe only; NBS reports could not be opened'],
+  price: [wfpStates, 37 - wfpStates, 0, 'WFP covers Borno and Yobe (Adamawa until November 2025); NBS reports could not be opened'],
   food_inflation: [0, 37, 0, 'NBS reports could not be opened'], basket_cost: [wfpStates, 37 - wfpStates, 0, 'Follows the price coverage'], affordability: [wfpStates, 37 - wfpStates, 0, 'Follows the price coverage'],
   markets_reporting: [0, 0, 0, 'Simulated'],
   stunting: [n(files.nutrition.states), 0, 37 - n(files.nutrition.states), 'NDHS 2023-24'], wasting: [n(files.nutrition.states), 0, 0, ''], underweight: [n(files.nutrition.states), 0, 0, ''],
