@@ -18,8 +18,8 @@
  * Effects:
  *   production and balance   through GranaryBalance with the adjusted production
  *   price change             PRICE_ELASTICITY × the percentage change in national supply of each crop,
- *                            and at state level the average of the national basket change and the local
- *                            staple production change, capped at ±PRICE_CAP
+ *                            and at state level the average of the national basket change and the change
+ *                            in staple supply in the state (harvest plus reserve grain sent there), capped at ±PRICE_CAP
  *   people at risk           Cadre Harmonisé phase 3+ × (1 + RISK_PER_PRICE × price rise), plus flood
  *                            affected people. States not covered by the analysis show flood effects only.
  */
@@ -92,8 +92,11 @@
     C.codes(D).forEach((code) => {
       const ssr0 = B.stapleSelfSufficiency(before, code), ssr1 = B.stapleSelfSufficiency(after, code);
       const p0 = C.sum(RAINFED.map((c) => before[c].states[code].production)), p1 = C.sum(RAINFED.map((c) => after[c].states[code].production));
+      // Local prices respond to food available in the state: its own harvest plus any reserve grain sent to it.
+      const s0 = C.sum(RAINFED.map((c) => before[c].states[code].supply)), s1 = C.sum(RAINFED.map((c) => after[c].states[code].supply));
+      const supplyChange = s0 ? ((s1 - s0) / s0) * 100 : 0;
       const localChange = p0 ? ((p1 - p0) / p0) * 100 : 0;
-      const price = C.round(C.clamp(0.5 * basketChange + 0.5 * PRICE_ELASTICITY * localChange, -PRICE_CAP, PRICE_CAP), 1);
+      const price = C.round(C.clamp(0.5 * basketChange + 0.5 * PRICE_ELASTICITY * supplyChange, -PRICE_CAP, PRICE_CAP), 1);
       const flooded = lv.floodStates.indexOf(code) >= 0;
       const floodAffected = flooded ? Math.round((pop[code].population * FLOOD_AFFECTED_SHARE) / 100) : 0;
       const ch = period[code];

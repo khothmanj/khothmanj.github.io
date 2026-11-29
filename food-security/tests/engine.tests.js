@@ -267,6 +267,15 @@
     return 'overall ' + c.overall + '%';
   });
 
+  test('A reserve release lowers prices and people at risk in the states that receive it', (D, E) => {
+    const base = { onsetDelayWeeks: 4 };
+    const a = E.S.run(D, base), b = E.S.run(D, Object.assign({}, base, { reserveRelease: { crop: 'maize', tonnes: 40000 } }));
+    ok(b.peopleAtRisk.after < a.peopleAtRisk.after);
+    const got = Object.keys(b.states).filter((c) => b.states[c].priceChange < a.states[c].priceChange);
+    ok(got.length > 0);
+    return (a.peopleAtRisk.after - b.peopleAtRisk.after).toLocaleString('en-GB') + ' fewer people at risk, lower prices in ' + got.length + ' states';
+  });
+
   /* ---------- standing alerts ---------- */
   test('Standing alerts fire only where the data crosses a threshold', (D, E) => {
     const a = E.AL.standing(D);

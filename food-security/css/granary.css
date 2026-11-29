@@ -526,3 +526,27 @@ html.present .map-label { font-size: 11px; }
 #al-more:not(:empty) { margin-top: 12px; }
 @media (max-width: 1180px) { .al-layout { grid-template-columns: minmax(0, 1fr); } .al-side { position: static; } }
 @media (max-width: 560px) { .al-dl { grid-template-columns: minmax(0, 1fr); } .al-dl dd { margin-bottom: 4px; } .al-form label { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- scenarios ---------- */
+.sc-presets { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sc-presets .btn[aria-current="true"] { background: var(--gold-soft); box-shadow: var(--rim), inset 0 0 0 1.5px var(--gold-bright); }
+.sc-layout { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.sc-main { display: grid; gap: 16px; min-width: 0; }
+.sc-kpis { margin: 0; }
+.sc-kpis > div { background: var(--glass); box-shadow: var(--rim), var(--shadow-sm); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.sc-kpis b.num { font-size: 1.15rem; }
+.sc-levers { display: grid; gap: 4px; }
+.lv { border: 0; margin: 0; padding: 12px 0; min-width: 0; display: grid; gap: 8px; box-shadow: inset 0 -1px 0 var(--hair); }
+.lv:last-child { box-shadow: none; }
+.lv legend { float: left; width: 100%; font-size: 0.84rem; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.lv-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lv-row .select { min-width: 0; max-width: 100%; }
+.lv-row .tr-input input { width: 110px; }
+.lv-range { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+.lv-range input { width: 110px; accent-color: var(--gold-bright); }
+.lv-range output { min-width: 34px; color: var(--ink); font-weight: 600; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border: 0; border-radius: 9px; padding: 4px 6px 4px 9px; background: var(--hair); color: var(--ink); font-size: 0.78rem; cursor: pointer; }
+.chip:hover { background: var(--gold-soft); }
+.chip svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+@media (max-width: 1180px) { .sc-layout { grid-template-columns: minmax(0, 1fr); } }
