@@ -1,5 +1,5 @@
 /*
- * Reporting and data health (#data?who=institutions|states&in=KN&kind=&group=&q=). Who owes what and whether
+ * Reporting and data health (#data?who=states&area=KN&weeks=8&kind=&group=&q=). Who owes what and whether
  * it arrived (on time, late or missing), completeness and timeliness over the last 13 weeks, data quality flags
  * and the indicator catalogue. Submissions are the simulated feed and the history is sample data; the checks on
  * sourced data are real (GranaryQuality), so late and messy data is shown openly as a risk in itself.
@@ -32,8 +32,8 @@
   }
 
   // Weekly lines: the last point is the live week from the feed.
-  function history(D, comp) {
-    const H = D.reportingHistory.weeks, inst = comp.reporters.filter((r) => r.kind === 'institution'), st = comp.reporters.filter((r) => r.kind === 'state');
+  function history(D, comp, n) {
+    const H = n ? D.reportingHistory.weeks.slice(-(n - 1)) : D.reportingHistory.weeks, inst = comp.reporters.filter((r) => r.kind === 'institution'), st = comp.reporters.filter((r) => r.kind === 'state');
     const pct = (xs, k) => Math.round((C.sum(xs.map((r) => r[k])) / C.sum(xs.map((r) => (k === 'onTime' ? r.received : r.due)))) * 100);
     const weeks = H.map((w) => w.week).concat([C.SCENARIO.date]);
     const series = [
@@ -48,7 +48,7 @@
     [50, 60, 70, 80, 90, 100].forEach((t) => { s += '<line class="ch-grid" x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text class="ch-axis" x="' + (pad.l - 6) + '" y="' + (Y(t) + 3) + '" text-anchor="end">' + t + '%</text>'; });
     const low = D.simRules.thresholds.completeness_low_pct;
     s += '<line class="dh-thresh" x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + Y(low) + '" y2="' + Y(low) + '"/>';
-    weeks.forEach((w, i) => { if (i % 3 === 0 || i === weeks.length - 1) s += '<text class="ch-axis" x="' + X(i) + '" y="' + (Hh - 9) + '" text-anchor="middle">' + (i === weeks.length - 1 ? 'This week so far' : Number(w.slice(8)) + ' ' + ['Mar', 'Apr', 'May', 'Jun'][Number(w.slice(5, 7)) - 3]) + '</text>'; });
+    weeks.forEach((w, i) => { if (i % (weeks.length > 8 ? 3 : weeks.length > 4 ? 2 : 1) === 0 || i === weeks.length - 1) s += '<text class="ch-axis" x="' + X(i) + '" y="' + (Hh - 9) + '" text-anchor="middle">' + (i === weeks.length - 1 ? 'This week so far' : Number(w.slice(8)) + ' ' + ['Mar', 'Apr', 'May', 'Jun'][Number(w.slice(5, 7)) - 3]) + '</text>'; });
     const ends = series.map((se) => ({ se, y: Y(se.v.at(-1)) })).sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
     series.forEach((se) => {
@@ -59,11 +59,10 @@
     return s + '</svg>';
   }
 
-  function tracker(D, comp, who, sel, all) {
-    const low = D.simRules.thresholds.completeness_low_pct;
-    const rows = comp.reporters.filter((r) => (who === 'states' ? r.kind === 'state' : r.kind === 'institution')).sort((a, b) => a.pct - b.pct || a.timeliness - b.timeliness);
-    let shown = all || who !== 'states' ? rows : rows.slice(0, 12);
-    if (sel && !shown.some((r) => r.state === sel)) shown = shown.concat(rows.filter((r) => r.state === sel));
+  function tracker(D, comp, who, codes, all) {
+    const low = D.simRules.thresholds.completeness_low_pct, sel = codes && codes.length === 1 ? codes[0] : '';
+    const rows = comp.reporters.filter((r) => (who === 'states' ? r.kind === 'state' && (!codes || codes.indexOf(r.state) >= 0) : r.kind === 'institution')).sort((a, b) => a.pct - b.pct || a.timeliness - b.timeliness);
+    const shown = all || who !== 'states' ? rows : rows.slice(0, 12);
     return '<div class="table-wrap"><table class="table dh-table"><thead><tr><th scope="col">Reporter</th><th scope="col">Owes</th><th scope="col">Next due</th><th scope="col">This week\'s returns</th><th scope="col" class="r">On time</th><th scope="col" class="r">Flags</th><th scope="col">Status</th></tr></thead><tbody>' +
       shown.map((r) => '<tr' + (r.state && r.state === sel ? ' class="sel" id="dh-sel"' : '') + '><th scope="row">' + (r.state ? '<a href="#state/' + r.state.slice(3) + '">' + A.esc(shortName(r)) + '</a><span class="small muted"> state office</span>' : A.esc(r.name)) + '</th>' +
         '<td class="small">' + A.esc(r.owes.map((o) => itemName(D, o)).join(', ')) + '</td>' +
@@ -112,26 +111,33 @@
   function render(el, ctx) {
     if (map) { map.destroy(); map = null; }
     if (unsub) { unsub(); unsub = null; }
-    const D = A.D, q = ctx.route.query;
-    const who = q.get('who') === 'states' ? 'states' : 'institutions';
-    const sel = D.byCode['NG-' + (q.get('in') || '').toUpperCase()] ? 'NG-' + q.get('in').toUpperCase() : '';
+    const D = A.D, q = ctx.route.query, F = A.filters;
+    const ar = F.area(), codes = ar.kind === 'all' ? null : ar.codes;
+    // Choosing an area narrows the tracker to its state offices; institutions report nationally.
+    const who = codes || q.get('who') === 'states' ? 'states' : 'institutions';
+    const weeks = ['4', '8'].indexOf(q.get('weeks')) >= 0 ? q.get('weeks') : '';
     const kind = Q.KINDS[q.get('kind')] ? q.get('kind') : '';
     const group = D.indicators.groups.some((g) => g.id === q.get('group')) ? q.get('group') : '';
     const checks = Q.checks(D);
     let comp = A.feed.sim.completeness(), showAll = false;
     const low = D.simRules.thresholds.completeness_low_pct;
+    const cfg = { items: [F.areaItem(),
+      { key: 'who', label: 'Reporters', icon: 'filter', options: [['', 'Institutions'], ['states', 'State offices']], value: who === 'states' && !codes ? 'states' : '' },
+      { key: 'weeks', label: 'Weeks shown', icon: 'calendar', options: [['', 'Last 13 weeks'], ['8', 'Last 8 weeks'], ['4', 'Last 4 weeks']], value: weeks }],
+      note: codes ? 'Showing state offices ' + F.areaPhrase(ar) + '. Institutions report nationally.' : 'Reporters are role names, not real agencies. Earlier weeks are sample data.' };
+    if (codes) cfg.items.splice(1, 1);
 
     el.innerHTML =
-      '<header class="page-head"><h1>Reporting and data health</h1><p class="so-what" id="dh-sum"></p>' +
-        '<p class="proto-note">Reporters are role names, not real agencies. Submissions are the simulated feed and earlier weeks are sample data. The checks on sourced data are real.</p></header>' +
+      '<header class="page-top"><div class="page-head"><h1>Reporting and data health</h1><p class="so-what" id="dh-sum"></p></div>' +
+        '<div class="page-actions">' + (who !== 'states' ? '<a class="btn btn-primary" href="#data?who=states">See state offices</a>' : '') + '<a class="btn" href="#method">How the checks work</a></div></header>' +
+      F.bar(cfg) +
       '<div id="dh-kpis"></div>' +
-      '<div class="pr-top">' +
-        '<section class="glass panel" aria-labelledby="dt-h"><div class="panel-head"><div><h2 id="dt-h">Completeness and timeliness</h2><p>Share of returns received, and share of those on time, by week</p></div>' + A.label('mixed', 'Earlier weeks are sample data; this week is the simulated feed') + '</div><div id="dh-hist"></div><p class="small muted">The red dotted line is the follow-up threshold of ' + D.simRules.thresholds.completeness_low_pct + '%. This week is still in progress, so its figures rise as returns arrive.</p></section>' +
-        '<section class="glass map-panel" aria-labelledby="dm-h"><div class="panel-head" style="margin:0"><div><h2 id="dm-h">State offices this week</h2><p>Select a state to find its office in the tracker</p></div></div><div id="dh-map"></div></section>' +
-      '</div>' +
-      '<section class="glass panel" aria-labelledby="tk-h"><div class="panel-head"><div><h2 id="tk-h">Submission tracker</h2><p>What each reporter owes, when it is due, and what has arrived. Weakest first.</p></div>' + A.label('simulated') + '</div>' +
-        '<div class="segmented" role="group" aria-label="Reporters" style="margin-bottom:12px"><button type="button" data-who="institutions" aria-pressed="' + (who === 'institutions') + '">Institutions (' + D.institutions.institutions.length + ')</button><button type="button" data-who="states" aria-pressed="' + (who === 'states') + '">State offices (' + D.institutions.stateOffices.length + ')</button></div>' +
+      '<section class="glass panel" aria-labelledby="tk-h"><div class="panel-head"><div><h2 id="tk-h">Submission tracker' + (codes ? ' ' + A.esc(F.areaPhrase(ar)) : '') + '</h2><p>What each reporter owes, when it is due, and what has arrived. Weakest first.</p></div>' + A.label('simulated') + '</div>' +
         '<div id="dh-track"></div></section>' +
+      '<div class="pr-top">' +
+        '<section class="glass panel" aria-labelledby="dt-h"><div class="panel-head"><div><h2 id="dt-h">Completeness and timeliness</h2><p>National share of returns received, and share of those on time, by week</p></div>' + A.label('mixed', 'Earlier weeks are sample data; this week is the simulated feed') + '</div><div id="dh-hist"></div></section>' +
+        '<section class="glass map-panel" aria-labelledby="dm-h"><div class="panel-head" style="margin:0"><div><h2 id="dm-h">State offices this week</h2><p>Select a state to see its office in the tracker</p></div></div><div id="dh-map"></div></section>' +
+      '</div>' +
       '<div class="dh-two">' +
         '<section class="glass panel" aria-labelledby="qf-h"><div class="panel-head"><div><h2 id="qf-h">Flags on today\'s submissions</h2><p>Outliers, missing values and inconsistent units, newest first</p></div>' + A.label('simulated') + '</div><div id="dh-feedflags" aria-live="polite"></div></section>' +
         '<section class="glass panel" aria-labelledby="qc-h"><div class="panel-head"><div><h2 id="qc-h">Checks on the sourced data</h2><p>' + checks.length + ' issues found in the real data Granary holds, and how each is handled</p></div>' + A.label('sourced') + '</div>' +
@@ -143,28 +149,29 @@
         '<div class="al-filters" style="margin-bottom:10px"><label class="sr-only" for="dh-group">Group</label><select class="select" id="dh-group"><option value="">All groups</option>' + D.indicators.groups.map((g) => '<option value="' + g.id + '"' + (g.id === group ? ' selected' : '') + '>' + A.esc(g.label) + '</option>').join('') + '</select>' +
           '<label class="sr-only" for="dh-q">Search indicators</label><input class="input" id="dh-q" type="search" placeholder="Search indicators" value="' + A.esc(q.get('q') || '') + '"></div>' +
         '<div id="dh-cat">' + catalogue(D, group, q.get('q')) + '</div></section>' +
-      '<p class="proto-note">Prototype with a fictional brand and sample data.</p>';
+      '<p class="proto-note">Prototype with a fictional brand and sample data. Reporters are role names, not real agencies. Submissions are the simulated feed and earlier weeks are sample data. The checks on sourced data are real.</p>';
 
     function paint() {
       comp = A.feed.sim.completeness();
+      const mine0 = codes ? comp.reporters.filter((r) => r.kind === 'state' && codes.indexOf(r.state) >= 0) : null;
       const all = comp.reporters, rec = C.sum(all.map((r) => r.received)), due = C.sum(all.map((r) => r.due));
-      const lows = all.filter((r) => r.pct < low).sort((a, b) => a.pct - b.pct);
-      el.querySelector('#dh-sum').textContent = Math.round((rec / due) * 100) + '% of this week\'s returns are in. ' +
-        (lows.length ? lows.length + (lows.length === 1 ? ' reporter is' : ' reporters are') + ' below ' + low + '% and need a follow-up, led by ' + lows.slice(0, 3).map(shortName).join(', ') + '. ' : 'Every reporter is above ' + low + '%. ') +
+      const lows = (mine0 || all).filter((r) => r.pct < low).sort((a, b) => a.pct - b.pct);
+      const mine = mine0;
+      const areaLine = mine ? Math.round((C.sum(mine.map((r) => r.received)) / C.sum(mine.map((r) => r.due))) * 100) + '% of returns from state offices ' + F.areaPhrase(ar) + ' are in, against ' : '';
+      el.querySelector('#dh-sum').textContent = (areaLine ? areaLine + Math.round((rec / due) * 100) + '% nationally. ' : Math.round((rec / due) * 100) + '% of this week\'s returns are in. ') +
+        (lows.length ? lows.length + (lows.length === 1 ? (codes ? ' office is' : ' reporter is') : (codes ? ' offices are' : ' reporters are')) + ' below ' + low + '% and need a follow-up, led by ' + lows.slice(0, 3).map(shortName).join(', ') + '. ' : (codes ? 'Every office here is above ' : 'Every reporter is above ') + low + '%. ') +
         'Checks on the sourced data found ' + checks.length + ' issues, each shown below with how it is handled.';
-      el.querySelector('#dh-kpis').innerHTML = kpis(D, comp);
-      el.querySelector('#dh-hist').innerHTML = history(D, comp);
-      el.querySelector('#dh-track').innerHTML = tracker(D, comp, who, sel, showAll);
+      el.querySelector('#dh-kpis').innerHTML = kpis(D, mine0 ? { reporters: mine0, low: mine0.filter((r) => r.pct < low) } : comp);
+      el.querySelector('#dh-hist').innerHTML = history(D, comp, +weeks || 0);
+      el.querySelector('#dh-track').innerHTML = tracker(D, comp, who, codes, showAll);
       el.querySelector('#dh-feedflags').innerHTML = feedFlags(D);
     }
     paint();
 
-    map = root.GranaryMap.create(el.querySelector('#dh-map'), { layer: 'completeness', onOpen: (c) => A.go('#data?who=states&in=' + c.slice(3) + '&keep=1') });
-    if (sel) { const row = el.querySelector('#dh-sel'); if (row) setTimeout(() => row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 50); }
-
-    const go = (changes, focusSel) => { A.setQuery(changes); render(el, Object.assign({}, ctx, { route: A.parse() })); if (focusSel) { const x = el.querySelector(focusSel); if (x) x.focus(); } };
-    el.querySelectorAll('[data-who]').forEach((b) => b.addEventListener('click', () => go({ who: b.dataset.who === 'states' ? 'states' : null, in: null }, '[data-who="' + b.dataset.who + '"]')));
-    el.querySelector('#dh-track').addEventListener('click', (e) => { if (e.target.id === 'dh-all') { showAll = true; el.querySelector('#dh-track').innerHTML = tracker(D, comp, who, sel, true); } });
+    map = root.GranaryMap.create(el.querySelector('#dh-map'), { layer: 'completeness', fit: codes, dim: codes ? (c) => codes.indexOf(c) >= 0 : null,
+      onOpen: (c) => { const v = ar.code === c ? null : c.slice(3); A.setQuery({ area: v }); A.pref('area', v); A.refresh(); } });
+    F.bind(el, cfg);
+    el.querySelector('#dh-track').addEventListener('click', (e) => { if (e.target.id === 'dh-all') { showAll = true; el.querySelector('#dh-track').innerHTML = tracker(D, comp, who, codes, true); } });
     el.querySelector('#dh-kind').addEventListener('change', (e) => { A.setQuery({ kind: e.target.value || null }); el.querySelector('#dh-checks').innerHTML = sourcedFlags(D, checks, e.target.value); });
     const cat = () => el.querySelector('#dh-cat').innerHTML = catalogue(D, el.querySelector('#dh-group').value, el.querySelector('#dh-q').value);
     el.querySelector('#dh-group').addEventListener('change', (e) => { A.setQuery({ group: e.target.value || null }); cat(); });

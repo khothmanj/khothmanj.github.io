@@ -131,8 +131,9 @@
     const active = PRESETS.find(([, , qs]) => { const p = new URLSearchParams(qs); return JSON.stringify(levers(D, p)) === JSON.stringify(lv); });
 
     el.innerHTML =
-      '<header class="page-head"><h1>Scenarios</h1><p class="so-what">' + A.esc(summary(D, lv, r)) + '</p>' +
-        '<p class="proto-note">Planning approximations, not forecasts. Results describe the next lean season (June 2027), assuming the same demand. Every coefficient is on the <a href="#method">Method page</a>.</p></header>' +
+      '<header class="page-top"><div class="page-head"><h1>Scenarios</h1><p class="so-what">' + A.esc(summary(D, lv, r)) + '</p>' +
+        '<p class="proto-note">Planning approximations, not forecasts. Results describe the next lean season (June 2027), assuming the same demand. Every coefficient is on the <a href="#method">Method page</a>.</p></div>' +
+        '<div class="page-actions"><a class="btn" href="#interventions">See current interventions</a></div></header>' +
       '<div class="sc-presets" role="group" aria-label="Ready-made scenarios"><span class="small muted">Try</span>' + PRESETS.map(([id, t, qs]) => '<a class="btn' + (active && active[0] === id ? '" aria-current="true' : '') + '" href="#scenarios?' + qs + '&keep=1">' + A.esc(t) + '</a>').join('') + '</div>' +
       '<div class="sc-layout">' + leverHtml(D, lv) +
         '<div class="sc-main">' + kpis(r) +

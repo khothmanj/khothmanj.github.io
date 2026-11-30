@@ -13,6 +13,7 @@
     ['Label every number', 'Sourced, derived, sample or simulated sits next to the figure, not in a footnote.'],
     ['Status is words, a symbol and colour', 'Never colour alone, never a tinted pill with a dot, never an accent stripe.'],
     ['Glass for tools, paper for documents', 'Panels are frosted glass with soft shadows and no border lines. Briefings render as paper because they get printed.'],
+    ['Priority first', 'Every page opens with the answer in one sentence, one primary action at the top right, then a single filter bar (area, period and the page\'s own filters), key figures, and detail last. Filters live in the URL so a filtered view can be shared.'],
     ['Light type, generous space', 'Editorial headlines, small and even body text, and room around every panel, so the page reads calmly even when the news is bad.'],
     ['One moment of motion', 'Only the live feed moves on its own. Everything respects reduced motion.'],
     ['The map is the hero', 'Colour ramps are sequential for amounts and diverging for change, with a hatch for no data.'],

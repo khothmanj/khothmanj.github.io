@@ -161,11 +161,13 @@
     history.replaceState(null, '', '#' + [r.name].concat(r.args).join('/') + (qs ? '?' + qs : ''));
   }
   const trail = [];
-  function render() {
+  // refresh: re-render the current view in place after a filter change (no scroll jump, no new back step).
+  function render(refresh) {
     leave.forEach((fn) => fn()); leave = [];
     const route = parse();
     const h = location.hash || '#overview';
-    if (trail.length > 1 && trail[trail.length - 2] === h) trail.pop(); else if (trail[trail.length - 1] !== h) trail.push(h);
+    if (refresh === true) trail[trail.length - 1] = h;
+    else if (trail.length > 1 && trail[trail.length - 2] === h) trail.pop(); else if (trail[trail.length - 1] !== h) trail.push(h);
     document.getElementById('back-btn').hidden = trail.length < 2;
     const rq = route.query.get('role');
     if (rq && ROLES.some((x) => x.id === rq)) pref('role', rq);
@@ -186,7 +188,7 @@
       catch (e) { console.error(e); el.innerHTML = '<section class="glass empty"><h1>Something went wrong on this page</h1><p class="muted">Please go back and try again.</p></section>'; }
     }
     closeNav();
-    if (!route.query.get('keep')) window.scrollTo(0, 0);
+    if (refresh !== true && !route.query.get('keep')) window.scrollTo(0, 0);
   }
   const register = (name, def) => { views[name] = def; };
   const onLeave = (fn) => leave.push(fn);
@@ -241,12 +243,12 @@
     $('scenario-week').textContent = C.SCENARIO.label;
     startFeed();
     compute();
-    window.addEventListener('hashchange', render);
+    window.addEventListener('hashchange', () => render());
     render();
   }
 
   const app = {
-    start, register, onLeave, onFeed, restartFeed, parse, setQuery, pref, go: (h) => { location.hash = h; },
+    start, register, onLeave, onFeed, restartFeed, parse, setQuery, pref, go: (h) => { location.hash = h; }, refresh: () => render(true),
     D, get derived() { return derived; }, compute, feed, ROLES, role, roleState, loadLgas, NAV,
     esc, fmt, pct, signed, naira, watTime, status, label, updated, band, rating, spark, SYMBOL,
   };

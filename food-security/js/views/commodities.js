@@ -28,8 +28,21 @@
   /* ---------- index ---------- */
   function list(el) {
     const D = A.D, d = A.compute();
-    el.innerHTML = '<header class="page-head"><h1>Commodities</h1><p class="so-what">Ten staples: how much Nigeria grows, how long stocks last into the lean season, what prices are doing and whether each is safe to export.</p><p class="proto-note">Production from the NAERLS 2024 survey; demand and trade from the FAO food balance 2024; prices from WFP where monitored and sample elsewhere.</p></header>' +
-      '<div class="crop-grid">' + C.CROPS.map((c) => {
+    const q = A.parse().query, F = A.filters;
+    const rating = ['Hold', 'Watch', 'Open'].indexOf(q.get('rating')) >= 0 ? q.get('rating') : '';
+    const sort = ['cover', 'ssr', 'price'].indexOf(q.get('sort')) >= 0 ? q.get('sort') : '';
+    const cfg = { items: [
+      { key: 'rating', label: 'Export rating', icon: 'level', options: [['', 'All export ratings'], ['Hold', 'Hold'], ['Watch', 'Watch'], ['Open', 'Open']], value: rating },
+      { key: 'sort', label: 'Sort by', icon: 'filter', options: [['', 'Sort: national list order'], ['cover', 'Sort: fewest months of cover'], ['ssr', 'Sort: lowest self-sufficiency'], ['price', 'Sort: fastest price rise']], value: sort }],
+      note: 'National figures. Open a staple for its states.' };
+    const val = (c) => { const n = d.balance[c.id].national, r = d.ratings.find((x) => x.commodity === c.id); return sort === 'cover' ? n.monthsOfCover : sort === 'ssr' ? n.selfSufficiency : sort === 'price' ? -(r.priceYoY === null ? -1e9 : r.priceYoY) : 0; };
+    const crops = C.CROPS.filter((c) => !rating || d.ratings.find((x) => x.commodity === c.id).rating === rating).slice().sort((a, b) => val(a) - val(b));
+    const holds = d.ratings.filter((r) => r.rating === 'Hold').length;
+    el.innerHTML = '<header class="page-top"><div class="page-head"><h1>Commodities</h1><p class="so-what">Ten staples: how much Nigeria grows, how long stocks last into the lean season, what prices are doing and whether each is safe to export.</p></div>' +
+        '<div class="page-actions"><a class="btn btn-primary" href="#trade">' + (holds ? 'See why ' + holds + (holds === 1 ? ' staple is' : ' staples are') + ' on Hold' : 'Check the export rules') + '</a><a class="btn" href="#prices">Compare prices</a></div></header>' +
+      F.bar(cfg) +
+      (crops.length ? '' : '<p class="glass panel muted">No staple is rated ' + A.esc(rating) + ' this week.</p>') +
+      '<div class="crop-grid">' + crops.map((c) => {
         const n = d.balance[c.id].national, r = d.ratings.find((x) => x.commodity === c.id), ps = priceSeries(D, c.id);
         const yoy = r.priceYoY;
         const top = n.stateData ? Object.entries(d.balance[c.id].states).sort((a, b) => b[1].production - a[1].production).slice(0, 3).map(([code]) => D.byCode[code].name).join(', ') : 'Mostly imported';
@@ -37,7 +50,9 @@
           '<dl class="kv"><dt>Months of cover</dt><dd>' + A.fmt(n.monthsOfCover, { dp: 1 }) + '</dd><dt>Self-sufficiency</dt><dd>' + A.pct(n.selfSufficiency, n.selfSufficiency < 10 ? 1 : 0) + '</dd><dt>Price, year on year</dt><dd>' + (yoy === null ? '–' : A.signed(yoy, '%')) + '</dd></dl>' +
           (ps ? '<div class="spark">' + A.spark(ps.map((x) => x.y), 120, 26) + '<span class="small muted">Average price, Jan 2025 to Jun 2026</span></div>' : '<p class="small muted">No market price series.</p>') +
           '<p class="small muted">Top producers: ' + A.esc(top) + '</p></a>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<p class="proto-note">Prototype with a fictional brand and sample data. Production from the NAERLS 2024 survey; demand and trade from the FAO food balance 2024; prices from WFP where monitored and sample elsewhere.</p>';
+    F.bind(el, cfg);
   }
 
   /* ---------- seasonal calendar ---------- */
@@ -126,7 +141,7 @@
           '<dl class="kv"><dt>Imports</dt><dd>' + A.fmt(n.imports) + ' t</dd><dt>Exports</dt><dd>' + A.fmt(n.exports) + ' t</dd><dt>Imports as share of use</dt><dd>' + A.pct((n.imports / n.demand) * 100, 1) + '</dd></dl>' +
           '<p style="margin-top:10px">' + A.rating(r.rating) + ' <span class="small muted">' + A.esc(r.why.join('; ') || 'No rule tripped') + '</span></p><a class="small" href="#trade?commodity=' + id + '">Open the export watch</a></section>' +
         '<section class="glass panel" aria-labelledby="so-h"><div class="panel-head"><div><h2 id="so-h">Season outlook</h2><p>States making 80% of output</p></div>' + A.label('sample') + '</div>' +
-          (out ? '<p class="figure-row"><span class="big-figure" style="font-size:1.8rem">' + out.share + '%</span><span class="small muted">have a poor outlook (onset 10+ days late or a season 15+ days short)</span></p>' +
+          (out ? '<p class="figure-row"><span class="mid-figure">' + out.share + '%</span><span class="small muted">have a poor outlook (onset 10+ days late or a season 15+ days short)</span></p>' +
             (out.poor.length ? '<ul class="plain" style="margin-top:8px">' + out.poor.map((code) => '<li><a href="#planting?state=' + code.slice(3) + '">' + A.esc(D.byCode[code].name) + '</a></li>').join('') + '</ul>' : '<p class="small muted" style="margin-top:8px">None of the main producing states has a poor outlook.</p>')
             : '<p class="muted small">Not a rain-fed crop in the survey.</p>') + '</section>' +
       '</div>';

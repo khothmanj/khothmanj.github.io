@@ -125,9 +125,10 @@
     const canEdit = ctx.role.id === 'analyst';
 
     el.innerHTML =
-      '<header class="page-head"><div class="tr-title"><h1>Trade and export watch</h1>' + A.status('Decision support, not policy', 'info', 'info') + '</div>' +
+      '<header class="page-top"><div class="page-head"><div class="tr-title"><h1>Trade and export watch</h1>' + A.status('Decision support, not policy', 'info', 'info') + '</div>' +
         '<p class="so-what">' + count('Hold') + (count('Hold') === 1 ? ' staple' : ' staples') + ' rated Hold, ' + count('Watch') + ' Watch and ' + count('Open') + ' Open for export this week.' + (holds.length ? ' Hold ' + A.esc(holds.length > 1 ? holds.slice(0, -1).join(', ') + ' and ' + holds[holds.length - 1] : holds[0]) + ' until supply recovers.' : '') + '</p>' +
-        '<p class="proto-note">Ratings follow five published rules so they can be challenged. They inform decisions by ministers and agencies; they are not trade policy.</p></header>' +
+        '<p class="proto-note">Ratings follow five published rules so they can be challenged. They inform decisions by ministers and agencies; they are not trade policy.</p></div>' +
+        '<div class="page-actions"><button class="btn btn-primary" type="button" id="tr-jump">Test an export</button><a class="btn" href="#briefings">Read this week\'s briefing</a></div></header>' +
       '<section class="glass panel" aria-labelledby="rt-h"><div class="panel-head"><div><h2 id="rt-h">Export readiness by staple</h2><p>Select a staple to see why it is rated as it is</p></div>' + A.label('mixed', 'Derived from sourced and sample inputs') + '</div>' + table(ratings, sel) + '</section>' +
       '<div class="tr-grid">' + why(x) + thresholds(t, canEdit, sel) + '</div>' +
       scenarioHtml(scId, tonnes, crops) +
@@ -172,6 +173,7 @@
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { tonnes = Math.max(0, Math.round(+input.value || 0)); update(false); }, 250); });
     el.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => { tonnes = +b.dataset.t; input.value = tonnes; update(false); }));
     update(true);
+    el.querySelector('#tr-jump').addEventListener('click', () => { const sc = el.querySelector('.tr-scen'); sc.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); const i = el.querySelector('#sc-t'); if (i) i.focus({ preventScroll: true }); });
     A.onLeave(() => { maps.forEach((m) => m.destroy()); maps = []; });
   }
 

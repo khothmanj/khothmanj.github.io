@@ -10,12 +10,16 @@
   const PHASE_NAMES = ['Minimal', 'Stressed', 'Crisis', 'Emergency', 'Catastrophe'];
   const COMPONENT_NAMES = { need: 'people in crisis', availability: 'low local supply', access: 'food prices', utilisation: 'child malnutrition', stability: 'insecurity, floods and weather' };
 
-  function chTotals(D) {
-    const P = D.ch.periods;
-    const now = P.projected_jun_aug_2026, before = P.earlier_projection_jun_aug_2026;
-    const phases = [1, 2, 3, 4, 5].map((p) => C.sum(Object.values(now.states).map((s) => s['phase' + p])));
-    const p5states = Object.entries(now.states).filter(([, s]) => s.phase5 > 0).map(([c, s]) => ({ code: c, people: s.phase5 }));
-    return { now: now.total35, before: before.total35, change: now.total35 - before.total35, phases, p5states, covered: Object.keys(now.states).length, current: P.current_sep_dec_2025.total35 };
+  function chTotals(D, o) {
+    o = o || {};
+    const P = D.ch.periods, key = o.period || 'projected_jun_aug_2026';
+    const now = P[key], before = key === 'projected_jun_aug_2026' ? P.earlier_projection_jun_aug_2026 : null;
+    const keep = (st) => Object.entries(st).filter(([c]) => !o.codes || o.codes.indexOf(c) >= 0);
+    const tot = (st) => C.sum(keep(st).map(([, s]) => s.phase35));
+    const phases = [1, 2, 3, 4, 5].map((p) => C.sum(keep(now.states).map(([, s]) => s['phase' + p])));
+    const p5states = keep(now.states).filter(([, s]) => s.phase5 > 0).map(([c, s]) => ({ code: c, people: s.phase5 }));
+    const n = tot(now.states), b = before ? tot(before.states) : null;
+    return { now: n, before: b, change: before ? n - b : null, phases, p5states, covered: keep(now.states).length, of: o.codes ? o.codes.length : 37, current: tot(P.current_sep_dec_2025.states), label: now.label };
   }
 
   function soWhat(D, d, t) {
@@ -26,9 +30,12 @@
       (holds.length ? ' ' + holds.join(' and ').replace(/^./, (c) => c.toUpperCase()) + ' stocks are low enough to hold exports.' : '');
   }
 
-  function attention(D, d) {
-    return Object.entries(d.risk.states).sort((a, b) => b[1].score - a[1].score).slice(0, 5).map(([code, r]) => {
-      const ch = D.ch.periods.projected_jun_aug_2026.states[code];
+  const LEVELS = { '': () => true, severe: (r) => r.band.id === 'severe', high: (r) => r.band.id === 'severe' || r.band.id === 'high' };
+  function attention(D, d, o) {
+    o = o || {};
+    const lv = LEVELS[o.level || ''] || LEVELS[''];
+    return Object.entries(d.risk.states).filter(([c, r]) => (!o.codes || o.codes.indexOf(c) >= 0) && lv(r)).sort((a, b) => b[1].score - a[1].score).slice(0, o.n || 5).map(([code, r]) => {
+      const ch = D.ch.periods[o.period || 'projected_jun_aug_2026'].states[code];
       const top = Object.entries(r.components).filter(([, c]) => c.score !== null).sort((a, b) => b[1].score - a[1].score)[0][0];
       const bits = [];
       if (r.floor) bits.push(r.floor.reason.toLowerCase().replace(/^./, (c) => c.toUpperCase()));
@@ -93,58 +100,85 @@
     const overlay = q.get('overlay') || '';
     const compare = (q.get('compare') || '').split(',').filter(Boolean).map((c) => 'NG-' + c.toUpperCase()).filter((c) => D.byCode[c]);
     const showTable = q.get('table') === '1';
-    const t = chTotals(D);
+    const F = A.filters, ar = F.area(), per = F.chPeriod();
+    const level = LEVELS[q.get('level') || ''] ? q.get('level') || '' : '';
+    const codes = ar.kind === 'all' ? null : ar.codes;
+    const inA = (c) => !codes || codes.indexOf(c) >= 0;
+    const t = chTotals(D, { period: per.key, codes });
     const L = root.GranaryMap.layers();
     const roleName = ctx.role.id === 'state' ? D.byCode[ctx.roleState].name + ' State government' : ctx.role.label;
+    const riskIn = Object.entries(d.risk.states).filter(([c]) => inA(c));
+    const nSevere = riskIn.filter(([, r]) => r.band.id === 'severe').length, nHigh = riskIn.filter(([, r]) => r.band.id === 'high').length;
+    const holds = d.ratings.filter((r) => r.rating === 'Hold');
+    const comp = A.feed.sim.completeness();
+    const offices = comp.reporters.filter((x) => (codes ? x.kind === 'state' && inA(x.state) : true));
+    const recPct = offices.length ? Math.round((C.sum(offices.map((x) => x.received)) / C.sum(offices.map((x) => x.due))) * 100) : null;
+    const lowIn = offices.filter((x) => x.pct < D.simRules.thresholds.completeness_low_pct);
+    const att = attention(D, d, { codes, level, period: per.key });
+    const projected = per.key === 'projected_jun_aug_2026';
+    const lede = codes
+      ? A.fmt(t.now) + ' people ' + (projected ? 'are projected to be' : 'were') + ' in crisis or worse ' + F.areaPhrase(ar) + ', ' + per.short + '. ' +
+        (nSevere ? nSevere + (nSevere === 1 ? ' state is' : ' states are') + ' at severe risk' : 'No state here is at severe risk') + (nHigh ? ' and ' + nHigh + ' at high risk.' : '.') +
+        (t.p5states.length ? ' ' + t.p5states.map((x) => D.byCode[x.code].name).join(' and ') + (t.p5states.length === 1 ? ' has' : ' have') + ' people in famine conditions.' : '')
+      : projected ? soWhat(D, d, t) : A.fmt(t.now) + ' people were in crisis or worse in September to December 2025, the current situation in the October 2025 analysis. Switch to the June to August projection to see the lean season.';
+    const kpi = (lab, val, sub, tag) => '<div class="kpi"><span class="kpi-l">' + lab + (tag || '') + '</span><b class="kpi-v">' + val + '</b><span class="kpi-s">' + sub + '</span></div>';
 
     el.innerHTML =
-      '<header class="page-head"><h1>National overview</h1><p class="so-what">' + A.esc(soWhat(D, d, t)) + '</p>' +
-        '<p class="proto-note">Prototype with a fictional brand and sample data. ' + A.esc(C.SCENARIO.label) + '. Figures marked sourced come from public data; others are labelled.</p></header>' +
-      '<nav class="try glass" aria-label="Try these"><p>Try these</p><a href="#planting?state=KN">See the planting calendar for Kano</a><a href="#trade?commodity=maize">Check if maize is safe to export</a><a href="#briefings">Read this week\'s briefing</a><a href="#scenarios">What if the rains start four weeks late?</a></nav>' +
+      '<header class="page-top"><div class="page-head"><h1>National overview</h1><p class="so-what">' + A.esc(lede) + '</p>' +
+          '<p class="quick"><span class="muted">Start with</span> <a href="#trade?commodity=maize">Can we export maize?</a> <a href="#planting?state=KN">What should Kano plant?</a> <a href="#scenarios">What if the rains are late?</a></p></div>' +
+        '<div class="page-actions"><a class="btn btn-primary" href="#briefings">Read this week\'s briefing</a><button class="btn" type="button" id="present">Presentation mode</button></div></header>' +
+      F.bar({ items: [F.areaItem(), F.chItem(), { key: 'level', label: 'Risk level', icon: 'level', options: [['', 'All risk levels'], ['high', 'High and severe'], ['severe', 'Severe only']], value: level }],
+        note: (projected ? '' : 'Risk scores always use the June to August 2026 projection. ') + 'Export ratings and stocks are national.' }) +
+      '<section class="glass kpis" aria-label="Key figures">' +
+        kpi('People in crisis or worse', A.fmt(t.now), t.change !== null ? A.status(A.signed(t.change / 1e6, ' million', 2) + ' on the October projection', t.change > 0 ? 'bad' : 'good', t.change > 0 ? 'up' : 'down') : A.esc(t.covered + ' of ' + t.of + ' states analysed'), ' ' + A.label('sourced')) +
+        kpi('States at severe risk', nSevere + '<small> of ' + riskIn.length + '</small>', A.esc(nHigh + ' more at high risk'), ' ' + A.label('derived')) +
+        kpi('Staples to hold from export', holds.length + '<small> of ' + d.ratings.length + '</small>', holds.length ? A.esc(holds.map((h) => C.cropById[h.commodity].name).join(', ') + ', national') : 'None this week', ' ' + A.label('mixed')) +
+        kpi(codes ? 'State data received' : 'Data received this week', (recPct === null ? '–' : recPct + '%'), lowIn.length ? A.status(lowIn.length + ' below ' + D.simRules.thresholds.completeness_low_pct + '%', 'warn', 'alert') : A.status('Everyone above ' + D.simRules.thresholds.completeness_low_pct + '%', 'good', 'check'), ' ' + A.label('simulated')) +
+      '</section>' +
       '<div class="overview">' +
         '<section class="glass map-panel" aria-labelledby="map-h">' +
-          '<h2 id="map-h" class="sr-only">Map</h2>' +
+          '<div class="panel-head" style="margin:0"><div><h2 id="map-h">' + (codes ? A.esc(ar.label) : 'Nigeria') + ' by state</h2><p>Hover a state for its figures, select it to open its profile</p></div></div>' +
           '<div class="map-tools">' +
             '<label class="sr-only" for="layer">Map layer</label><select class="select layer-select" id="layer">' + root.GranaryMap.LAYER_ORDER.map((id) => '<option value="' + id + '"' + (id === layer ? ' selected' : '') + '>' + A.esc(L[id].name.replace(/^Maize /, 'Crop ')) + '</option>').join('') + '</select>' +
             '<label class="sr-only" for="crop">Crop</label><select class="select" id="crop"' + (layer === 'supply' ? '' : ' hidden') + '>' + C.CROPS.filter((c) => !c.irrigated).map((c) => '<option value="' + c.id + '"' + (c.id === crop ? ' selected' : '') + '>' + c.name + '</option>').join('') + '</select>' +
             '<div class="segmented" role="group" aria-label="Overlay">' + [['', 'No overlay'], ['zones', 'Zones'], ['aez', 'Agro-ecological']].map(([v, n]) => '<button type="button" data-overlay="' + v + '" aria-pressed="' + (v === overlay) + '">' + n + '</button>').join('') + '</div>' +
             '<span class="spacer"></span>' +
-            '<button class="btn" type="button" id="compare-mode" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="5" height="10" rx="1.5"/><rect x="9" y="3" width="5" height="10" rx="1.5"/></svg>Compare</button>' +
-            '<button class="btn" type="button" id="table-toggle" aria-pressed="' + showTable + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM2.5 6.5h11M2.5 9.5h11M6.5 3.5v9"/></svg>Show as table</button>' +
-            '<button class="btn" type="button" id="present"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 14h4M8 11v3"/></svg>Presentation mode</button>' +
+            '<button class="btn btn-quiet" type="button" id="compare-mode" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="5" height="10" rx="1.5"/><rect x="9" y="3" width="5" height="10" rx="1.5"/></svg>Compare</button>' +
+            '<button class="btn btn-quiet" type="button" id="table-toggle" aria-pressed="' + showTable + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v9h-11zM2.5 6.5h11M2.5 9.5h11M6.5 3.5v9"/></svg>Table</button>' +
           '</div>' +
           '<div id="map"></div>' +
           '<div id="map-table" class="map-table-wrap"' + (showTable ? '' : ' hidden') + '></div>' +
           '<div id="compare-tray" class="compare-tray"></div>' +
         '</section>' +
         '<div class="ov-side">' +
-          '<section class="glass panel" aria-labelledby="crisis-h"><div class="panel-head"><div><h2 id="crisis-h">People in crisis or worse</h2><p>Cadre Harmonisé phases 3 to 5, June to August 2026</p></div>' + A.label('sourced') + '</div>' +
-            '<div class="figure-row"><span class="big-figure">' + A.fmt(t.now) + '</span>' + A.status(A.signed(t.change / 1e6, ' million') + ' on the October projection', t.change > 0 ? 'bad' : 'good', t.change > 0 ? 'up' : 'down') + '</div>' +
+          '<section class="glass panel" aria-labelledby="att-h"><div class="panel-head"><div><h2 id="att-h">States needing attention</h2><p>Highest risk ' + A.esc(F.areaPhrase(ar)) + (level ? ', ' + (level === 'severe' ? 'severe only' : 'high and severe') : '') + '</p></div>' + A.label('derived') + '</div>' +
+            (att.length ? '<ol class="attention">' + att.map((a) => '<li><a href="#state/' + a.code.slice(3) + '"><span class="att-name">' + A.esc(D.byCode[a.code].name) + '<span class="att-score num">' + a.r.score + '</span></span>' + A.band(a.r.band) + '<span class="why">' + A.esc(a.why) + '</span></a></li>').join('') + '</ol>' : '<p class="muted small">No states match these filters.</p>') + '</section>' +
+          '<section class="glass panel" aria-labelledby="crisis-h"><div class="panel-head"><div><h2 id="crisis-h">People by phase</h2><p>Cadre Harmonisé, ' + A.esc(per.short) + '</p></div>' + A.label('sourced') + '</div>' +
             '<div class="phase-bar" role="img" aria-label="' + t.phases.map((n, i) => 'Phase ' + (i + 1) + ': ' + A.fmt(n)).join(', ') + '">' + t.phases.map((n, i) => '<span style="flex:' + n + ';background:' + PHASE_COLORS[i] + '"></span>').join('') + '</div>' +
-            '<div class="phase-key">' + t.phases.map((n, i) => '<span><i style="background:' + PHASE_COLORS[i] + '"></i>' + (i + 1) + ' ' + PHASE_NAMES[i] + ' ' + A.fmt(n) + '</span>').join('') + '</div>' +
-            '<p class="small muted" style="margin-top:8px">' + t.covered + ' of 37 states covered. Now ' + A.fmt(t.current) + ' (September to December 2025).</p>' +
-            '<div style="margin-top:8px">' + A.updated('Cadre Harmonisé March 2026 analysis') + '</div></section>' +
-          '<section class="glass panel" aria-labelledby="att-h"><div class="panel-head"><div><h2 id="att-h">States needing attention this week</h2><p>Highest food security risk index</p></div>' + A.label('derived') + '</div><ol class="attention">' +
-            attention(D, d).map((a) => '<li><a href="#state/' + a.code.slice(3) + '"><b>' + A.esc(D.byCode[a.code].name) + '</b>' + A.band(a.r.band) + '<span class="why">' + A.esc(a.why) + '</span></a></li>').join('') + '</ol></section>' +
-          '<section class="glass panel" aria-labelledby="dec-h"><div class="panel-head"><div><h2 id="dec-h">Decisions needed</h2><p>For ' + A.esc(roleName) + '</p></div></div><div class="decisions">' +
-            decisions(D, d, ctx.role.id, ctx.roleState).map((x) => '<article class="decision"><h3>' + A.esc(x.title) + '</h3><p class="evidence">' + A.esc(x.evidence) + '</p><div class="options" aria-label="Options">' + x.options.map((o) => '<span>' + A.esc(o) + '</span>').join('') + '</div><a class="go" href="' + x.href + '">' + A.esc(x.link) + '</a></article>').join('') + '</div></section>' +
+            '<dl class="phase-list">' + t.phases.map((n, i) => '<div><dt><i style="background:' + PHASE_COLORS[i] + '"></i>' + (i + 1) + ' ' + PHASE_NAMES[i] + '</dt><dd class="num">' + A.fmt(n) + '</dd></div>').join('') + '</dl>' +
+            '<p class="small muted" style="margin-top:10px">' + t.covered + ' of ' + t.of + ' states analysed. ' + A.esc(t.label) + '.</p></section>' +
         '</div>' +
       '</div>' +
+      '<section class="glass panel" aria-labelledby="dec-h"><div class="panel-head"><div><h2 id="dec-h">Decisions needed</h2><p>For ' + A.esc(roleName) + '. Change the role with "View as" in the top bar.</p></div></div><ol class="dec-list">' +
+        decisions(D, d, ctx.role.id, ctx.roleState).map((x, i) => '<li><span class="dec-n num" aria-hidden="true">' + (i + 1) + '</span><div class="dec-main"><h3>' + A.esc(x.title) + '</h3><p class="evidence">' + A.esc(x.evidence) + '</p><div class="options" aria-label="Options">' + x.options.map((o) => '<span>' + A.esc(o) + '</span>').join('') + '</div></div><a class="dec-go" href="' + x.href + '">' + A.esc(x.link) + '</a></li>').join('') + '</ol></section>' +
       '<div class="bento ov-secondary">' +
         '<section class="glass panel span-2" aria-labelledby="sup-h"><div class="panel-head"><div><h2 id="sup-h">Staple supply outlook</h2><p>National months of cover in mid-June, self-sufficiency and export rating</p></div>' + A.label('derived') + '</div>' +
           '<div class="table-wrap"><table class="table supply-table"><thead><tr><th scope="col">Staple</th><th scope="col" class="r">Months of cover</th><th scope="col" class="r">Self-sufficiency</th><th scope="col" class="r">States relying on others</th><th scope="col">Export rating</th></tr></thead><tbody>' +
           d.ratings.map((r) => '<tr><th scope="row"><a href="#commodity/' + r.commodity + '">' + C.cropById[r.commodity].name + '</a></th><td class="r">' + A.fmt(r.national.monthsOfCover, { dp: 1 }) + '</td><td class="r">' + A.pct(r.national.selfSufficiency) + '</td><td class="r">' + (r.national.stateData ? d.balance[r.commodity].deficitStates.length : '–') + '</td><td>' + A.rating(r.rating) + '</td></tr>').join('') +
-          '</tbody></table></div><div style="margin-top:8px">' + A.updated('NAERLS 2024 survey, FAO 2024, mid-June stock estimate') + '</div></section>' +
+          '</tbody></table></div><div style="margin-top:10px">' + A.updated('NAERLS 2024 survey, FAO 2024, mid-June stock estimate') + '</div></section>' +
+        '<section class="glass panel" aria-labelledby="al-h" id="alert-panel"></section>' +
         '<section class="glass panel" aria-labelledby="pr-h" id="price-panel"></section>' +
         '<section class="glass panel" aria-labelledby="se-h" id="season-panel"></section>' +
         '<section class="glass panel" aria-labelledby="dq-h" id="data-panel"></section>' +
         '<section class="glass panel span-2" aria-labelledby="live-h"><div class="panel-head"><div><h2 id="live-h">Live activity</h2><p>Submissions, field reports and alerts as they arrive</p></div>' + A.label('simulated') + '</div><ol class="stream" id="stream" aria-live="off"></ol></section>' +
-        '<section class="glass panel" aria-labelledby="al-h" id="alert-panel"></section>' +
-      '</div>';
+      '</div>' +
+      '<p class="proto-note">Prototype with a fictional brand and sample data. ' + A.esc(C.SCENARIO.label) + '. Figures marked sourced come from public data; others are labelled.</p>';
+    F.bind(el, { items: [F.areaItem(), F.chItem(), { key: 'level', options: [['', '']], value: level }] });
 
     /* ---------- map ---------- */
     const map = root.GranaryMap.create(el.querySelector('#map'), {
-      layer, overlay, compare, startState: ctx.roleState,
+      layer, overlay, compare, startState: ctx.roleState, fit: codes,
+      dim: codes || level ? (c) => inA(c) && LEVELS[level](d.risk.states[c]) : null,
       onOpen: (c) => A.go('#state/' + c.slice(3)),
       onCompare: (list) => { A.setQuery({ compare: list.map((c) => c.slice(3)).join(',') }); paintCompare(list); },
     });
@@ -184,12 +218,13 @@
 
     /* ---------- secondary panels ---------- */
     function paintPrices() {
-      const changes = D.states.states.map((s) => ({ s, v: root.GranaryRisk.priceChange(D, s.code) })).filter((x) => x.v !== null);
+      const changes = D.states.states.filter((s) => inA(s.code)).map((s) => ({ s, v: root.GranaryRisk.priceChange(D, s.code) })).filter((x) => x.v !== null);
+      if (!changes.length) { el.querySelector('#price-panel').innerHTML = '<div class="panel-head"><div><h2 id="pr-h">Price movement</h2></div></div><p class="muted small">No price series ' + A.esc(F.areaPhrase(ar)) + '.</p>'; return; }
       const avg = C.sum(changes.map((x) => x.v)) / changes.length;
       const top = changes.sort((a, b) => b.v - a.v).slice(0, 3);
       const spikes = A.feed.sim.state.alerts.filter((a) => a.type === 'price_spike').length;
       el.querySelector('#price-panel').innerHTML = '<div class="panel-head"><div><h2 id="pr-h">Price movement</h2><p>Staple basket, June 2026 on June 2025</p></div>' + A.label('mixed', 'Real WFP prices in Borno and Yobe (and Adamawa until November 2025); sample elsewhere') + '</div>' +
-        '<div class="figure-row"><span class="big-figure" style="font-size:1.8rem">' + A.signed(avg, '%') + '</span><span class="muted small">average across states</span></div>' +
+        '<div class="figure-row"><span class="mid-figure">' + A.signed(avg, '%') + '</span><span class="muted small">average ' + A.esc(F.areaPhrase(ar)) + '</span></div>' +
         '<dl class="kv" style="margin-top:10px">' + top.map((x) => '<dt>' + A.esc(x.s.name) + '</dt><dd>' + A.status(A.signed(x.v, '%'), x.v > 20 ? 'bad' : 'warn', 'up') + '</dd>').join('') + '</dl>' +
         '<p class="small muted" style="margin-top:8px">' + spikes + ' weekly price spike ' + (spikes === 1 ? 'alert' : 'alerts') + ' today.</p><div style="margin-top:6px">' + A.updated('Monthly prices, spikes live (simulated)') + '</div>';
     }
@@ -206,7 +241,7 @@
     function paintData() {
       const c = A.feed.sim.completeness();
       el.querySelector('#data-panel').innerHTML = '<div class="panel-head"><div><h2 id="dq-h">Reporting completeness</h2><p>Institutions and state offices this week</p></div>' + A.label('simulated') + '</div>' +
-        '<div class="figure-row"><span class="big-figure" style="font-size:1.8rem">' + c.overall + '%</span><span class="muted small">of submissions received</span></div>' +
+        '<div class="figure-row"><span class="mid-figure">' + c.overall + '%</span><span class="muted small">of submissions received</span></div>' +
         '<p class="small" style="margin-top:8px">' + (c.low.length ? A.status(c.low.length + ' below ' + D.simRules.thresholds.completeness_low_pct + '%', 'warn', 'alert') + ' <span class="muted">' + A.esc(c.low.slice(0, 2).map((x) => x.name).join(', ')) + '</span>' : A.status('Everyone above ' + D.simRules.thresholds.completeness_low_pct + '%', 'good', 'check')) + '</p>' +
         '<p class="small muted" style="margin-top:6px">' + A.feed.sim.state.quality + ' data quality flags raised.</p><div style="margin-top:6px">' + A.updated('Live (simulated)') + '</div>';
     }

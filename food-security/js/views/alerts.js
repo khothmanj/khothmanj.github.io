@@ -1,5 +1,5 @@
 /*
- * Risk and early warning (#alerts?type=flood&severity=high&status=open&state=BO).
+ * Risk and early warning (#alerts?area=z-ne&type=flood&severity=high&status=all).
  * One ranked list of alerts: standing ones from the season's data (floods, conflict, prices far above a year
  * ago) and ones the simulated feed raises as reports arrive (delayed onset, dry spells, pests, weekly price
  * spikes, late data). Each shows severity, states and people at risk, the trigger, the recommended action,
@@ -63,30 +63,33 @@
     if (map) { map.destroy(); map = null; }
     if (unsub) { unsub(); unsub = null; }
     const D = A.D, q = ctx.route.query;
-    const f = { type: AL.TYPES[q.get('type')] ? q.get('type') : '', severity: SEV[q.get('severity')] ? q.get('severity') : '', status: ['open', 'resolved', 'all'].indexOf(q.get('status')) >= 0 ? q.get('status') : 'open', state: D.byCode['NG-' + (q.get('in') || '').toUpperCase()] ? 'NG-' + q.get('in').toUpperCase() : '' };
+    const F = A.filters, ar = F.area(), codes = ar.kind === 'all' ? null : ar.codes;
+    const inA = (a) => !codes || a.states.some((c) => codes.indexOf(c) >= 0);
+    const f = { type: AL.TYPES[q.get('type')] ? q.get('type') : '', severity: SEV[q.get('severity')] ? q.get('severity') : '', status: ['resolved', 'all'].indexOf(q.get('status')) >= 0 ? q.get('status') : '' };
     const canEdit = ctx.role.id === 'analyst';
     let showAll = false;
+    const cfg = { items: [F.areaItem(),
+      { key: 'type', label: 'Type', icon: 'filter', options: [['', 'All alert types']].concat(Object.entries(AL.TYPES)), value: f.type },
+      { key: 'severity', label: 'Severity', icon: 'level', options: [['', 'All severities'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']], value: f.severity },
+      { key: 'status', label: 'Status', icon: 'status', options: [['', 'Open'], ['resolved', 'Resolved'], ['all', 'Open and resolved']], value: f.status }] };
+    const highOpen = allAlerts(D).filter((a) => a.status !== 'resolved' && a.severity === 'high' && inA(a)).length;
 
     el.innerHTML =
-      '<header class="page-head"><h1>Risk and early warning</h1><p class="so-what" id="al-sum"></p>' +
-        '<p class="proto-note">Flood and conflict alerts come from sample data; the rest are raised by the simulated feed when a report crosses a threshold. Status changes are saved on this device.</p></header>' +
-      '<div class="al-filters" role="group" aria-label="Filter alerts">' +
-        sel('f-type', 'Type', [['', 'All types']].concat(Object.entries(AL.TYPES)), f.type) +
-        sel('f-sev', 'Severity', [['', 'All severities'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']], f.severity) +
-        sel('f-status', 'Status', [['open', 'Open'], ['resolved', 'Resolved'], ['all', 'All']], f.status) +
-        sel('f-state', 'State', [['', 'All states']].concat(D.states.states.slice().sort((a, b) => a.name.localeCompare(b.name)).map((s) => [s.code, s.name])), f.state) +
-      '</div>' +
+      '<header class="page-top"><div class="page-head"><h1>Risk and early warning</h1><p class="so-what" id="al-sum"></p></div>' +
+        '<div class="page-actions">' + (highOpen && f.severity !== 'high' ? '<a class="btn btn-primary" href="#alerts?severity=high">Review ' + highOpen + ' high alerts</a>' : '') + '<a class="btn" href="#briefings">Read this week\'s briefing</a></div></header>' +
+      F.bar(Object.assign({ note: 'Flood and conflict alerts are sample data, the rest come from the simulated feed.' }, cfg)) +
       '<div class="al-layout"><div><p class="sr-only" aria-live="polite" id="al-live"></p><ol class="al-list" id="al-list"></ol><div id="al-more"></div></div>' +
         '<aside class="al-side"><section class="glass map-panel" aria-labelledby="am-h"><div class="panel-head" style="margin:0"><div><h2 id="am-h">Where alerts are open</h2><p>Select a state to filter the list</p></div></div><div id="al-map"></div></section>' + thresholdsPanel(canEdit) + '</aside></div>' +
-      '<p class="proto-note">Prototype with a fictional brand and sample data. Alerts support decisions; responsible institutions are role names, not real agencies.</p>';
+      '<p class="proto-note">Prototype with a fictional brand and sample data. Alerts support decisions; responsible institutions are role names, not real agencies. Status changes are saved on this device.</p>';
 
     function paint(announce) {
       const st = statuses(), list = allAlerts(D);
-      const shown = list.filter((a) => (!f.type || a.type === f.type) && (!f.severity || a.severity === f.severity) && (f.status === 'all' || (f.status === 'resolved') === (a.status === 'resolved')) && (!f.state || a.states.indexOf(f.state) >= 0));
-      const open = list.filter((a) => a.status !== 'resolved'), high = open.filter((a) => a.severity === 'high');
-      const people = C.sum([...new Set(high.flatMap((a) => a.states))].map((c) => (D.ch.periods.projected_jun_aug_2026.states[c] || {}).phase35 || 0));
-      el.querySelector('#al-sum').textContent = open.length + ' open alerts, ' + high.length + ' of them high severity, in states with ' + A.fmt(people) + ' people in phase 3 or worse. ' + (open.filter((a) => a.status === 'new').length) + ' have not been picked up yet.';
-      el.querySelector('#al-list').innerHTML = shown.length ? shown.slice(0, showAll ? shown.length : PAGE).map((a) => card(D, a, st)).join('') : '<li class="glass panel empty-list"><p>No alerts match these filters.</p><a class="btn" href="#alerts">Clear filters</a></li>';
+      const shown = list.filter((a) => inA(a) && (!f.type || a.type === f.type) && (!f.severity || a.severity === f.severity) && (f.status === 'all' || (f.status === 'resolved') === (a.status === 'resolved')));
+      const open = list.filter((a) => a.status !== 'resolved' && inA(a)), high = open.filter((a) => a.severity === 'high');
+      const people = C.sum([...new Set(high.flatMap((a) => a.states))].filter((c) => !codes || codes.indexOf(c) >= 0).map((c) => (D.ch.periods.projected_jun_aug_2026.states[c] || {}).phase35 || 0));
+      const fresh = open.filter((a) => a.status === 'new').length;
+      el.querySelector('#al-sum').textContent = open.length + ' open ' + (open.length === 1 ? 'alert ' : 'alerts ') + F.areaPhrase(ar) + ', ' + high.length + ' of them high severity' + (people ? ', in states with ' + A.fmt(people) + ' people projected in phase 3 or worse' : '') + '. ' + (fresh ? fresh + (fresh === 1 ? ' has' : ' have') + ' not been picked up yet.' : 'All have been picked up.');
+      el.querySelector('#al-list').innerHTML = shown.length ? shown.slice(0, showAll ? shown.length : PAGE).map((a) => card(D, a, st)).join('') : '<li class="glass panel empty-list"><p>No alerts match these filters.</p><button class="btn" type="button" data-f-clear>Clear filters</button></li>';
       el.querySelector('#al-more').innerHTML = !showAll && shown.length > PAGE ? '<button class="btn" type="button" id="al-all">Show all ' + shown.length + ' alerts</button>' : '';
       if (announce) el.querySelector('#al-live').textContent = announce;
       if (map) { map.refresh(); }
@@ -94,11 +97,11 @@
     }
     const list = paint();
     const extra = { al: layer(list) };
-    map = root.GranaryMap.create(el.querySelector('#al-map'), { layer: 'al', extraLayers: extra, onOpen: (c) => { A.setQuery({ in: f.state === c ? null : c.slice(3) }); f.state = f.state === c ? '' : c; el.querySelector('#f-state').value = f.state; paint(); } });
-
-    // Filters live in the URL.
-    const bind = (id, key, q2) => el.querySelector('#' + id).addEventListener('change', (e) => { f[key] = e.target.value; A.setQuery({ [q2]: key === 'state' ? (e.target.value ? e.target.value.slice(3) : null) : key === 'status' && e.target.value === 'open' ? null : e.target.value || null }); paint(); });
-    bind('f-type', 'type', 'type'); bind('f-sev', 'severity', 'severity'); bind('f-status', 'status', 'status'); bind('f-state', 'state', 'in');
+    const pickArea = (v) => { A.setQuery({ area: v || null }); A.pref('area', v || null); A.refresh(); };
+    map = root.GranaryMap.create(el.querySelector('#al-map'), { layer: 'al', extraLayers: extra, fit: codes, dim: codes ? (c) => codes.indexOf(c) >= 0 : null,
+      onOpen: (c) => pickArea(ar.code === c ? '' : c.slice(3)) });
+    F.bind(el, cfg);
+    el.querySelector('#al-list').addEventListener('click', (e) => { if (e.target.closest('[data-f-clear]')) { const ch = {}; cfg.items.forEach((i) => { ch[i.key] = null; }); A.pref('area', null); A.setQuery(ch); A.refresh(); } });
 
     el.querySelector('#al-list').addEventListener('click', (e) => {
       const b = e.target.closest('[data-s]');
@@ -133,7 +136,6 @@
     unsub = A.onFeed((ev) => { if (ev.alert) { extra.al = layer(paint('New alert: ' + ev.alert.title)); map.refresh(); } });
     A.onLeave(() => { if (map) { map.destroy(); map = null; } if (unsub) { unsub(); unsub = null; } });
   }
-  const sel = (id, label, opts, v) => '<label class="al-sel"><span class="sr-only">' + label + '</span><select class="select" id="' + id + '">' + opts.map(([k, t]) => '<option value="' + A.esc(k) + '"' + (k === v ? ' selected' : '') + '>' + A.esc(t) + '</option>').join('') + '</select></label>';
 
   A.register('alerts', { render });
 })(window);

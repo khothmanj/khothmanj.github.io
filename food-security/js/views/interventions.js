@@ -1,5 +1,5 @@
 /*
- * Interventions (#interventions?type=assistance&in=BO&status=Delayed). Programmes by state (inputs,
+ * Interventions (#interventions?area=BO&type=assistance&status=Delayed). Programmes by state (inputs,
  * mechanisation, irrigation, reserve releases, food assistance), planned against delivered, people reached,
  * and coverage against need: a map, a need-against-coverage chart, and the states with high need and low
  * coverage called out. Programme names and amounts are sample data; need is the Cadre Harmonisé projection.
@@ -43,7 +43,7 @@
     s += '<text class="ch-axis" transform="translate(12 ' + ((pad.t + H - pad.b) / 2) + ') rotate(-90)" text-anchor="middle">Reached by food assistance</text>';
     rows.slice().sort((a, b) => a.gap - b.gap).forEach((r) => {
       const st = D.byCode[r.code];
-      s += '<a href="#interventions?in=' + st.short + '&keep=1"><circle class="in-dot' + (r.gap ? ' gap' : '') + (r.code === sel ? ' sel' : '') + '" cx="' + X(r.need).toFixed(1) + '" cy="' + Y(r.pct).toFixed(1) + '" r="' + (r.code === sel ? 7 : 5.5) + '"><title>' + A.esc(st.name) + ': ' + A.fmt(r.need) + ' in need, ' + r.pct.toFixed(1) + '% reached</title></circle>' +
+      s += '<a href="#interventions?area=' + st.short + '&keep=1"><circle class="in-dot' + (r.gap ? ' gap' : '') + (r.code === sel ? ' sel' : '') + '" cx="' + X(r.need).toFixed(1) + '" cy="' + Y(r.pct).toFixed(1) + '" r="' + (r.code === sel ? 7 : 5.5) + '"><title>' + A.esc(st.name) + ': ' + A.fmt(r.need) + ' in need, ' + r.pct.toFixed(1) + '% reached</title></circle>' +
         (r.code === sel ? '<text class="in-dot-label" x="' + (X(r.need) + 8).toFixed(1) + '" y="' + (Y(r.pct) + 4).toFixed(1) + '">' + A.esc(st.code === 'NG-FC' ? 'FCT' : st.name) + '</text>' : '') + '</a>';
     });
     return s + '</svg>';
@@ -74,40 +74,45 @@
 
   function render(el, ctx) {
     if (map) { map.destroy(); map = null; }
-    const D = A.D, q = ctx.route.query;
+    const D = A.D, q = ctx.route.query, F = A.filters;
     A.compute();
+    const ar = F.area(), codes = ar.kind === 'all' ? null : ar.codes, inA = (c) => !codes || codes.indexOf(c) >= 0;
     const type = TYPE_NAME[q.get('type')] && q.get('type') ? q.get('type') : '';
-    const sel = D.byCode['NG-' + (q.get('in') || '').toUpperCase()] ? 'NG-' + q.get('in').toUpperCase() : '';
+    const sel = ar.kind === 'state' ? ar.code : '';
     const status = STATUS[q.get('status')] ? q.get('status') : '';
-    const cov = coverage(D), gaps = cov.filter((r) => r.gap).sort((a, b) => b.uncovered - a.uncovered);
-    const need = C.sum(cov.map((r) => r.need)), reached = C.sum(cov.map((r) => Math.min(r.reached, r.need)));
-    const all = D.interventions.interventions;
-    const list = all.filter((i) => (!type || i.type === type) && (!sel || i.state === sel) && (!status || i.status === status));
+    const cov = coverage(D), covIn = cov.filter((r) => inA(r.code)), gaps = covIn.filter((r) => r.gap).sort((a, b) => b.uncovered - a.uncovered);
+    const need = C.sum(covIn.map((r) => r.need)), reached = C.sum(covIn.map((r) => Math.min(r.reached, r.need)));
+    const all = D.interventions.interventions, inArea = all.filter((i) => inA(i.state));
+    const list = inArea.filter((i) => (!type || i.type === type) && (!status || i.status === status));
     const name = (c) => D.byCode[c].name;
+    const behind = inArea.filter((i) => i.status !== 'On track').length;
+    const cfg = { items: [F.areaItem(),
+      { key: 'type', label: 'Programme type', icon: 'filter', options: TYPES, value: type },
+      { key: 'status', label: 'Status', icon: 'status', options: [['', 'Any status']].concat(Object.keys(STATUS).map((s) => [s, s])), value: status }],
+      note: 'Programmes and people reached are sample data. Need is the June to August 2026 projection.' };
+    const areaPct = need ? (reached / need) * 100 : 0;
+    const lede = !covIn.length ? A.esc(ar.label) + ' was not covered by the Cadre Harmonisé analysis, so need is not known here. ' + inArea.length + ' programmes run here.'
+      : 'Food assistance reaches ' + areaPct.toFixed(1) + '% of the ' + A.fmt(need) + ' people projected in phase 3 or worse ' + F.areaPhrase(ar) + (codes ? ', against ' + GAP.coverage.toFixed(1) + '% nationally. ' : '. ') +
+        (gaps.length ? gaps.length + (gaps.length === 1 ? ' state has' : ' states have') + ' high need and low coverage: ' + A.esc(gaps.slice(0, 4).map((g) => name(g.code)).join(', ')) + (gaps.length > 4 ? ' and others' : '') + '.' : 'No state here has both high need and low coverage.');
 
     el.innerHTML =
-      '<header class="page-head"><h1>Interventions</h1><p class="so-what">Food assistance reaches ' + GAP.coverage.toFixed(1) + '% of the ' + A.fmt(need) + ' people projected in phase 3 or worse. ' +
-        (gaps.length ? gaps.length + ' states have high need and low coverage: ' + A.esc(gaps.slice(0, 4).map((g) => name(g.code)).join(', ')) + (gaps.length > 4 ? ' and others' : '') + '.' : 'No state has both high need and low coverage.') + '</p>' +
-        '<p class="proto-note">Programmes, amounts and people reached are sample data with generic names. Need is the Cadre Harmonisé June to August 2026 projection.</p></header>' +
+      '<header class="page-top"><div class="page-head"><h1>Interventions</h1><p class="so-what">' + lede + '</p></div>' +
+        '<div class="page-actions">' + (behind && status !== 'Delayed' && status !== 'At risk' ? '<a class="btn btn-primary" href="#interventions?status=At%20risk">Review programmes at risk</a>' : '') + '<a class="btn" href="#scenarios">Test a response in scenarios</a></div></header>' +
+      F.bar(cfg) +
+      typeSummary(inArea) +
       '<div class="pr-top">' +
-        '<section class="glass map-panel" aria-labelledby="im-h"><div class="panel-head" style="margin:0"><div><h2 id="im-h">Coverage against need</h2><p>People reached by food assistance as a share of people in phase 3 or worse</p></div></div><div id="in-map"></div></section>' +
+        '<section class="glass map-panel" aria-labelledby="im-h"><div class="panel-head" style="margin:0"><div><h2 id="im-h">Coverage against need</h2><p>People reached by food assistance as a share of people in phase 3 or worse. Select a state to filter.</p></div></div><div id="in-map"></div></section>' +
         '<section class="glass panel" aria-labelledby="gp-h"><div class="panel-head"><div><h2 id="gp-h">High need, low coverage</h2><p>' + '1 million or more people in need, and reached less than the national ' + GAP.coverage.toFixed(1) + '%</p></div>' + A.label('mixed', 'Need is sourced; people reached are sample') + '</div>' +
-          (gaps.length ? '<ol class="in-gaps">' + gaps.map((g) => '<li><a href="#interventions?in=' + D.byCode[g.code].short + '&keep=1">' + A.esc(name(g.code)) + '</a><span class="num">' + A.fmt(g.uncovered) + ' <span class="muted small">not reached</span></span><span class="small">' + A.status(g.pct.toFixed(1) + '% reached', 'bad', 'alert') + '</span></li>').join('') + '</ol>' : '<p class="small muted">None at these thresholds.</p>') +
+          (gaps.length ? '<ol class="in-gaps">' + gaps.map((g) => '<li><a href="#interventions?area=' + D.byCode[g.code].short + '">' + A.esc(name(g.code)) + '</a><span class="num">' + A.fmt(g.uncovered) + ' <span class="muted small">not reached</span></span><span class="small">' + A.status(g.pct.toFixed(1) + '% reached', 'bad', 'alert') + '</span></li>').join('') + '</ol>' : '<p class="small muted">None ' + F.areaPhrase(ar) + ' at these thresholds.</p>') +
           '<h3 class="sub-h">Need against coverage</h3>' + scatter(D, cov, sel) + '<p class="small muted">Each dot is a state. Red dots sit in the shaded corner: high need, below the national rate. Select a dot to filter the programmes.</p></section>' +
       '</div>' +
-      typeSummary(sel ? all.filter((i) => i.state === sel) : all) +
-      '<section class="glass panel" aria-labelledby="pg-h"><div class="panel-head"><div><h2 id="pg-h">Programmes' + (sel ? ' in ' + A.esc(name(sel)) : '') + '</h2><p>Least delivered first</p></div>' + A.label('sample') + '</div>' +
-        '<div class="al-filters" style="margin-bottom:12px">' +
-          '<div class="segmented" role="group" aria-label="Programme type">' + TYPES.map(([id, t]) => '<button type="button" data-type="' + id + '" aria-pressed="' + (id === type) + '">' + t + '</button>').join('') + '</div>' +
-          '<label class="sr-only" for="in-status">Status</label><select class="select" id="in-status"><option value="">Any status</option>' + Object.keys(STATUS).map((s) => '<option' + (s === status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select>' +
-          (sel ? '<a class="btn" href="#interventions' + (type ? '?type=' + type : '') + '">All states</a>' : '') +
-        '</div><div id="in-table">' + programmeTable(D, list, false) + '</div></section>' +
+      '<section class="glass panel" aria-labelledby="pg-h"><div class="panel-head"><div><h2 id="pg-h">Programmes ' + A.esc(F.areaPhrase(ar)) + '</h2><p>' + list.length + ' shown, least delivered first</p></div>' + A.label('sample') + '</div>' +
+        '<div id="in-table">' + programmeTable(D, list, false) + '</div></section>' +
       '<p class="proto-note">Prototype with a fictional brand and sample data.</p>';
 
-    map = root.GranaryMap.create(el.querySelector('#in-map'), { layer: 'coverage', onOpen: (c) => A.go('#interventions?in=' + c.slice(3) + (type ? '&type=' + type : '') + '&keep=1') });
-    const go = (changes) => { A.setQuery(changes); render(el, Object.assign({}, ctx, { route: A.parse() })); };
-    el.querySelectorAll('[data-type]').forEach((b) => b.addEventListener('click', () => { go({ type: b.dataset.type || null }); const x = el.querySelector('[data-type="' + b.dataset.type + '"]'); if (x) x.focus(); }));
-    el.querySelector('#in-status').addEventListener('change', (e) => { go({ status: e.target.value || null }); el.querySelector('#in-status').focus(); });
+    map = root.GranaryMap.create(el.querySelector('#in-map'), { layer: 'coverage', fit: codes, dim: codes ? inA : null,
+      onOpen: (c) => { const v = sel === c ? null : c.slice(3); A.setQuery({ area: v }); A.pref('area', v); A.refresh(); } });
+    F.bind(el, cfg);
     el.querySelector('#in-table').addEventListener('click', (e) => { if (e.target.id === 'in-all') el.querySelector('#in-table').innerHTML = programmeTable(D, list, true); });
     A.onLeave(() => { if (map) { map.destroy(); map = null; } });
   }

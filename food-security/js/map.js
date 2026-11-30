@@ -26,7 +26,8 @@
 
   // Each layer: value(code) -> { v, text, status } or null for no data; color(v); legend.
   function layers(cropOverride) {
-    const D = A.D, d = A.derived, ch = D.ch.periods.projected_jun_aug_2026.states;
+    const D = A.D, d = A.derived, P = D.ch.periods[A.chPeriod ? A.chPeriod() : 'projected_jun_aug_2026'], ch = P.states;
+    const chWhen = P === D.ch.periods.projected_jun_aug_2026 ? 'June to August 2026 projection' : 'September to December 2025, current';
     const crop = cropOverride || A.parse().query.get('crop') || 'maize';
     const cropName = (C.cropById[crop] || C.cropById.maize).name;
     const feed = A.feed.sim.state;
@@ -38,13 +39,13 @@
         legend: { type: 'cats', items: [['Low', PAL.risk[0], 'below 25'], ['Moderate', PAL.risk[1], '25 to 44'], ['High', PAL.risk[2], '45 to 64'], ['Severe', PAL.risk[3], '65 and above']] },
       },
       phase: {
-        name: 'Cadre Harmonisé phase (highest LGA)', unit: 'phase 1 to 5, June to August 2026 projection', source: 'Cadre Harmonisé, March 2026 analysis (HDX, CC BY)', updated: 'March 2026 analysis',
+        name: 'Cadre Harmonisé phase (highest LGA)', unit: 'phase 1 to 5, ' + chWhen, source: 'Cadre Harmonisé (HDX, CC BY)', updated: P.label,
         value: (c) => (ch[c] ? { v: ch[c].worstLgaPhase, text: 'Highest LGA classification: phase ' + ch[c].worstLgaPhase, status: 'sourced' } : null),
         color: (v) => PAL.phase[v], label: (c, val) => (val ? String(val.v) : ''),
         legend: { type: 'cats', items: [['1 Minimal', PAL.phase[1]], ['2 Stressed', PAL.phase[2]], ['3 Crisis', PAL.phase[3]], ['4 Emergency', PAL.phase[4]], ['5 Catastrophe', PAL.phase[5]]], nodata: 'Not covered' },
       },
       people: {
-        name: 'People in crisis or worse', unit: 'people in phases 3 to 5, June to August 2026', source: 'Cadre Harmonisé, March 2026 analysis', updated: 'March 2026 analysis',
+        name: 'People in crisis or worse', unit: 'people in phases 3 to 5, ' + chWhen, source: 'Cadre Harmonisé', updated: P.label,
         value: (c) => (ch[c] ? { v: ch[c].phase35, text: A.fmt(ch[c].phase35) + ' people', status: 'sourced' } : null),
         color: (v) => PAL.people[bin(v, [250000, 600000, 1200000, 2000000])],
         legend: { type: 'ramp', colors: PAL.people, from: 'fewer', to: '2 million or more', nodata: 'Not covered' },
@@ -109,7 +110,7 @@
   // Key indicators for the hover panel.
   function tipHtml(code, L, val, pinned) {
     const D = A.D, d = A.derived, s = D.byCode[code];
-    const ch = D.ch.periods.projected_jun_aug_2026.states[code];
+    const ch = D.ch.periods[A.chPeriod ? A.chPeriod() : 'projected_jun_aug_2026'].states[code];
     const r = d.risk.states[code];
     const bk = root.GranaryRisk.basket(D, code);
     const months = ['2025-01', '2025-04', '2025-07', '2025-10', '2026-01', '2026-03', '2026-05', '2026-06'];
@@ -144,7 +145,7 @@
     const aezMesh = path(root.topojson.mesh(topo, obj, (a, b) => a !== b && aezOf(a) !== aezOf(b)));
     const tip = document.getElementById('map-tip');
     let layerId = opts.layer || 'risk', overlay = opts.overlay || '', focus = null, compare = (opts.compare || []).slice(), compareMode = false;
-    let k = 1, tx = 0, ty = 0, pinned = null;
+    let k = 1, tx = 0, ty = 0, pinned = null, dim = opts.dim || null;
 
     container.innerHTML =
       '<div class="map-stage" tabindex="0" role="group" aria-roledescription="map" aria-label="Map of Nigeria\'s states. Use the arrow keys to move between states, Enter to open a state, Space to add it to the comparison.">' +
@@ -167,6 +168,7 @@
         p.setAttribute('fill', fill);
         p.classList.toggle('is-compare', compare.indexOf(f.code) >= 0);
         p.classList.toggle('is-focus', focus === f.code);
+        p.classList.toggle('is-dim', !!dim && !dim(f.code));
         // Labels: short name where there's room at this zoom; phase numbers on every covered state.
         const room = f.area * k * k;
         // Full names where the state is big enough at this zoom, codes where it is smaller, nothing in the
@@ -275,8 +277,18 @@
 
     const onTheme = () => paint();
     document.addEventListener('granary:theme', onTheme);
-    applyZoom();
+    // Zoom so a set of states fills the map (used by the area filter).
+    function fitTo(codes) {
+      if (!codes || !codes.length || codes.length >= feats.length) { k = 1; tx = 0; ty = 0; applyZoom(); return; }
+      const bs = codes.map((c) => byCode[c] && byCode[c].bounds).filter(Boolean);
+      const x0 = Math.min(...bs.map((b) => b[0][0])), y0 = Math.min(...bs.map((b) => b[0][1])), x1 = Math.max(...bs.map((b) => b[1][0])), y1 = Math.max(...bs.map((b) => b[1][1]));
+      k = C.clamp(0.82 * Math.min(W / (x1 - x0), H / (y1 - y0)), 1, 4);
+      tx = C.clamp(W / 2 - k * (x0 + x1) / 2, W - W * k, 0); ty = C.clamp(H / 2 - k * (y0 + y1) / 2, H - H * k, 0);
+      applyZoom();
+    }
+    if (opts.fit) fitTo(opts.fit); else applyZoom();
     return {
+      setDim(fn) { dim = fn; paint(); }, fitTo,
       setLayer(id) { layerId = id; paint(); }, setOverlay(o) { overlay = o; paint(); }, refresh: paint,
       setCompareMode(on) { compareMode = on; }, getCompare: () => compare.slice(), setCompare(list) { compare = list.slice(0, 3); paint(); },
       destroy() { document.removeEventListener('granary:theme', onTheme); hideTip(true); },
