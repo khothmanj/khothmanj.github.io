@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   const A = root.GranaryApp, C = root.GranaryCore;
-  const PHASE_COLORS = { 1: '#CDFACD', 2: '#FAE61E', 3: '#E67800', 4: '#C80000', 5: '#640000' };
+  const PHASE_COLORS = root.GranaryMap.PAL.phase;
   const PHASE_NAMES = ['Minimal', 'Stressed', 'Crisis', 'Emergency', 'Catastrophe'];
   const COMP_NAMES = { need: 'Need', availability: 'Availability', access: 'Access', utilisation: 'Nutrition', stability: 'Stability' };
   const COMP_HELP = { need: 'Share of people in phase 3 or worse', availability: 'Staple self-sufficiency', access: 'Food basket cost and price change', utilisation: 'Wasting and stunting in children', stability: 'Insecurity, floods, rainfall and vegetation' };
@@ -90,7 +90,7 @@
           '<h1>' + A.esc(s.name) + '</h1><p class="so-what">' + A.esc(headline(D, d, code)) + '</p>' +
           '<div class="sh-stats">' +
             '<div><span class="muted small">Risk index</span><b class="num">' + r.score + '</b>' + A.band(r.band) + (r.partial ? '<span class="label derived">Partial</span>' : '') + '</div>' +
-            '<div><span class="muted small">Highest LGA phase</span>' + (ch ? '<b class="num phase-chip" style="--pc:' + PHASE_COLORS[ch.worstLgaPhase] + '">' + ch.worstLgaPhase + '</b><span class="small">' + PHASE_NAMES[ch.worstLgaPhase - 1] + '</span>' : '<b>–</b><span class="small muted">Not covered</span>') + '</div>' +
+            '<div><span class="muted small">Highest LGA phase</span>' + (ch ? '<b class="num phase-chip" style="--pc:' + PHASE_COLORS[ch.worstLgaPhase] + (ch.worstLgaPhase >= 4 ? ';color:#FFFFFF' : '') + '">' + ch.worstLgaPhase + '</b><span class="small">' + PHASE_NAMES[ch.worstLgaPhase - 1] + '</span>' : '<b>–</b><span class="small muted">Not covered</span>') + '</div>' +
             '<div><span class="muted small">People in phase 3+</span><b class="num">' + (ch ? A.fmt(ch.phase35) : '–') + '</b>' + (ch && chBefore ? A.status(A.signed(((ch.phase35 - chBefore.phase35) / chBefore.phase35) * 100, '%', 0) + ' on Sep to Dec 2025', ch.phase35 > chBefore.phase35 ? 'bad' : 'good', ch.phase35 > chBefore.phase35 ? 'up' : 'down') : '') + '</div>' +
             '<div><span class="muted small">Population (2022)</span><b class="num">' + A.fmt(pop.population) + '</b><span class="small muted">' + A.fmt(pop.under5) + ' under 5</span></div>' +
           '</div></div>' +

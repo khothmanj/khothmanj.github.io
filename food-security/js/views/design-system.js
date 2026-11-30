@@ -13,6 +13,7 @@
     ['Label every number', 'Sourced, derived, sample or simulated sits next to the figure, not in a footnote.'],
     ['Status is words, a symbol and colour', 'Never colour alone, never a tinted pill with a dot, never an accent stripe.'],
     ['Glass for tools, paper for documents', 'Panels are frosted glass with soft shadows and no border lines. Briefings render as paper because they get printed.'],
+    ['Light type, generous space', 'Editorial headlines, small and even body text, and room around every panel, so the page reads calmly even when the news is bad.'],
     ['One moment of motion', 'Only the live feed moves on its own. Everything respects reduced motion.'],
     ['The map is the hero', 'Colour ramps are sequential for amounts and diverging for change, with a hatch for no data.'],
   ];
@@ -41,9 +42,9 @@
         '<p class="proto-note">Prototype with a fictional brand and sample data. Switch the theme in the top bar to see the dark tokens and their contrast.</p></header>' +
       '<div class="ds-grid">' +
       block('ds-p', 'Principles', '', '<ol class="ds-principles">' + PRINCIPLES.map(([t, d]) => '<li><b>' + t + '.</b> ' + d + '</li>').join('') + '</ol>') +
-      block('ds-type', 'Type', 'Newsreader for headlines and large figures, Inter for everything else, with tabular numbers in data',
-        '<p class="ds-h1">Food security at a glance</p><p class="ds-h2">Section heading in Inter</p><p>Body text in Inter at a comfortable size, in sentence case, with UK spelling.</p>' +
-        '<p class="small muted">Small secondary text for sources and notes</p><p class="figure-row"><span class="big-figure">36.1 million</span><span class="muted small">large figure, tabular numbers</span></p>') +
+      block('ds-type', 'Type', 'Newsreader at a light weight for headlines and the one headline figure per page, Inter at regular and medium for everything else, with tabular numbers in data. Nothing is set heavier than medium.',
+        '<p class="ds-h1">Food security at a glance</p><p class="ds-h2">Panel heading in Inter medium</p><p>Body text in Inter at a comfortable size, in sentence case, with UK spelling.</p>' +
+        '<p class="small muted">Small secondary text for sources and notes</p><p class="figure-row"><span class="big-figure">36.1 million</span><span class="muted small">headline figure, light serif</span></p>') +
       '</div>' +
       block('ds-c', 'Colour and contrast', 'Text tokens measured against this theme\'s page and surface. WCAG AA needs 4.5 for body text.',
         '<div class="table-wrap"><table class="table ds-contrast"><thead><tr><th scope="col">Token</th><th scope="col">Use</th><th scope="col">Value</th><th scope="col" class="r">On page</th><th scope="col" class="r">On surface</th><th scope="col">Result</th></tr></thead><tbody id="ds-contrast">' + contrastRows() + '</tbody></table></div>' +
@@ -68,7 +69,7 @@
         '<p class="ds-spark">' + A.spark([62, 64, 63, 67, 70, 69, 74, 77, 76, 81], 140, 30) + '<span class="small muted">Completeness, last 10 weeks (example)</span></p>') +
       '</div>' +
       '<div class="ds-grid">' +
-      block('ds-map', 'Map colour', 'Sequential ramps for amounts, a diverging ramp for change, official colours for Cadre Harmonisé phases',
+      block('ds-map', 'Map colour', 'Sequential ramps for amounts, a diverging ramp for change, and the Cadre Harmonisé phase colours, softened but in their official order and hue',
         ramp('Risk index', M.PAL.risk) + ramp('People', M.PAL.people) + ramp('Change against normal', M.PAL.diverge) + ramp('Rainfall', M.PAL.rain) + ramp('Coverage and completeness', M.PAL.cool) + ramp('Cadre Harmonisé phases 1 to 5', Object.values(M.PAL.phase)) +
         '<div class="ds-ramp"><span class="small">No data</span><span class="ds-hatch" aria-hidden="true"></span></div>') +
       block('ds-tbl', 'Tables and empty states', 'Weakest first, numbers right-aligned, status in words',

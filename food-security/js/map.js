@@ -14,12 +14,13 @@
 
   /* ---------- palettes (colour-blind safe) ---------- */
   const PAL = {
-    risk: ['#EADFC2', '#E2AE5F', '#C9682B', '#8A2B17'],
-    phase: { 1: '#CDFACD', 2: '#FAE61E', 3: '#E67800', 4: '#C80000', 5: '#640000' },
-    people: ['#F1E6C6', '#E3C27A', '#C99436', '#9A6416', '#5E3A0A'],
-    diverge: ['#9C4A06', '#DD8A2E', '#F2D3A6', '#E7E5DE', '#B7D3E6', '#4E8BBA', '#1F5A8A'],
-    rain: ['#8C510A', '#D8B365', '#EAE3CF', '#5AB4AC', '#01665E'],
-    cool: ['#DCE3EA', '#A9BACB', '#6F88A2', '#3F5A76', '#1F344A'],
+    risk: ['#EEE6D3', '#E2C189', '#CC8A57', '#9A4733'],
+    // Cadre Harmonisé phase colours, softened but in the official order and hue so they read the same.
+    phase: { 1: '#D5EBCB', 2: '#F2DF7C', 3: '#E8A25A', 4: '#C4503F', 5: '#7A2A27' },
+    people: ['#F2EBD9', '#E5CF9F', '#D0AA67', '#A67B3A', '#6B4A1F'],
+    diverge: ['#9A5520', '#D79A5A', '#EFD9BA', '#E9E7E0', '#BCD2E0', '#6E9BBD', '#35658C'],
+    rain: ['#94643A', '#D7BC86', '#ECE6D5', '#86BDB4', '#2F7A70'],
+    cool: ['#E5EAEE', '#C1CCD7', '#93A6B8', '#667F97', '#425B73'],
   };
   const bin = (v, edges) => { let i = 0; while (i < edges.length && v >= edges[i]) i++; return i; };
 
@@ -147,7 +148,7 @@
 
     container.innerHTML =
       '<div class="map-stage" tabindex="0" role="group" aria-roledescription="map" aria-label="Map of Nigeria\'s states. Use the arrow keys to move between states, Enter to open a state, Space to add it to the comparison.">' +
-        '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><pattern id="' + hid + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface-2)"/><rect width="2" height="6" fill="var(--nodata)"/></pattern></defs>' +
+        '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><pattern id="' + hid + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface-2)"/><rect width="1.4" height="6" fill="var(--nodata)"/></pattern></defs>' +
         '<g class="zoom">' + feats.map((f) => '<path class="map-state" data-code="' + f.code + '" d="' + f.d + '"/>').join('') +
         '<path class="map-overlay" data-overlay="zones" d="' + zoneMesh + '" style="display:none"/><path class="map-overlay" data-overlay="aez" d="' + aezMesh + '" style="display:none"/><g class="labels"></g></g></svg>' +
         '<div class="map-zoom"><button type="button" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></button><button type="button" data-z="out" aria-label="Zoom out"><svg viewBox="0 0 16 16"><path d="M3.5 8h9"/></svg></button><button type="button" data-z="reset" aria-label="Reset the map view"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 3v3h3"/></svg></button></div>' +
@@ -175,7 +176,7 @@
         const text = room > 2600 ? name + (extra ? ' · ' + extra : '') : room > 700 ? (extra || name) : extra;
         if (text) {
           const light = val && fill[0] === '#' && luminance(fill) < 0.25;
-          labels += '<text class="map-label' + (light ? ' light' : '') + '" x="' + f.c[0].toFixed(1) + '" y="' + (f.c[1] + 3).toFixed(1) + '" style="font-size:' + (9.5 / Math.sqrt(k)).toFixed(2) + 'px;stroke-width:' + (2.4 / Math.sqrt(k)).toFixed(2) + 'px">' + A.esc(text) + '</text>';
+          labels += '<text class="map-label' + (light ? ' light' : '') + '" x="' + f.c[0].toFixed(1) + '" y="' + (f.c[1] + 3).toFixed(1) + '" style="font-size:' + (10.8 / Math.sqrt(k)).toFixed(2) + 'px;stroke-width:' + (2.4 / Math.sqrt(k)).toFixed(2) + 'px">' + A.esc(text) + '</text>';
         }
       });
       labelsG.innerHTML = labels;

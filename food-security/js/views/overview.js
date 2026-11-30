@@ -6,7 +6,7 @@
 (function (root) {
   'use strict';
   const A = root.GranaryApp, C = root.GranaryCore;
-  const PHASE_COLORS = ['#CDFACD', '#FAE61E', '#E67800', '#C80000', '#640000'];
+  const PHASE_COLORS = [1, 2, 3, 4, 5].map((p) => root.GranaryMap.PAL.phase[p]);
   const PHASE_NAMES = ['Minimal', 'Stressed', 'Crisis', 'Emergency', 'Catastrophe'];
   const COMPONENT_NAMES = { need: 'people in crisis', availability: 'low local supply', access: 'food prices', utilisation: 'child malnutrition', stability: 'insecurity, floods and weather' };
 
