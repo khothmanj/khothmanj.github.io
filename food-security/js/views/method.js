@@ -130,6 +130,15 @@
       sec('m-quality', 'Data checks', 'Granary checks the real data it holds and shows what it finds on the data health page.',
         '<ul class="me-list">' + Object.entries(Q.KINDS).map(([k, t]) => '<li><b>' + t + '.</b> ' + ({ outlier: 'A price moving more than 30% in a month. Kept, and flagged for an analyst to check.', missing_value: 'A month missing inside a price series. Left as a gap.', unit: 'Prices quoted in local measures. Converted to NGN per kg.', stale: 'A series that stops before the scenario month. Shown as no current price.', coverage: 'States a source did not cover. Shown as not covered.' })[k] + '</li>').join('') + '</ul>') +
 
+      sec('m-trends', 'Trends over time', 'Is food security getting better? Ten years of Cadre Harmonisé results, compared fairly.',
+        '<ul class="me-list"><li><b>Seasons.</b> The lean season is the March analysis projection for June to August; the after-harvest figure is the October analysis of September to December, both for the same year.</li>' +
+          '<li><b>Same states.</b> Coverage grew from 8 states in 2016 to 28 in 2026, so the like-for-like line follows only the states analysed in every year of the chosen range.</li>' +
+          '<li><b>What moved the number.</b> The change from one year to another is split exactly into three parts: people in states analysed in only one of the two years; population growth, (population at the end minus at the start) times the share at the start; and the change in the share in crisis, population at the end times (share at the end minus at the start).</li>' +
+          '<li><b>Worse or better.</b> A state counts as worse or better when its share in crisis moves by more than ' + root.GranaryTrend.MOVE_POINTS + ' percentage points.</li>' +
+          '<li><b>Does the harvest help.</b> The after-harvest share divided by the lean-season share in the same year. Lower means the harvest brought more relief.</li>' +
+          '<li><b>Prices.</b> Annual averages of WFP monthly retail prices in Borno and Yobe, the only states with an unbroken series since 2017, indexed to the first year. Nominal naira, not adjusted for inflation.</li>' +
+          '<li><b>Where to look next.</b> Fixed rules on these figures, never a model. Lines moving together are a reason to look closer, not proof of cause.</li></ul>') +
+
       sec('m-limits', 'What Granary does not do', '',
         '<ul class="me-list"><li>It is a portfolio prototype with a fictional brand. It is not a government system and has not been used by government.</li>' +
           '<li>It has no live data connections. Live figures come from a seeded simulation.</li>' +

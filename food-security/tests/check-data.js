@@ -36,6 +36,24 @@ check(lgas.every((g) => CODES.has(g.properties.state)), 'LGAs with an unknown st
 check(states.every((s) => s.lgas === lgas.filter((g) => g.properties.state === s.code).length), 'LGA counts in states.json differ from the map');
 check(states.every((s) => s.neighbours.length > 0 && s.neighbours.every((n) => CODES.has(n))), 'states with missing or unknown neighbours');
 
+/* ---------- trends over time ---------- */
+{
+  const tr = read('snapshot/trajectory.json'), ch = read('snapshot/cadre-harmonise.json').periods;
+  check(SRC[tr.source] && SRC[tr.priceSource], 'trajectory sources missing from sources.json');
+  ['lean', 'postHarvest'].forEach((k) => Object.entries(tr[k]).forEach(([y, st]) => Object.entries(st).forEach(([c, v]) => {
+    check(CODES.has(c), 'trajectory ' + k + ' ' + y + ': unknown state ' + c);
+    // The source rounds each LGA separately, so phase 3 + 4 + 5 can differ from phase 3 to 5 by a few people.
+    check(v.phase35 <= v.population && Math.abs(v.phase35 - v.phase3 - v.phase4 - v.phase5) <= Math.max(10, v.phase35 * 0.0001), 'trajectory ' + k + ' ' + y + ' ' + c + ': phases do not add up');
+  })));
+  const sum = (o) => Object.values(o).reduce((a, v) => a + v.phase35, 0);
+  const near = (a, b) => Math.abs(a - b) / b < 0.0001;
+  check(near(sum(tr.lean['2026']), ch.projected_jun_aug_2026.total35), 'trajectory 2026 lean season differs from the main snapshot');
+  check(near(sum(tr.postHarvest['2025']), ch.current_sep_dec_2025.total35), 'trajectory 2025 after-harvest differs from the main snapshot');
+  check(Object.keys(tr.lean).length === 11 && Object.keys(tr.postHarvest).length === 11, 'trajectory should hold 11 lean seasons and 11 after-harvest periods');
+  Object.entries(tr.prices).forEach(([c, items]) => Object.entries(items).forEach(([i, ms]) => Object.entries(ms).forEach(([m, v]) =>
+    check(v > 0 && m >= '2017-01' && m <= '2026-06', 'trajectory price ' + c + ' ' + i + ' ' + m + ' out of range'))));
+}
+
 /* ---------- sources and catalogue ---------- */
 check(sources.every((s) => s.url && s.publisher && s.checked && s.licence && s.status), 'sources missing a url, publisher, checked date, licence or status');
 cat.indicators.forEach((i) => {

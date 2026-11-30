@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-26",
+  "checked": "2026-11-30",
   "note": "Every source Granary uses or considered. status: used (real figures in the snapshot), reference (named as the real source, but its data is not stored, for licence or access reasons), not-used (considered and dropped). Only sources marked used supply figures. published is what the source itself states (from its title, file name or page), or \"Not stated\".",
   "sources": [
     {
@@ -20,9 +20,9 @@
       "url": "https://data.humdata.org/dataset/cadre-harmonise",
       "published": "File updated 7 August 2026 (March 2026 analysis)",
       "licence": "CC BY",
-      "checked": "2026-11-26",
+      "checked": "2026-11-30",
       "status": "used",
-      "use": "People in phases 1 to 5 by LGA and state for the October 2025 and March 2026 analyses, covering 27 states and the FCT."
+      "use": "People in phases 1 to 5 by LGA and state for the October 2025 and March 2026 analyses, covering 27 states and the FCT. Trends over time use every Nigeria analysis from October 2015 to March 2026, summed to state level."
     },
     {
       "id": "unfpa-codps-2022",
@@ -75,9 +75,9 @@
       "url": "https://data.humdata.org/dataset/wfp-food-prices-for-nigeria",
       "published": "Monthly series, to June 2026 when checked",
       "licence": "CC BY-IGO",
-      "checked": "2026-11-26",
+      "checked": "2026-11-30",
       "status": "used",
-      "use": "Monthly retail prices for staples in monitored markets. From 2024 these cover only Borno and Yobe, plus Adamawa from September 2024 to November 2025."
+      "use": "Monthly retail prices for staples in monitored markets. From 2024 these cover only Borno and Yobe, plus Adamawa from September 2024 to November 2025. Trends over time use monthly retail prices for Borno and Yobe from January 2017 to June 2026."
     },
     {
       "id": "min-wage-2024",

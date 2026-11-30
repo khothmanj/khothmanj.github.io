@@ -124,6 +124,7 @@
   const NAV = [
     { group: 'Situation' },
     { id: 'overview', label: 'National overview', icon: I('<path class="a" d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path class="b" d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/>') },
+    { id: 'trends', label: 'Trends over time', icon: I('<path class="a" d="M4 19l5-7 4 3 7-9v13z"/><path class="b" d="M4 19l5-7 4 3 7-9M4 4v15h16M17 6h3v3"/>') },
     { id: 'state', label: 'State profiles', icon: I('<path class="a" d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><path class="b" d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle class="b" cx="12" cy="10" r="2.3"/>') },
     { id: 'commodities', label: 'Commodities', icon: I('<path class="a" d="M12 20c-4-2-6-6-6-11 3 0 5 2 6 4 1-2 3-4 6-4 0 5-2 9-6 11z"/><path class="b" d="M12 20c-4-2-6-6-6-11 3 0 5 2 6 4 1-2 3-4 6-4 0 5-2 9-6 11zM12 13v7"/>') },
     { id: 'alerts', label: 'Risk and early warning', icon: I('<path class="a" d="M12 3.5l9 16H3z"/><path class="b" d="M12 3.5l9 16H3zM12 10v4M12 16.8v.2"/>') },

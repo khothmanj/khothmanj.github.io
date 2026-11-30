@@ -125,7 +125,7 @@
 
     el.innerHTML =
       '<header class="page-top"><div class="page-head"><h1>National overview</h1><p class="so-what">' + A.esc(lede) + '</p>' +
-          '<p class="quick"><span class="muted">Start with</span> <a href="#trade?commodity=maize">Can we export maize?</a> <a href="#planting?state=KN">What should Kano plant?</a> <a href="#scenarios">What if the rains are late?</a></p></div>' +
+          '<p class="quick"><span class="muted">Start with</span> <a href="#trends">Is it getting better?</a> <a href="#trade?commodity=maize">Can we export maize?</a> <a href="#planting?state=KN">What should Kano plant?</a> <a href="#scenarios">What if the rains are late?</a></p></div>' +
         '<div class="page-actions"><a class="btn btn-primary" href="#briefings">Read this week\'s briefing</a><button class="btn" type="button" id="present">Presentation mode</button></div></header>' +
       F.bar({ items: [F.areaItem(), F.chItem(), { key: 'level', label: 'Risk level', icon: 'level', options: [['', 'All risk levels'], ['high', 'High and severe'], ['severe', 'Severe only']], value: level }],
         note: (projected ? '' : 'Risk scores always use the June to August 2026 projection. ') + 'Export ratings and stocks are national.' }) +

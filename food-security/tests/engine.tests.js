@@ -313,6 +313,40 @@
     return c.reporters.length + ' reporters, ' + f.state.quality + ' flags after 200 events';
   });
 
+  /* ---------- trends over time ---------- */
+  test('Sixteen states were analysed in every lean season from 2017 to 2026', (D, E) => {
+    const xs = E.TR.sameStates(D.trajectory, 'lean', 2017, 2026);
+    eq(xs.length, 16);
+    ok(xs.indexOf('NG-BO') >= 0 && xs.indexOf('NG-KN') >= 0, 'Borno and Kano included');
+    return xs.length + ' states';
+  });
+  test('The 2026 lean season in the trend data matches the main Cadre Harmonisé snapshot', (D, E) => {
+    const a = E.TR.total(D.trajectory, 'lean', 2026).people, b = D.ch.periods.projected_jun_aug_2026.total35;
+    ok(Math.abs(a - b) / b < 0.0001, 'within 0.01%: ' + a + ' against ' + b);
+    return a.toLocaleString('en-GB') + ' people';
+  });
+  test('Coverage, population and share add up exactly to the change', (D, E) => {
+    [[2017, 2026, null], [2019, 2024, null], [2017, 2026, ['NG-BO', 'NG-YO', 'NG-AD']]].forEach(([a, b, codes]) => {
+      const r = E.TR.decompose(D.trajectory, 'lean', a, b, codes);
+      near(r.start + r.coverage + r.population + r.rate, r.end, 1, a + ' to ' + b);
+    });
+    const r = E.TR.decompose(D.trajectory, 'lean', 2017, 2026);
+    ok(r.rate > r.coverage, 'a higher share in crisis explains more of the rise than wider coverage');
+    return 'share ' + r.shareStart.toFixed(1) + '% to ' + r.shareEnd.toFixed(1) + '% in the same states';
+  });
+  test('A state counts as worsening only when its share moves by more than the threshold', (D, E) => {
+    const m = E.TR.movers(D.trajectory, 'lean', 2017, 2026);
+    m.forEach((x) => eq(x.dir, x.change > E.TR.MOVE_POINTS ? 'worse' : x.change < -E.TR.MOVE_POINTS ? 'better' : 'flat', x.code));
+    ok(m[0].change >= m[m.length - 1].change, 'sorted, worst first');
+    return m.filter((x) => x.dir === 'worse').length + ' worse, ' + m.filter((x) => x.dir === 'better').length + ' better';
+  });
+  test('Annual prices average the monthly WFP prices', (D, E) => {
+    const s = D.trajectory.prices['NG-BO'].sorghum, ms = Object.keys(s).filter((m) => m.slice(0, 4) === '2024');
+    near(E.TR.annualPrice(D.trajectory, ['NG-BO'], ['sorghum'], 2024), ms.reduce((a, m) => a + s[m], 0) / ms.length, 0.01);
+    eq(E.TR.annualPrice(D.trajectory, ['NG-BO'], ['sorghum'], 2015), null, 'no prices before 2017');
+    return ms.length + ' months in 2024';
+  });
+
   const api = { tests: T, eq, ok, near };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.GranaryTests = api;

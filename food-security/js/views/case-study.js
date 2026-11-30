@@ -11,6 +11,7 @@
 
   const MODULES = [
     ['overview', 'National overview', 'The map, the situation in one sentence, the states needing attention and the decisions for your role.'],
+    ['trends', 'Trends over time', 'Ten years of Cadre Harmonisé results on the same states, what moved the number, which states moved, and where to look next.'],
     ['state', 'State profiles', 'Each state in depth, with Cadre Harmonisé phases by LGA, comparison with neighbours and its own data health.'],
     ['commodities', 'Commodities', 'Supply, demand and months of cover for ten staples, state by state.'],
     ['planting', 'Planting advisory', 'Planting windows for each state and crop, what to promote and avoid, and a Word advisory.'],
@@ -34,6 +35,7 @@
     ['Designed around decisions, not data', 'Every page opens with one sentence saying what matters, then the evidence. The overview lists the decisions for the selected role, each with its reasoning and options.', 'Less room to browse freely. Analysts still get the full tables, the catalogue and the method page.'],
     ['One indicator catalogue with owners', 'Each of the 42 indicators has a definition, unit, frequency, level, source, owner and access rule, so every number means one thing and someone answers for it.', 'Adding an indicator is slower, because it has to be defined and owned first. That is the point.'],
     ['Label every number honestly', 'Sourced, derived, sample and simulated sit next to each figure. The 9 states the Cadre Harmonisé did not cover are shown as not covered, never guessed, and the page says where WFP prices stop.', 'The map has visible gaps and the labels add clutter. Trust is worth more than a tidy screen.'],
+    ['Compare like with like over time', 'The Cadre Harmonisé covered 8 states in 2016 and 28 in 2026, so the national total rises partly because more states were analysed. The trend page follows the same states every year and splits each change into wider coverage, population growth and a real change in the share in crisis.', 'Two lines and a split are harder to read than one big number, and the like-for-like line leaves out the states added later.'],
     ['One data set, five views', 'A role switcher rearranges the same numbers for the Presidency, the ministry, states, agencies and analysts, so there is never a second version of the truth.', 'In the prototype roles are lenses, not permissions. A real system would need access control behind them.'],
     ['Export advice with its rules showing', 'Each staple gets Hold, Watch or Open from five rules, and the page shows each rule\'s value and threshold. Analysts can change the thresholds and see what moves.', 'Simple rules miss nuance such as cross-border trade and quality. The page calls it decision support, not policy.'],
     ['Data health in the open', 'Late and messy data is a risk in itself, so submissions, completeness and real quality checks have their own page, and a briefing says when data is thin.', 'It exposes weak reporters. In a real rollout that needs agreement with each institution first.'],
